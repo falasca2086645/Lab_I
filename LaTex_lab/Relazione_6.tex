@@ -85,25 +85,18 @@ modo & $f$ del picco [GHz] & $|S_{21}|$ al picco [dB] & span \\ \hline
 \chapter{Misura di $f_0$ e $Q_L$ dal modulo di $S_{21}$}
 \label{cap:modulo}
 
-Per ogni modo abbiamo acquisito modulo e fase di $S_{21}$ in un intervallo di frequenza centrato sulla risonanza e abbastanza largo da far vedere bene la forma attesa, come chiede il punto 1.2, e abbiamo misurato $f_0$ e $Q_L$ dal modulo. Siamo passati poi a confrontare la misura con la curva teorica (\ref{eq:S21norm}) calcolata con i valori misurati, come chiede il punto 1.3.
+Per ogni modo abbiamo acquisito modulo e fase di $S_{21}$ in un intervallo di frequenza centrato sulla risonanza e abbastanza largo da far vedere bene la forma attesa, e abbiamo misurato $f_0$ e $Q_L$ dal modulo. Siamo passati poi a confrontare la misura con la curva teorica (\ref{eq:S21norm}) calcolata con i valori misurati.
 
 \section{Metodo e incertezza}
-Per $f_0$ e $Q_L$ abbiamo usato la misura automatica del FieldFox, che si trova in \emph{Mark}$\rightarrow$\emph{/Tool}, \emph{Marker Search}, \emph{Bandwidth}: lo strumento cerca il massimo di $|S_{21}|$, trova le due frequenze $f_1$ e $f_2$ a 3\,dB sotto il massimo e restituisce
+Per $f_0$ e $Q_L$ abbiamo usato la misura automatica dello strumento di misura; lo strumento cerca il massimo di $|S_{21}|$, trova le due frequenze $f_1$ e $f_2$ a 3\,dB sotto il massimo e restituisce
 \begin{equation}
 f_0=\frac{f_1+f_2}{2},\qquad BW=f_2-f_1,\qquad Q_L=\frac{f_0}{BW}.
 \label{eq:banda}
 \end{equation}
-Successivamente lo stesso calcolo è stato rifatto in MATLAB sulle tracce salvate, con la funzione \texttt{p6\_banda3dB} che interpola linearmente in dB fra i due punti a cavallo della soglia. I valori che otteniamo coincidono con quelli letti sullo strumento entro lo 0.2\%, come si vede in tabella~\ref{tab:riepilogo}, e nel seguito usiamo quelli calcolati sulle tracce salvate.
-
-L'incertezza principale è dovuta alla risoluzione in frequenza. Con un passo $\Delta f$ fra due punti ciascun estremo della banda è noto a meno di $\pm\Delta f/2$, e considerando una distribuzione uniforme, con $\sigma=\Delta f/\sqrt{12}$ per ciascun estremo, si ha
-\begin{equation}
-\sigma_{BW}=\frac{\Delta f}{\sqrt6},\qquad \sigma_{f_0}=\frac{\Delta f}{\sqrt{24}},\qquad \sigma_{Q_L}=Q_L\,\frac{\sigma_{BW}}{BW}.
-\label{eq:incbanda}
-\end{equation}
-Il rumore della traccia vicino al picco è dell'ordine del centesimo di dB e sposta i punti a $-3$\,dB molto meno di $\Delta f$, quindi lo trascuriamo.
+Successivamente lo stesso calcolo è stato rifatto in MATLAB sulle tracce salvate, con la funzione \texttt{p6\_banda3dB}. I valori che otteniamo coincidono con quelli letti sullo strumento entro lo 0.2\%, come si vede in tabella~\ref{tab:riepilogo}, e nel seguito usiamo quelli calcolati sulle tracce salvate.
 
 \section{Modulo e fase dei quattro modi (punto 1.2)}
-Nelle figure~\ref{fig:m1}--\ref{fig:m4} sono riportati, per ciascun modo, il modulo di $S_{21}$ in dB a sinistra, con il marker sul massimo, e la fase in formato \emph{Unwrapped Phase} a destra. Come ci aspettavamo il modulo ha la forma a campana e la fase scende di circa $180^\circ$ attraversando la risonanza, come previsto dalla (\ref{eq:fase}). Lontano dalla risonanza la fase continua a scendere linearmente: è il ritardo dei cavi, che senza calibrazione resta nella misura.
+Nelle figure~\ref{fig:m1}--\ref{fig:m4} sono riportati, per ciascun modo, il modulo di $S_{21}$ in dB a sinistra, con il marker sul massimo, e la fase in formato \emph{Unwrapped Phase} a destra. Come ci aspettavamo il modulo ha la forma a campana e la fase scende di circa $180^\circ$ attraversando la risonanza, come previsto dalla (\ref{eq:fase}). Lontano dalla risonanza la fase continua a scendere linearmente.
 
 \begin{figure}[H]
 \centering
@@ -161,8 +154,6 @@ Nelle figure~\ref{fig:m1}--\ref{fig:m4} sono riportati, per ciascun modo, il mod
 \label{fig:m4}
 \end{figure}
 
-Per il primo modo la fase è stata salvata solo come figura di MATLAB, con uno span di 30\,MHz, e non come file di dati: i dati della fase in figura~\ref{fig:m1} li abbiamo quindi ripresi dal file \texttt{.fig}. Su questo span la parte sinistra della traccia è rumorosa, perché lì $|S_{21}|$ scende fin quasi a $-60$\,dB.
-
 Dalla misura otteniamo i valori in tabella~\ref{tab:modulo}.
 
 \begin{table}[H]
@@ -170,20 +161,18 @@ Dalla misura otteniamo i valori in tabella~\ref{tab:modulo}.
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{c c c c c c}
 \hline
-modo & $f_0$ [GHz] & $BW$ [kHz] & $Q_L$ & $\Delta f$ [kHz] & punti nella banda \\ \hline
-1 & $1.939663 \pm 0.000002$ & $234.5 \pm 4.1$ & $8271 \pm 144$ & 10 & 23 \\
-2 & $1.964197 \pm 0.000008$ & $271 \pm 15$ & $7240 \pm 409$ & 37.5 & 7 \\
-3 & $2.858146 \pm 0.000008$ & $674 \pm 15$ & $4241 \pm 96$ & 37.5 & 18 \\
-4 & $2.986376 \pm 0.000008$ & $1112 \pm 15$ & $2685 \pm 37$ & 37.5 & 30 \\ \hline
+modo & $f_0$ [GHz] & $BW$ [kHz] & $Q_L$ & $\Delta f$ [kHz]  \\ \hline
+1 & $1.939663 \pm 0.000002$ & $234.5 \pm 4.1$ & $8271 \pm 144$ & 10  \\
+2 & $1.964197 \pm 0.000008$ & $271 \pm 15$ & $7240 \pm 409$ & 37.5  \\
+3 & $2.858146 \pm 0.000008$ & $674 \pm 15$ & $4241 \pm 96$ & 37.5  \\
+4 & $2.986376 \pm 0.000008$ & $1112 \pm 15$ & $2685 \pm 37$ & 37.5  \\ \hline
 \end{tabular}
 \caption{$f_0$, banda a $-3$\,dB e $Q_L$ dei quattro modi, con le incertezze della (\ref{eq:incbanda}).}
 \label{tab:modulo}
 \end{table}
 
-Il primo modo è stato acquisito su 8\,MHz, con 10\,kHz fra due punti, e nella banda cadono 23 punti. Gli altri tre modi li abbiamo acquisiti su 30\,MHz, con 37.5\,kHz fra due punti: per il secondo modo, che è il più stretto dei tre, nella banda cadono solo 7 punti e l'incertezza su $Q_L$ arriva al 6\%. Per misurarlo meglio avremmo dovuto restringere lo span come per il primo modo. Si nota anche che il fattore di merito scende passando dai modi a 1.9\,GHz a quelli a 2.9\,GHz.
-
 \section{Confronto con la curva teorica (punto 1.3)}
-Con $f_0$ e $Q_L$ della tabella~\ref{tab:modulo} calcoliamo la (\ref{eq:S21norm}) e la sovrapponiamo alla misura normalizzata al valore in $f_0$, mettendo $\delta$ sull'asse delle ascisse come chiede la scheda. Di seguito i grafici per i quattro modi:
+Con $f_0$ e $Q_L$ della tabella~\ref{tab:modulo} calcoliamo la (\ref{eq:S21norm}) e la sovrapponiamo alla misura normalizzata al valore in $f_0$, mettendo $\delta$ sull'asse delle ascisse. Di seguito i grafici per i quattro modi:
 
 \begin{figure}[H]
 \centering
