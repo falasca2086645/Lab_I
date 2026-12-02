@@ -12,6 +12,93 @@
 
 \mainmatter
  
-\chapter{AAA}
+\chapter{Caratterizzazione del mixer}
+\section{Identificazione dei modi in usicta dal mixer}
+Siamo passati poi a caratterizzare il mixer. 
+\\Il setup di lavoro era il seguente:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{./Images/Relazione8_Foto/Foto_setup_mixer.jpeg}
+    \caption{Setup di misura.}
+\end{figure}
+Per prima cosa abbiamo preso tramite lo SPA l'uscita del mixer tra 40 MHz e 3 GHz, in modo da identificare tutti i toni e capirne l'origine.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/5_1_mixer_tutto_span.png}
+    \caption{Usicta del mixer tra 40 MHz e 3 GHz.}
+\end{figure}
+Come si nota dalla misurazione, sono stati misurati quattro contributi principali:
+\begin{itemize}
+    \item 51.84 MHz: è il segnale in usicta dal mixer, il segnale che vogliamo, ed infatti è quello con la potenza amggiore (circa -18.15 dBm).
+    \item 75.04 MHz: è il contributo legato all'ingresso RF del mixer. In un mixer ideale questo contributo non arriva all'uscita, ma nella realtà troviamo questo contributo seppur con poca potenza.
+    \item 79.78 MHz: è il contributo legato al segnale d'ingresso dell'oscillatore locale, LO; come per il contributo precedente, per un mixer ideale dovrebbe non essere present in uscita al mixer, ma nella realtà una piccola aprte (in potenza) passa dall'ingresso all'uscita del mixer. 
+    \item 1.55 GHz: segnale generato dall'intermodulazione, infatti la sua frequenza è pari alla somma della frequenza LO e quella RF, infatti questo contributo prende il nome di "frequenza somma". La cosa interessante da notare è che tra i contributi non ideali misurati all'usicta del mixer, questo è quello a potenza maggiore (-19.94 dBm).
+\end{itemize}
+È importante sottolineare come non siano presenti nella misura molti contributi non ideali, come quello presente a due volte la frequenza Lo (1.6 GHz) e quello a due volte la frequenza RF (1.5 GHz), elemento legato alla struttura interna del mixer.
+
+\section{Misura dell' isolamento LO-IF}
+L'isolamento è definito come:
+\begin{equation}
+    I_{ij}[\mathrm{dB}] = 10 \log_{10}\left(\frac{P_{\mathrm{in},i}}{P_{\mathrm{out},j}}\right)
+\end{equation}
+Quindi il rapporto (in dB) tra la potenza in ingresso alla porta i rispetto alla porta j.
+\\Nel nostro caso siamo interessati al rapporto tra la potenza in ingresso LO e la potenza di usicta IF. La potenza in ingresso è nota e pari a 7 dBm. La potenza di usicta IF è pari a circa -18.15 dBm.
+\\L'isolamento è quindi pari a:
+\begin{equation}
+    I=P_{LO, dBm}-P_{IF, dBm}= 7+18.15=25.15 \quad dB
+\end{equation}
+Da datasheet risulta un valore leggermente superiore, circa 29 dB di isolamento LO-IF per le nostre frequenze di lavoro. C'è da considerare anche però che la nostra esatta combinazione di frequenza RF-Lo non è presente su datasheet, e vedendo comunque che il nostro valore misurato è molto vicino a quello teorico possiamo considerare la misura valida.
+
+\section{Conversion Loss}
+La perdita di conversione (conversion loss) è definita come:
+\begin{equation}
+    L_C= 10\log_{10}\left(\frac{P_{\mathrm{RF}}}{P_{\mathrm{IF}}}\right)
+\end{equation}
+Per questo mixer abbiamo preso le misure con $f_{LO}$ a 700 MHz, 800 MHz e 900 MHz, e quindi con $f_{RF}$ pari a 650 MHz, 750 MHz e 850 MHz, per avere l'usicta IF a 50 MHz in ongi caso. La potenza di ingresso RF è pari a -9 dBm.
+\\Abbiamo ottenuto le seguenti misure (i pedici m e t indicano rispettivamente misurato e teorico, dove per teorico si intende valore da datasheet):
+
+\begin{table}[H]
+    \centering
+\begin{tabular}{|c|c|c|c|} \hline
+    $f_{LO} $ (MHz) & $P_{IF}$ (dBm) & $L_{c,m}$ (dB) & $L_{c,t}$ (dB) \\ \hline
+    700 & -17.46 & 8.46 & 6.2 \\ \hline
+    800 & -18.15 & 9.15 &  6.46  \\ \hline
+    900 & -19.29 & 10.29 & 7.37 \\ \hline
+\end{tabular}    
+\end{table}
+Come si nota facilmente le perdite nel nostro caso sono maggiorni rispetto ai valori presenti da datasheet, e questo fatto è probabilmente legato alle perdite dei cavi e dei connettori, soprattutto del cao che collega l'uscita del mixer allo SPA.
+\\Siamo passati poi a valutare la perdita di conversione per potenza dell'oscillatore locale pari a 4dBm, quindi non sarà più possibile fare un confronto con il datasheet, dove abbiamo valori solo per potenza del sengale LO pari a 7dBm.
+\\ In questo caso la potenza di uscita IF vale -19.06, quindi ciò significa che per $P_{LO}=4$ dBm si ha:
+\begin{equation}
+    L_c= 10.06 dB
+\end{equation} 
+
+\section{Punto di compressione ad -1dB in ingresso}
+Da datasheet risulta una potenza di ingresso di punto di compressione ad -1dB di 1dBm, quindi abbiamo eseguito le misure da -9dBm a 1dBm con passo di 1dB.
+\begin{table}[H]
+    \centering
+\begin{tabular}{|c|c|c|} \hline
+    $ P_{RF}$ (dBm) & $P_{IF}$ (dBm) & $L_{c}$ (dB)  \\ \hline
+    -9 &   -18.26  &  9.26  \\ \hline
+    -8 &   -16.97  &  8.97  \\ \hline
+    -7 &   -16.02  &  9.02  \\ \hline
+    -6 &   -15.07  &  9.07  \\ \hline
+    -5 &   -14.25  &  9.25  \\ \hline
+    -4 &   -13.39  &  9.39  \\ \hline
+    -3 &   -12.26  &  9.26  \\ \hline
+    -2 &   -11.09  &  9.09  \\ \hline
+    -1 &   -10.44  &  9.44  \\ \hline
+    0  &   -9.84   &  9.84  \\ \hline
+    1  &   -9.37   &  10.37  \\ \hline
+\end{tabular}    
+\end{table}
+Dalla tabella si nota un andamento all'incirca lineare fino a -2 dBm, poichè la conversion loss rimane circa costante, quindi ad un aumento di potenza in ingresso corrisponde un aumento circa analogo in uscita.
+\\ A 1 dBm, invece, l’uscita misurata è circa 1.2 dB inferiore rispetto al valore previsto. 
+\\Pertanto le misure sono compatibili con il valore del datasheet.
+
+
+\chapter{Risposta in frequenza di uno step recovery diode}
+
 
 \end{document}

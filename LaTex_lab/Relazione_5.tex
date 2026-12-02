@@ -16,13 +16,13 @@
 \chapter{Deflettore RF (banda S): identificazione dei modi}
 Lo scopo dell'esercitazione è misurare due cavità risonanti, lavoranti a frequenze diverse, e valutarne i vari parametri
 caratteristici.
-\\Il primo deflector è progettato per lavorare a 2.856GHz (banda-S).
-\\Per prima cosa abbiamo identificato i modi del deflettore eccitato da un'antenna, misurando tra 1.5GHz e 3GHz (restando nei limiti della calibrazione).
+\\Il primo deflector è progettato per lavorare a 2.856 GHz (banda-S).
+\\Per prima cosa abbiamo identificato i modi del deflettore eccitato da un'antenna, misurando tra 1.5 GHz e 3 GHz (restando nei limiti della calibrazione).
 \\Il risultato è il seguente grafico.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/1_1_modi_generali.png}
-    \caption{Misura della frequenza di risonanza dei modi fino a 3GHz eccitati dall'antenna.}
+    \caption{Misura della frequenza di risonanza dei modi fino a 3 GHz eccitati dall'antenna.}
 \end{figure} 
 Come si nota i modi sono divisi in due gruppi, ognuno dei quali corrisponde al modo di una singola cella risonante deflettore.
 \\Di seguito uno zoom sui due range dove troviamo i picchi.
@@ -40,8 +40,8 @@ Come si nota i modi sono divisi in due gruppi, ognuno dei quali corrisponde al m
         \caption{Risonanza dei modi tra 2.85 e 2.99 GHz.}
     \end{minipage}
 \end{figure}
-Come si nota facilmente il primo gruppo di modi è a circa 1.976GHz, mentre il secondo è a circa 2.860GHz.
-\\Come si vede chiaramente dai due grafici il valore di $|S_{11}|_{dB}$ è inferiore nel secondo range di frequenze, ed infatti il deflettore lavora a 2.856GHz proprio per questo motivo.
+Come si nota facilmente il primo gruppo di modi è a circa 1.976 GHz, mentre il secondo è a circa 2.860 GHz.
+\\Come si vede chiaramente dai due grafici il valore di $|S_{11}|_{dB}$ è inferiore nel secondo range di frequenze, ed infatti il deflettore lavora a 2.856 GHz proprio per questo motivo.
 
 
 \chapter{Deflettore RF (banda S): modi di tipo TM$_{010}$}
@@ -86,7 +86,7 @@ Il risultato è il seguente.
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/2_1_e_impedenza_db.png}
     \caption{Misura dell'impedenza in dB e relativa banda a -3dB.}
 \end{figure}
-Dalla misura ricaviamo la banda, pari a 280KHz, da cui poi è facile ricavare $Q_0$:
+Dalla misura ricaviamo la banda, pari a 280 kHz, da cui poi è facile ricavare $Q_0$:
 \begin{equation}
     Q_0=\frac{f_0}{BW}=7.0585\cdot 10^3
 \end{equation}
@@ -264,35 +264,36 @@ Da questa ricaviamo $Q_0$ come:
     Q_0=6832.0 \pm 6.2
 \end{equation}
 
-\section{Confronto tra la frequenza di risonanza teorica, misurata e valutata tramite matlab}
-Mostriamo di seguito una tabella con i tre valori della frequenza di risonanza, uno trovato dalla misura
-(pedice m), una teorica (pedice t), e una trovata tramite matlab (pedice M).
+\section{Confronto tra la frequenza di risonanza misurata e valutata tramite matlab}
+Mostriamo di seguito una tabella con i due valori della frequenza di risonanza, uno trovato dalla misura
+(pedice m), e una trovata tramite matlab (pedice M).
 \begin{center}
-    \begin{tabular}{|c|c|c|c|c|}
+    \begin{tabular}{|c|c|c|}
         \hline
-     &$f_{0m}$ & $f_{0t}$ & $f_{0M}$ \\ \hline
-     & 1.97637 GHz &   &  1.97637 GHz \\ \hline
+     &$f_{0m}$ & $f_{0M}$ \\ \hline
+     & 1.97637 GHz &  1.97637 GHz \\ \hline
 \end{tabular}
 \end{center}
+Come si nota i valori sono identici, ma questo ovviamente risulta per impostazione dello script matlab.
 
-\section{Confronto tra il fattore di qualità teorico, misurato e valutato tramite matlab}
+\section{Confronto tra il fattore di qualità misurato e valutato tramite matlab}
 Mostriamo di seguito una tabella con i valori del fattore di qualità $Q_0$:
-uno teorico (pedice $t$), due ottenuti dalla misura della fase di $S_{11}$
+due ottenuti dalla misura della fase di $S_{11}$
 (pedice $S_{11}$), due ricavati dall'impedenza (pedice $Z$), e uno
 ottenuto tramite la routine Matlab (pedice $M$).
 
 \begin{center}
-    \begin{tabular}{|c|c|c|c|c|c|c|}
+    \begin{tabular}{|c|c|c|c|c|c|}
         \hline
-        &$Q_{0t}$ & $Q_{0S_{11}}^{(1)}$ & $Q_{0S_{11}}^{(2)}$ 
+        & $Q_{0S_{11}}^{(1)}$ & $Q_{0S_{11}}^{(2)}$ 
         & $Q_{0Z}^{(1)}$ & $Q_{0Z}^{(2)}$ & $Q_{0M}$ \\ \hline
-        &  & 6832 & 7187
+        & 6832 & 7187
         & 7058 & 6925.3 & 7122 \\ \hline
     \end{tabular}
 \end{center}
 
 
-\section{Confronto tra il fattore di accoppiamento teorico, misurato e valutato tramite matlab}
+\section{Confronto tra il fattore di accoppiamento misurato e valutato tramite matlab}
 Mostriamo infine una tabella con i tre valori del fattore di accoppiamento, uno trovato dalla misura
 (pedice m), e uno trovato tramite matlab (pedice M).
 
@@ -392,7 +393,7 @@ il modulo è molto più grande nel caso di chiusura con carico adattato (-6.07dB
 \\Il motivo è che il carico adattato costituisce un ulteriore canale di dissipazione per la cavità. Con la porta 3 aperta la potenza viene totalmente riflessa e non esce da quella porta.
 
 \chapter{Deflettore RF (banda S): modi di tipo TM$_{010}$ e TM$_{110}$}
-Di seguito una tabella che riassume la frequenza di risonanza, il fattore di qualità non caricato, il fattore di accoppiamento e di perdita per ogni modo fino ai 3GHz.
+Di seguito una tabella che riassume la frequenza di risonanza, il fattore di qualità non caricato, il fattore di accoppiamento e di perdita per ogni modo fino ai 3 GHz.
 \begin{center}
     \begin{tabular}{|c|c|c|c|c|}
         \hline
@@ -425,7 +426,7 @@ per valutarne i modi nell'intorno di questa frequenza.
      Frequenza (GHz) &  11.223 & 11.2532 & 11.3076 & 11.3762 & 11.422 \\ \hline
 \end{tabular}
 \end{center}
-Come si nota facilmente il modo con $|S_{11}|$ minore è quello a 11.422 GHz, che corrisponde al modo di lavoro della cavità, dichiarato a 11.424GHz. 
+Come si nota facilmente il modo con $|S_{11}|$ minore è quello a 11.422 GHz, che corrisponde al modo di lavoro della cavità, dichiarato a 11.424 GHz. 
 
 \section{Misura della frequenza di risonanza, del fattore di qualità e di accoppiamento del modo criticamente accoppiato}
 Il modo criticamente accoppiato è quello con $\beta=1$. 
@@ -448,10 +449,10 @@ Di seguito le figure dei vari passaggi.
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/5_2_impedenza.png}
     \caption{Misura del modulo dell'impedenza.}
 \end{figure}
-Dall'ultimo grafico ricaviamo la BW, pari a 1.8MHz.
+Dall'ultimo grafico ricaviamo la BW, pari a 1.8 MHz.
 \\Dalla banda è facile ricavare il fattore di qualità non caricato:
 \begin{equation}
-    Q_0=\frac{f_0}{BW}=\frac{11.422 G}{1.8 M}=6345.6
+    Q_0=\frac{f_0}{BW}=\frac{11.422\,\mathrm{GHz}}{1.8\,\mathrm{MHz}}=6345.6
 \end{equation}
 Il fattore di accoppiamento della cavità è ovviamente 1, poiché siamo in una guida criticamente accoppiata.
 \\Se ne ottiene anche la conferma definitiva dalla misura su Smith chart, dove la circonferenza passa esattamente per l'origine.
