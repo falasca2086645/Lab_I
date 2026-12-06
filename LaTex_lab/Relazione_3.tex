@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper,oneside]{book}
 \newcommand{\NumeroRelazione}{3}
 
-\newcommand{\TitoloRelazione}{Titolo}
+\newcommand{\TitoloRelazione}{Misura di elementi elementi concentrati}
 \input{common/preambolo}
 
 \begin{document}
@@ -12,6 +12,187 @@
 
 \mainmatter
  
-\chapter{AAA}
+\chapter{Misura di riflessione di un resistore a 6 ohm}
+La prima misura è svolta su un resistore a 6 ohm saldato su un connettore ad N. Il modello circuitale equivalente è il seguente.
+
+\begin{figure} [H]
+    \centering
+\begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\draw (9, 11) to[american resistor] (11.75, 11);
+	\draw (11.75, 11) to[cute inductor] (14.25, 11);
+	\draw (9, 8.5) to[short] (14.25, 8.5);
+	\draw (14.25, 11) to[short] (14.25, 8.5);
+	\draw (9, 11) to[short] (8.5, 11);
+	\draw (9, 8.5) to[short] (8.25, 8.5);
+	\draw (8.5, 11) to[short] (8.25, 11);
+	\node[shape=rectangle, rotate=90, minimum width=1.59cm, minimum height=0.965cm] at (8.25, 9.75){} node[anchor=north west, align=left, text width=1.202cm, inner sep=6pt, rotate=90] at (7.75, 8.938){Porta 1};
+	\draw (9, 10.5) to[capacitor] (9, 9);
+	\draw (9, 10.5) to[short] (9, 11);
+	\draw (9, 9) to[short] (9, 8.5);
+	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.465cm] at (9.875, 9.5){} node[anchor=north west, align=left, text width=0.327cm, inner sep=6pt] at (9.5, 9.75){C};
+	\node[shape=rectangle, minimum width=0.965cm, minimum height=0.465cm] at (10.5, 11.5){} node[anchor=north west, align=left, text width=0.577cm, inner sep=6pt] at (10, 11.75){R};
+	\node[shape=rectangle, minimum width=1.215cm, minimum height=0.465cm] at (13.375, 11.5){} node[anchor=north west, align=left, text width=0.827cm, inner sep=6pt] at (12.75, 11.75){L};
+\end{tikzpicture}
+\caption{Circuito equivalente della resistenza misurata.}
+\end{figure}
+Siamo passati quindi a misurare tramite il vector network analizer (VNA) l'impedenza e il coefficente di riflessione. Ricordiamo che per miusurare l'impedenza
+lo strumento misura il coefficente di riflessione e poi ricava matematicamente l'impedenza, quindi le due misure sono equivalenti.
+L'equazione che lega il coefficente di riflessione in ingresso e l'impedenza di ingresso è:
+\begin{equation}
+	Z_{in}=50 \frac{1+S_{11}}{1-S_{11}}
+\end{equation}
+
+\section{Parte reale dell'impedenza d'ingresso}
+La misura della parte reale dell'impdenza è la seguente:
+\begin{figure} [H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_1_RE_zin.png}
+	\caption{Misura della parte reale dell'impedenza di ingresso.}
+\end{figure}
+Per stimare il valore della resitenza abbiamo eseguito un linear fit a base frequenze, come nel seguente grafico
+\begin{figure} [H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_1_1_Re_zin_linear_fit.png}
+	\caption{Misura della parte reale dell'impedenza di ingresso con linear fit a basse frequenze.}
+\end{figure}
+Dal linear fit abbiamo ricavato l'intercetta con l'asse delle ordinate per ricavare la resistenza: 
+\begin{equation}
+	\overline{q}= 5.713554022812274 \quad \Omega, \quad \sigma_q= 0.021703087226009 \quad \Omega
+\end{equation}
+In conclusione abbiamo:
+\begin{equation}
+	R=5.71 \pm 0.03 \Omega
+\end{equation}
+Alla risonanza (la prima) misuriamo $1393.56 \Omega$ a 442.288 MHz. Questo valore è legato alla resisntenza. Dal circuito ricaviamo:
+
+
+\begin{equation}
+Z_{\text{in}}(\omega) = \frac{(R + j\omega L) \cdot \frac{1}{j\omega C}}{R + j\omega L + \frac{1}{j\omega C}} = \frac{R + j\omega L}{(1 - \omega^2 L C) + j\omega R C}
+\end{equation}
+
+\begin{equation}
+Z_{\text{in}}(\omega) = \frac{(R + j\omega L)\big[(1 - \omega^2 L C) - j\omega R C\big]}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
+\end{equation}
+
+\begin{equation}
+\text{Re}(Z_{\text{in}}) = \frac{R(1 - \omega^2 L C) + (\omega L)(\omega R C)}{(1 - \omega^2 L C)^2 + (\omega R C)^2} = \frac{R - \omega^2 R L C + \omega^2 R L C}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
+\end{equation}
+
+\begin{equation}
+\text{Re}(Z_{\text{in}}) = \frac{R}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
+\end{equation}
+
+\begin{equation}
+\lim_{\omega \to 0} \text{Re}(Z_{\text{in}}) = R
+\end{equation}
+
+
+\begin{equation}
+\text{Re}(Z_{\text{in}})_{\text{res}} = \frac{R}{0 + \omega_0^2 R^2 C^2} = \frac{R}{\left(\frac{1}{L C}\right) R^2 C^2} \approx \frac{L}{R C}
+\end{equation}
+
+\begin{equation}
+\begin{cases}
+L C \approx \dfrac{1}{\omega_0^2} \\[10pt]
+\dfrac{L}{C} \approx R \cdot \text{Re}(Z_{\text{in}})_{\text{res}}
+\end{cases}
+\implies
+\begin{cases}
+L \approx \dfrac{\sqrt{R \cdot \text{Re}(Z_{\text{in}})_{\text{res}}}}{\omega_0} \\[10pt]
+C \approx \dfrac{1}{\omega_0 \sqrt{R \cdot \text{Re}(Z_{\text{in}})_{\text{res}}}}
+\end{cases}
+\end{equation}
+
+Quindi il valore dell'impedenza alla risonanza è inversamente proporzionale al valore della resistneza.
+
+\section{Parte immaginaria dell'impedenza di ingresso}
+Siamo passati poi a misurare la parte immaginaria dell'impedenza d'ingresso. Il risultato è il seguente:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_2_ImZin.png}
+	\caption{Misura della parte immaginaria dell'impedenza d'ingresso.}
+\end{figure}
+Dalla misura è facile ricavare la prima frequenza di risonanza individuando la frequenza dove si annulla la parte immaginaria:
+\begin{equation}
+	f_0 = \frac{1}{2\pi\sqrt{LC}} = 442.288\,\text{MHz}
+\end{equation}
+Riprendendo l'equazione precedente per $Z_{\text{in}}$, possiamo riscrivere la sua parte immaginaria come:
+\begin{equation}
+\text{Im}(Z_{\text{in}}) = \frac{\omega L (1 - \omega^2 L C) - \omega R^2 C}{(1 - \omega^2 L C)^2 + (\omega R C)^2} = \frac{\omega \big[ L(1 - \omega^2 L C) - R^2 C \big]}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
+\end{equation}
+A basse frequenze possiamo scrivere:
+\begin{equation}
+\text{Im}(Z_{\text{in}}) = \frac{\omega \big[ L(1 - \omega^2 L C) - R^2 C \big]}{(1 - \omega^2 L C)^2 + (\omega R C)^2} \underset{\omega \to 0}{\approx} \omega (L - R^2 C)
+\end{equation}
+Eseguendo quindi un linear fit a basse frequenze la pendenza sarà pari a $2\pi (L-R^2C)$.
+I valori trovati sono:
+\begin{equation}
+	\overline{p} = 2.133911755949686 \cdot 10^{-7}\,\frac{\Omega}{\text{Hz}}, \qquad \sigma_p = 4.210750508844587 \cdot 10^{-9}\,\frac{\Omega}{\text{Hz}}
+\end{equation}
+Possiamo quindi riscrivere:
+\begin{equation}
+	2\pi (L - R^2 C) = 2\pi \left(L - R^2 \cdot \frac{1}{\omega_0^2 L}\right) = p
+\end{equation}
+Ricordando il valore della resistenza stimato in precedenza ($R = 5.71 \pm 0.03\,\Omega$), possiamo ricavare $L$ e la sua incertezza propagata come:
+\begin{equation}
+\overline{L} = \frac{\overline{p}}{4\pi} + \sqrt{\left(\frac{\overline{p}}{4\pi}\right)^2 + \left(\frac{R}{\omega_0}\right)^2} = 34.09\,\text{nH}
+\end{equation}
+\begin{equation}
+\sigma_L = \sqrt{\left(\frac{\partial L}{\partial p}\sigma_p\right)^2 + \left(\frac{\partial L}{\partial R}\sigma_R\right)^2} \approx 0.67\,\text{nH}
+\end{equation}
+Quindi in conclusione:
+\begin{equation}
+	L = 34.09 \pm 0.67\,\text{nH}
+\end{equation}
+Dato $L$ risulta quindi facile ricavare la capacità $C$ grazie alla frequenza di risonanza:
+\begin{equation}
+C = \frac{1}{(2\pi f_0)^2 L} \simeq 3.80\,\text{pF}
+\end{equation}
+\begin{equation}
+\sigma_C = C \cdot \frac{\sigma_L}{L} \simeq 0.07\,\text{pF}
+\end{equation}
+\begin{equation}
+C = 3.80 \pm 0.07\,\text{pF}
+\end{equation}
+Infine ricaviamo il fattore di qualità $Q$ e la relativa incertezza come:
+\begin{equation}
+	Q = \frac{\omega_0 L}{R} \simeq 16.59
+\end{equation}
+\begin{equation}
+	\sigma_Q = Q \sqrt{\left(\frac{\sigma_L}{L}\right)^2 + \left(\frac{\sigma_R}{R}\right)^2} \simeq 0.34
+\end{equation}
+\begin{equation}
+	Q = 16.59 \pm 0.34
+\end{equation}
+
+\section{Confronto tra l'impedenza misurata con quella valutata tramite la misura di $S_{11}$}
+Abbiamo poi misurato l'$S_{11}$ e usato l'equazione presentata in precedenza per graficare la parte reale e imamginaria dell'impedenza di ingresso in modo da confrontare con i valori di impedenza misurati.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_3_re_misuratovs_calcolato.png}
+	\caption{Grafico della parte reale dell'impdenza d'ingresso misurata (rosso) e calcoalta (blu).}
+\end{figure}  
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_3_Im_misuratovs_calcolato.png}
+	\caption{Grafico della parte immaginaria dell'impdenza d'ingresso misurata (rosso) e calcoalta (blu).}
+\end{figure}  
+Come ci aspettavamo le curve coincidono perfettamente, poiché il VNA stesso per misurare l'impedenza misura in realtà il coefficente di riflessione, e poi ricava l'impedenza, proprio come abbiamo fatto noi in questo punto.
+
+\section{Confronto tra il $|S_{11}|$ misurato e l' $S_{11}$ su Smith chart rispetto al modello teorico}
+Contia, 1.4
+
+
+\chapter{Misura di riflessione di un condensatore in parallelo}
+
+\chapter{Misura di riflessione di un divisore di potenza con una porta chiusa su un induttore}
+
+\chapter{Misura di trasmissione di un resistore a 6 ohm}
+
+\chapter{Misura di trasmissione di un condensatore in parallelo}
+
+\chapter{Misura di trasmissione di un divisore di potenza con una porta chiusa su un induttore}
+
 
 \end{document}

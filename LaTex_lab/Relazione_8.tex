@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper,oneside]{book}
 \newcommand{\NumeroRelazione}{8}
 
-\newcommand{\TitoloRelazione}{Titolo}
+\newcommand{\TitoloRelazione}{Misura di segnali complessi e dispositivi non lineari con l'analizzatore di spettro}
 \input{common/preambolo}
 
 \begin{document}
@@ -99,6 +99,59 @@ Dalla tabella si nota un andamento all'incirca lineare fino a -2 dBm, poichè la
 
 
 \chapter{Risposta in frequenza di uno step recovery diode}
+\section{Misura dell'amplificatore}
+Applicando un segnale da 30 MHz in ingresso all'amplificatore con potenza di 5 dBm abbiamo misurato le prime tre armoniche del segnale di uscita.
+\\Come ci aspettavamo, abbiamo tre segnali, ognuno ad un multiplo della frequenza portante, a 30 MHz, a 60MHz e a 90MHz.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_1_misura_prime_3_armoniche.png}
+    \caption{Misura delle prime tre armoniche dell'amplificatore.}
+\end{figure}
+Ovviamente il primo segnale ha un valore di picco molto maggiore, pari a circa 21 dBm. Gli altri due segnali, che invece sono dovuti a non linearità e dovrebbero non essere presenti idealmente, hanno valori molto inferiori, pati a circa -11 e -15 dBm rispettivamente.
+
+\section{Misura dello spettro d'uscita del diodo}
+Siamo passati poi a misurare lo spettro di uscita del diodo. Abbiamo preso la misura tra 10MHz e 3 GHz.
+\begin{figure} [H]
+\centering
+\end{figure}
+Mancaaaaaa
+
+\section{Msiura del segnale tramite oscilloscopio}
+Abbiamo poi verificato il segnale tramite l'oscilloscopio, lo abbiamo quindi misurato nel tempo.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_4_osc.png}
+    \caption{Misura del segnale in usicta tramite oscilloscopio.}
+\end{figure}
+Come si vede dai marker, la frequenza del segnale è pari a 30MHz, come impostato da generatore. Il segnale ha un sengale di picco di circa 8.5V.
+\\Le distorsioni hanno effetto soprattutto verso il picco positivo, dove il picco non è quello di una classica sinusoide, ma ha delle oscillazioni e una leggera sovraelongazione.
+
+\section{Misura del segnale con filtro collegato in uscita}
+Come ultima misura, abbiamo inserito un filtro tra il diodo e lo SPA. La rete risonante ha frequenza di risonanza pari a 2.85GHz.
+\\Per prima cosa abbiamo misurato le armoniche intorno a 2.85GHz con sorgente a 30 MHz. Vediamo due segnali, uno a 2.83 GHz e uno a 2.86 GHz, con una potenza molto bassa, come ci aspettiamo da armoniche di ordine elevato.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_5_1_misura_base.png}
+    \caption{Misura delle armoniche intorno a 2.85 GHz con span di 100MHz.}
+\end{figure}
+Abbiamo poi rimosso il filtro per vedere il suo effetto sul nostro segnale.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_5_2_no_filtro.png}
+    \caption{Misura del segnale in uscita dal diodo senza filtro, centrata a 2.85  GHz con span di 100MHz.}
+\end{figure}
+Come si nota, appare una terza armonica a circa 2.89 GHz, che prima non appariva in quanto rimossa dal filtro.
+\\Inoltre gli altri due picchi hano valori molto maggiori (circa 20 dB in più), e anche in questo caso la causa è il filtro, che nel caso precedente riduceva la potenza del segnale.
+\\Per concludere abbiamo aumentato lo span in modo da misurare con lo strumento dieci armoniche senza filtro, per poi vedere l'effetto del filtro.
+\\In rosso abbiamo graficato la misura senza filtro, e in blu quella con il filtro montato.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_5_finale_10_armoniche_sovrapposto.png}
+    \caption{Misura centrata a 2.85 GHz con span di 150 MHz dell'uscita del diodo senza filtro (rosso) e con filtro (blu).}
+\end{figure}
+Come ci aspettavamo, tutte le armoniche oltre alle prime due più vicine alla frequenza di risonanza (2.83 e 2.86 GHz), sono state completamente filtrate. 
+\\ Inoltre, la potenza dei segnali e del rumore è inoltre molto ridotta, proprio per effetto del filtro.
 
 
 \end{document}
+
