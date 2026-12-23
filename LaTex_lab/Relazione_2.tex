@@ -7,173 +7,150 @@
 \begin{document}
 \input{common/copertina}
 
-\frontmatter 
+\frontmatter
 \tableofcontents
 
 \mainmatter
 
-
+% =====================================================================
+%  CAPITOLO 1 - Punti 1.1 e 1.2 della practice
+% =====================================================================
 \chapter{Misurazione di frequenza e ampiezza di un segnale sinusoidale}
-La misurazione è riassunta nel seguente figura \ref{fig:pna_sa}, l'obiettivo è osservare il segnale sinusoidale generato dal Synthesizer a 1.25 GHz sullo Spectrum Analyzer.
+\chaptermark{Frequenza e ampiezza di una sinusoide}
+\label{cap:sinusoide}
 
+La misura è riassunta nella Figura~\ref{fig:pna_sa}: l'obiettivo è osservare sullo Spectrum Analyzer (SPA) il segnale sinusoidale prodotto dal synthesizer del banco, impostato a 1.25\,GHz e $-20$\,dBm e collegato all'ingresso dello strumento con un cavo coassiale.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[
         block/.style={draw, thick, rectangle, minimum width=3.4cm, minimum height=2cm, align=center},
         conn/.style={draw, thick, circle, inner sep=0pt, minimum size=0.25cm, fill=white}
     ]
-        % Blocchi
         \node[block] (pna) {PNA Agilent\\Synthesizer};
         \node[block, right=5cm of pna] (sa) {Spectrum\\Analyzer};
- 
-        % Connettori
+
         \node[conn] (c1) at (pna.east) {};
         \node[conn] (c2) at (sa.west) {};
- 
-        % Cavo coassiale (due linee parallele)
+
         \draw[thick] ([yshift=1.5pt]c1.east) -- ([yshift=1.5pt]c2.west);
         \draw[thick] ([yshift=-1.5pt]c1.east) -- ([yshift=-1.5pt]c2.west);
         \node[above=5pt] at ($(c1)!0.5!(c2)$) {\small Coassiale};
     \end{tikzpicture}
-    \caption{Collegamento tramite cavo coassiale tra PNA Agilent Synthesizer e Spectrum Analyzer.}
+    \caption{Collegamento tramite cavo coassiale fra il synthesizer e lo Spectrum Analyzer.}
     \label{fig:pna_sa}
 \end{figure}
 
-Sullo schermo dello SPA (figura \ref{fig:1_1}) si osserva un picco in frequenza con portante [1.252 GHz] ed una potenza di segnale di [-21.267 dBm]. Sul PNA Agilent avevamo impostato una potenza di segnale di -20dBm la differenza tra la potenza di segnale emesso e la potenza di segnale ricevuto è dovuto da contribuiti di perdite, come ad esempio le perdite lungo il cavo coassiale.
+Per l'incertezza sulla misura di frequenza la practice fornisce la relazione suggerita dal costruttore dello strumento,
+\begin{equation}
+\mathrm{Max.\ deviation} = \pm\left( f \cdot \mathrm{Ref.\ freq.} + 2\,\% \cdot \mathrm{SPAN} + 20\,\% \cdot \mathrm{RBW}\right),
+\label{eq:deviazione}
+\end{equation}
+dove $\mathrm{Ref.\ freq.} = 10^{-6}$. La useremo in questo capitolo e in tutti i successivi; tutte le incertezze sono arrotondate per eccesso all'ultima cifra riportata.
 
+\section{Osservazione con SPAN di 3 GHz}
+\label{sec:1_1}
+Impostando frequenza centrale 1.5\,GHz, SPAN 3\,GHz e reference level 10\,dBm si ottiene la traccia di Figura~\ref{fig:1_1}. Si osservano due contributi: la riga della portante, letta a 1252\,MHz con una potenza di $-21.27$\,dBm, e una riga a frequenza nulla di ampiezza molto maggiore, pari a 5.91\,dBm.
 
-\begin{figure}
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\textwidth]{./Images/Relazione2_Foto/1_1_Misura_Sinusoide_1_5G_-20dBm_span_3Ghz_ref_level_10dBm_FIGURE.png} 
-    \caption{Misura Sinusoide 1.5Ghz, Potenza segnale: -20dBm, span=3Ghz, ref\_level=10dBm}
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_1_2_span3GHz.png}
+    \caption{Spettro osservato con frequenza centrale 1.5\,GHz, SPAN 3\,GHz e reference level 10\,dBm. La portante del synthesizer è a 1.25\,GHz.}
     \label{fig:1_1}
 \end{figure}
-Per eseguire una misura maggiormente precisa andiamo a diminuire la Resolution Bandwidth (RBW), in modo che l'incertezza sul valore della frequenza sia minore come si vede nella formula \ref{formula_1}, ed allargandando conseguentemente lo SPAN per avere una visualizzazione migliore. Durante la misurazione abbiamo scelto una Resolution Bandwidth (RBW) = 30Hz ed uno SPAN = 1kHz. Ottenendo il grafico in figura \ref{fig:1_2}.
-\begin{equation} [H]
-    Max. deviation = \pm (frequency \times Ref.frequency + 2\% \times SPAN+20\% \times RBW)
-    \label{formula_1}
-\end{equation}
 
-\begin{figure} [H]
+A questo span la traccia ha 751 punti fra 0 e 3\,GHz, cioè un punto ogni 4\,MHz: la portante, generata a 1.25\,GHz, cade fra due punti della traccia e lo strumento la riporta sul punto adiacente a 1252\,MHz. L'incertezza di frequenza data dalla (\ref{eq:deviazione}) è qui dominata dal termine $2\,\% \cdot \mathrm{SPAN}$ e vale circa $\pm 60$\,MHz, per cui la lettura è pienamente compatibile con la frequenza impostata. Per la stessa ragione anche la lettura di ampiezza è poco affidabile: un segnale che cade fra due punti viene letto a un livello inferiore a quello vero. Il confronto quantitativo con la potenza impostata sul synthesizer è quindi rimandato al paragrafo successivo, dove la misura viene ripetuta con impostazioni adeguate.
+
+La riga a frequenza nulla non è prevista dalla teoria per il segnale in ingresso ed è dovuta al \emph{LO feedthrough}, detto anche \emph{zero-frequency response}, cioè all'accoppiamento parassita dell'oscillatore locale all'interno dello SPA. Lo strumento contiene infatti un mixer supereterodina, nel quale il segnale di ingresso viene convertito a una frequenza minore:
+\begin{equation}
+f_{IF} = |f_{RF} - f_{LO}| ,
+\end{equation}
+dove $f_{RF}$ è la frequenza del segnale a radiofrequenza applicato all'ingresso, $f_{LO}$ quella dell'oscillatore locale interno e $f_{IF}$ la frequenza intermedia alla quale il segnale convertito viene filtrato ed elaborato. Nel caso di conversione con $f_{LO} > f_{RF}$ si ha $f_{LO} = f_{RF} + f_{IF}$, per cui quando lo strumento analizza frequenze prossime a zero risulta $f_{LO} \simeq f_{IF}$. A causa dell'isolamento non ideale del mixer, parte del segnale dell'oscillatore locale raggiunge direttamente gli stadi a frequenza intermedia senza subire la conversione, e viene visualizzata come una risposta spuria a bassa frequenza. La stessa osservazione vale per le misure dei capitoli successivi, nelle quali compare una riga a frequenza nulla non prevista per nessuno dei segnali applicati.
+
+\section{Misura di frequenza e ampiezza con incertezza}
+\label{sec:1_2}
+Per rendere minima l'incertezza sulla frequenza occorre agire sui due termini dominanti della (\ref{eq:deviazione}), cioè ridurre sia lo SPAN sia la RBW. Abbiamo scelto SPAN $=1$\,kHz e RBW $=30$\,Hz, i valori più piccoli compatibili con un tempo di scansione accettabile: ridurre la RBW allunga la scansione, e per compensare occorre ridurre anche lo SPAN. Si ottiene la traccia di Figura~\ref{fig:1_2}.
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\textwidth]{./Images/Relazione2_Foto/1.2MISURAFREQEPOTSEGNALECONRBW30HZESPAN1KHZFIGURA.png} 
-    \caption{}
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_1_3_span1kHz.png}
+    \caption{Portante misurata con SPAN 1\,kHz e RBW 30\,Hz. La linea tratteggiata è il fondo mediano della traccia, pari a $-87.8$\,dBm.}
     \label{fig:1_2}
 \end{figure}
-Il valore misurato della frequenza con incertezza è:
+
+Il massimo della traccia cade a 1.2499996\,GHz. Con $f = 1.25$\,GHz, SPAN $=1$\,kHz e RBW $=30$\,Hz la (\ref{eq:deviazione}) dà un'incertezza di $\pm(1250 + 20 + 6)\,\mathrm{Hz} = \pm 1276$\,Hz, per cui
 \begin{equation}
-f = [1.2500000 \pm 0.0000013 GHz]
+f = (1.2499996 \pm 0.0000013)\ \mathrm{GHz} .
 \end{equation}
 
-Sulla misura di potenza, il costruttore suggerisce un massimo di incertezza di 0.5 dB se:
+Sulla misura di potenza il costruttore indica un'incertezza massima di 0.5\,dB se:
 \begin{itemize}
-\item i livelli di ampiezza sono compresi tra 10 e -70dBm;
-\item  RBW < 100kHz;
-\item  S/N >16 dB.
+\item i livelli di ampiezza sono compresi fra $+10$ e $-70$\,dBm;
+\item $\mathrm{RBW} < 100$\,kHz;
+\item $S/N > 16$\,dB.
 \end{itemize}
- Tutte queste condizioni sono soddisfatte in particolar modo l'\(SNR = -21 dBm-(-85dBm) = 64 dB\).
- 
+Tutte e tre le condizioni sono soddisfatte: il livello letto è $-21.07$\,dBm, la RBW è 30\,Hz e il rapporto segnale/rumore, valutato rispetto al fondo mediano della traccia ($-87.8$\,dBm), vale 67\,dB. Si ha quindi
 \begin{equation}
-P_s = [-21.1 dBm \pm 0.5\ dB]
+P_s = (-21.07 \pm 0.50)\ \mathrm{dBm} .
 \end{equation}
-Per esprimere la misura in mW: \(P_s(mW) = 10^\frac{P_s,dBM}{10} = 7.82 \mu W\).
-\\
-Per convertire l'incertezza ne vado a valutare il valore percentuale:
+Per esprimere la misura in milliwatt si usa la definizione del dBm, $P_s[\mathrm{mW}] = 10^{\,P_s[\mathrm{dBm}]/10} = 7.82 \cdot 10^{-3}$\,mW, mentre l'incertezza espressa in dB diventa un'incertezza relativa, $\Delta P_s / P_s = 10^{\,0.5/10} - 1 = 12.2\,\%$, da cui
 \begin{equation}
-\Delta P_s = 100(10^\frac{0.5}{10}-1) = 12.2\%
+P_s = (7.82 \pm 0.95)\ \mathrm{\mu W} = (0.00782 \pm 0.00095)\ \mathrm{mW} .
 \end{equation}
-\begin{equation}
-P_s = [0.00782 \pm 0.00096\ mW]
-\end{equation}
+Il 12.2\,\% è lo scarto verso l'alto; verso il basso l'incertezza vale il 10.9\,\%, e fra i due si è adottato il maggiore. La potenza misurata è infine inferiore di 1.07\,dB a quella impostata sul synthesizer: la differenza comprende l'attenuazione del cavo coassiale e dei connettori a 1.25\,GHz e l'accuratezza di livello assoluto dei due strumenti, che la practice non specifica.
 
+% =====================================================================
+%  CAPITOLO 2 - Punto 2.1 della practice
+% =====================================================================
+\chapter{Misurazione del DANL}
+\chaptermark{Misurazione del DANL}
+\label{cap:danl}
 
-Un ultimo aspetto importante da analizzare è il contributo misurato a frequenze basse (tra 0 e qualche centinaio di KHz), non previsto dalla teoria. Questo fenomeno è legato al LO feedthrough, detto anche zero-frequency response, dovuto
- all'accoppiamento parassita dell'oscillatore locale all'interno dello SPA.
-All'interno dello SPA abbiamo un mixer supereterodina, in cui il segnale in ingresso viene convertito in frequenza minore:
-\begin{equation}
-    f_{IF} = |f_{RF} - f_{LO}|
-\end{equation}
-Dove $f_{RF}$ è la frequenza del segnale a radiofrequenza applicato all'ingresso dello strumento, $f_{LO}$ è la frequenza
- dell'oscillatore locale interno, utilizzato per effettuare la conversione, e $f_{IF}$ è la frequenza intermedia, alla quale
- il segnale convertito viene filtrato e successivamente elaborato. Nel caso di conversione con $f_{LO}>f_{RF}$, si ha
-$f_{LO}=f_{RF}+f_{IF}$. Quando lo strumento analizza frequenze prossime a zero, risulta quindi $f_{LO}\simeq f_{IF}$.
-A causa dell'isolamento non ideale del mixer, parte del segnale dell'oscillatore locale può propagarsi direttamente verso gli
-stadi a frequenza intermedia, senza subire la conversione desiderata. Tale contributo può essere rilevato dallo strumento
-e visualizzato come una risposta spuria a basse frequenze.
-\\Questa valutazione rimane valida anche per le misurazioni dei paragrafi successivi, in cui compaiono contributi a
- bassa frequenza non previsti per nessuno dei segnali misurati.
+Con un carico da 50\,$\Omega$ all'ingresso dello SPA si misura la potenza di rumore dello strumento riportata all'ingresso (\emph{Displayed Average Noise Level}) a 1.5\,GHz. Le impostazioni indicate dalla practice sono: Center Frequency $=1.5$\,GHz, SPAN $=1$\,MHz, RBW $=10$\,kHz, RBW/VBW $=10$, attenuazione $=0$\,dB, detector Sample e Trace Average. Si ottiene la traccia di Figura~\ref{fig:DANL}.
 
-
-
-
-
-
-
-
-\chapter{Misurazioni del DANL}
-Dopo aver configurato lo SPA con ingresso un carico da 50 \(\Omega\) vogliamo misurare la potenza di rumore dello strumento riportata in ingresso (Displayed Average Noise Level) a 1.5 GHz.
-
-Sullo SPA sono state adoperate le seguenti impostazioni: Center Frequency = 1.5 GHz; SPAN = 1 MHz; RBW = 10 kHz; RBW/VBW = 10; Attenuation = 0 dB. Utilizzando le funzioni “Detector Sample” e “Trace Average” fornite dallo SPA, è stato valutato il DANL(figura \ref{fig:DANL}), il quale è strettamente dipende dalla banda ovvero dal RBW:
-\begin{equation}
-DANL@10kHz = [-102.119 dBm]
-\end{equation}
-
-Dalla teoria sappiamo che ogni fattore 10 di RBW sposta il DANL di 10 dB, come si osserva nella seguente formula:
-\begin{equation}
-DANL@1Hz = DANL@RBW -10log\frac{RBW}{1Hz}
-\end{equation}
-Di conseguenza:
-\begin{equation}
-DANL@1Hz =DANL@10kHz - 10log\frac{10kHz}{1Hz} =-142.119 dBm.
-\end{equation}
-\begin{figure} [H]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\textwidth]{./Images/Relazione2_Foto/2_1Misura_Potenza_Rumore_1_5Ghz_SPAN1Mhz_RBW10kHz_VBW1kHz_Att0_FIGURE.png} 
-    \caption{Misura DANL@10kHz}
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_2_1_danl.png}
+    \caption{Traccia di rumore con carico da 50\,$\Omega$ all'ingresso, SPAN 1\,MHz e RBW 10\,kHz, con detector Sample e Trace Average.}
     \label{fig:DANL}
 \end{figure}
-La verifica sperimentale di questo concetto teorico è fatto in figura \ref{fig:overlap_grafici_DANL} e si osserva come alla diminuzione di un fattore 10 della RBW entra di fatto meno rumore medio nello strumento inteso come un abbassamento di 10 dB del DANL.
-\\
-La curva verde rappresenta il DANL@100kHz = [-92.3095 dBm]. 
-\\
-La curva rossa rappresenta il DANL@10kHz = [-102.119 dBm]. 
-\\
-La curva blu rappresenta il DANL@1kHz = [-111.856 dBm]. 
 
-\begin{figure} [H]
+Il valore letto a 1.5\,GHz è
+\begin{equation}
+\mathrm{DANL}@10\,\mathrm{kHz} = -102.1\ \mathrm{dBm} .
+\end{equation}
+Lo riportiamo con una sola cifra decimale perché la traccia, pur mediata dallo strumento, conserva un'escursione punto-punto di 0.65\,dB, che non consente una risoluzione migliore.
+
+Il DANL dipende dalla banda di risoluzione: poiché la potenza di rumore raccolta è proporzionale alla banda, ogni fattore 10 sulla RBW sposta il DANL di 10\,dB, secondo la
+\begin{equation}
+\mathrm{DANL}@1\,\mathrm{Hz} = \mathrm{DANL}@\mathrm{RBW} - 10\log_{10}\frac{\mathrm{RBW}}{1\,\mathrm{Hz}} .
+\end{equation}
+Di conseguenza
+\begin{equation}
+\mathrm{DANL}@1\,\mathrm{Hz} = -102.1 - 10\log_{10}\frac{10\,\mathrm{kHz}}{1\,\mathrm{Hz}} = -142.1\ \mathrm{dBm} .
+\end{equation}
+
+La verifica sperimentale di questo andamento è in Figura~\ref{fig:overlap_DANL}, dove sono sovrapposte tre tracce acquisite con lo stesso centro e lo stesso span e con RBW di 100\,kHz, 10\,kHz e 1\,kHz. I valori letti a 1.5\,GHz sono $-92.3$\,dBm (curva verde), $-102.1$\,dBm (curva rossa) e $-111.6$\,dBm (curva blu).
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\textwidth]{./Images/Relazione2_Foto/Combined_Figure_RBW_1kHz_10kHz_100kHz.png} 
-    \caption{Overlap di tre di tre misure diverse di DANL}
-    \label{fig:overlap_grafici_DANL}
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_2_2_danl_rbw.png}
+    \caption{Sovrapposizione delle tre tracce di rumore acquisite con RBW di 100\,kHz, 10\,kHz e 1\,kHz.}
+    \label{fig:overlap_DANL}
 \end{figure}
 
+I due passi misurati valgono 9.8\,dB fra 100\,kHz e 10\,kHz e 9.5\,dB fra 10\,kHz e 1\,kHz, contro i 10\,dB attesi. Gli scarti sono dello stesso ordine dell'escursione punto-punto delle singole tracce, compresa fra 0.65 e 1.2\,dB, per cui la misura conferma la legge teorica entro la ripetibilità della lettura: riducendo la RBW entra nel filtro di risoluzione una potenza di rumore minore, e il fondo visualizzato si abbassa di circa 10\,dB per decade.
 
-
+% =====================================================================
+%  CAPITOLO 3 - Punti 3.1, 3.2, 3.3 e 3.4 della practice
+% =====================================================================
 \chapter{Spettro di segnali elementari}
-Per questa valutazione di laboratorio abbiamo usato il generatore di segnali per generare vari 
-segnali periodici a 1MHz di frequenza e con ampiezza di picco di 1V (2V di ampiezza picco-picco).
-\\In ogni misurazione con lo SPA abbiamo prima verificato il segnale del generatore tramite
- l'oscilloscopio digitale, in modo da avere una verifica preliminare del segnale generato
- tramite uno strumento a noi più consono. 
-\\Per tutte le misurazioni il generatore di segnale è stato impostato come impedenza di
- uscita $50\Omega$, poichè con il generatore usato è possibile impostare l'impedenza di uscita a
- $50\Omega$ oppure a "High Impedence". Ovviamente la scelta è stata fatta poiché il nostro SPA ha
-una impedenza di ingresso di $50\Omega$, e in questo modo abbiamo ottenuto il massimo
- adattamento, e coefficiente di riflessione nullo.
+\chaptermark{Spettro di segnali elementari}
+\label{cap:elementari}
 
-\section{Misurazione di un segnale sinusoidale con oscilloscopio e SPA}
-In questo caso abbiamo usato il generatore per ottenere un segnale sinusoidale con le specifiche 
-viste sopra. Per queste misurazioni abbiamo impostato la RBW a 1KHz, minimizzando anche qui il
- rumore senza ottenere variazioni del segnale o misurazioni troppo lente) e lo span a 50KHz.
-\\Per la misurazione abbiamo impostato il generatore a 1V di tensione picco-picco, poichè in questo
- caso il generatore, senza carico interno, genera in maniera autonoma  una sinusoide a 2V di picco-picco,
- in modo che una volta attaccato ad un carico da $50 \Omega$, come nel caso del SPA, sullo strumento
- arrivi metà della tensione del generatore in aperto. La Figura~\ref{fig:circuito_50ohm} mostra il
- circuito equivalente appena esposto.
-\\ Quindi, per vedere sull'oscilloscopio, che ha
- una impedenza di ingresso elevata ($1M\Omega$), un segnale a 1V di picco come da specifica
-dell'esercitazione, abbiamo impostato il generatore a 1V di tensione picco-picco.
+Per queste misure abbiamo usato il generatore di funzioni per produrre segnali periodici a 1\,MHz, verificandoli con l'oscilloscopio digitale prima di portarli allo SPA.
+
+Il generatore è stato usato in modalità ``carico 50\,$\Omega$''. La sua impedenza di uscita è fissa e pari a 50\,$\Omega$: l'impostazione non la modifica, ma stabilisce soltanto quale carico lo strumento assume nel visualizzare l'ampiezza. Collegando il generatore all'ingresso da 50\,$\Omega$ dello SPA si realizza quindi il partitore di Figura~\ref{fig:circuito_50ohm}, e allo strumento arriva metà della tensione a vuoto. Impostando il generatore a 1\,V picco-picco si hanno perciò 2\,V picco-picco a vuoto, cioè 1\,V di picco sull'oscilloscopio, che ha impedenza di ingresso elevata (1\,M$\Omega$), e 1\,V picco-picco, cioè 0.5\,V di picco, all'ingresso dello SPA. In questa condizione il generatore è adattato al carico e il coefficiente di riflessione è nullo.
 
 \begin{figure}[H]
     \centering
@@ -184,187 +161,152 @@ dell'esercitazione, abbiamo impostato il generatore a 1V di tensione picco-picco
               to[short, -*] (4,3)
               to[R, l={$R_L=50\,\Omega$}] (4,0)
               -- (0,0);
-
-        % Nodo dopo la prima resistenza
         \node[above] at (4,3) {$V_L$};
-
-        % Riferimento di massa
         \draw (2,0) node[ground]{};
     \end{circuitikz}
-
-    \caption{Circuito con generatore e carico da 50 ohm.}
+    \caption{Circuito equivalente del collegamento fra generatore e strumento di misura: $R_1$ è l'impedenza di uscita del generatore, $R_L$ l'impedenza di ingresso dello SPA.}
     \label{fig:circuito_50ohm}
 \end{figure}
 
-Siamo passati poi a misurare il segnale con lo SPA e il segnale ottenuto è quello in Figura~\ref{fig:sinusoide_1MHz}.
-\\ Come nelcaso precedente, per ottenere il segnale desiderato, abbiamo valutato la tensione picco-picco del
-generatore da inserire in base all'impedenza di ingresso dello strumento di misura. Abbiamo quindi 
-impostato la tensione picco-picco del generatore a 1V, in modo da avere una sinusoide a 1V picco-picco
-in ingresso allo SPA, tenendo i valori impostati per l'oscilloscopio. 
+\section{Segnale sinusoidale}
+\label{sec:3_1}
+Il generatore è stato impostato per produrre una sinusoide a 1\,MHz. Sullo SPA abbiamo scelto SPAN $=50$\,kHz e RBW $=1$\,kHz, la banda più stretta compatibile con un tempo di scansione accettabile. Si ottiene lo spettro di Figura~\ref{fig:sinusoide_1MHz}.
 
-
-\begin{figure} [H]
-\centering
-\includegraphics[width=0.75\textwidth]{./Images/Relazione2_Foto/3_1_sinusoide.png}
-\caption{Segnale sinuoidale misurato tramite lo SPA.}
-\label{fig:sinusoide_1MHz}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_3_2_sinusoide.png}
+    \caption{Spettro della sinusoide a 1\,MHz misurato con SPAN 50\,kHz e RBW 1\,kHz.}
+    \label{fig:sinusoide_1MHz}
 \end{figure}
-Il valore misurato  a $[1.0002\pm 0.0012 MHz]$ è $[2.7dBm\pm+0.5 dB]$.
-\\Prima di misurare ci aspettavamo dalla teoria un valore di circa 3.98dBm. Questo valore è stato
- ricavato tramite i seguenti passaggi:
 
+Il massimo della traccia dà
+\begin{equation}
+f = (1.0001 \pm 0.0013)\ \mathrm{MHz}, \qquad P = (3.01 \pm 0.50)\ \mathrm{dBm},
+\end{equation}
+dove l'incertezza di frequenza viene dalla (\ref{eq:deviazione}) con SPAN $=50$\,kHz e RBW $=1$\,kHz, e quella di ampiezza dalle condizioni del costruttore, qui tutte soddisfatte.
+
+Il legame fra l'ampiezza letta sull'oscilloscopio e la potenza letta sullo SPA si ricava dal circuito di Figura~\ref{fig:circuito_50ohm}. Detta $V_p$ l'ampiezza di picco osservata sull'oscilloscopio, che coincide con la tensione a vuoto del generatore,
 \begin{align}
-&V_p=1 V \\
-&V_{RMS}=\frac{V_p}{\sqrt{2}}=0.7071 V \\
-&V_{SPA}=\frac{V_{RMS}}{2}=0.3536 V \\
-&P=\frac{V_x^2}{50}=0.0025W=2.5mW \\
-&P_{dbm}=10log_{10}(P(mW))=3.9794 dBm
+V_p &= 1\ \mathrm{V}, \\
+V_{\mathrm{RMS}} &= \frac{V_p}{\sqrt{2}} = 0.7071\ \mathrm{V}, \\
+V_{\mathrm{SPA}} &= \frac{V_{\mathrm{RMS}}}{2} = 0.3536\ \mathrm{V}, \\
+P &= \frac{V_{\mathrm{SPA}}^{2}}{R} = \frac{(0.3536\ \mathrm{V})^{2}}{50\ \Omega} = 2.5\ \mathrm{mW}, \\
+P_{\mathrm{dBm}} &= 10\log_{10}\!\left(\frac{P}{1\ \mathrm{mW}}\right) = 3.98\ \mathrm{dBm} .
 \end{align}
+Il fattore $1/2$ nella terza riga è l'effetto partitivo del circuito, e $R = 50\,\Omega$ è l'impedenza di ingresso dello SPA.
 
-Dove $V_p$ e $V_{RMS}$ sono le tensioni di picco dal generatore, quello che in Figura~\ref{fig:circuito_50ohm}
-è $V_1$,  mentre $V_{SPA}$ è la tensione in ingresso allo SPA, a causa degli effetti partitivi visti
- prima.
-\\Il valore teorico e quello medio misurato differiscono tra loro di circa 1.28dB, una differenza superiore all'
-errore massimo di misura dell'ampiezza (0.5 dB).
-\\Questo errore, a prima vista inaspettato, è legato alle perdite del cavo coassiale e dei connettori
-che collegano generatore e SPA; queste perdite sono quindi non trascurabili.
+Il valore atteso è quindi 3.98\,dBm, contro i 3.01\,dBm misurati: lo scarto vale 0.97\,dB, superiore all'incertezza di ampiezza di 0.5\,dB. A 1\,MHz l'attenuazione del cavo coassiale e dei connettori è trascurabile e non può giustificarlo; lo scarto è invece compatibile con l'accuratezza di ampiezza del generatore di funzioni e con l'accuratezza di livello assoluto dello SPA, nessuna delle quali è specificata nella practice.
 
-\section{Misurazione di un'onda quadra con oscilloscopio e SPA}
-Siamo quindi passati ad utilizzare il generatore per ottenere un'onda quadra. Dopo aver fatto le
-verifiche preliminari, come nel caso precedente, con l'oscilloscopio, siamo passati a prendere la 
-miusra del segnale con lo SPA. Le misure sono state prese con uno SPAN di
- 8.606576 MHz e una RBW di 10KHz (banda più piccola possibile senza ottenere un 
-segnale troppo lento).
-\\Il segnale da generatore è stato impostato a $V_{pp}=1 V$ come nel caso precedente.
-\subsubsection{Misurazioni con la SPA}
-Dallo SPA otteniamo il seguente segnale.
+\section{Onda quadra}
+\label{sec:3_2}
+Lo stesso generatore è stato impostato per produrre un'onda quadra a 1\,MHz con $V_{pp} = 1$\,V, verificata con l'oscilloscopio come nel caso precedente. Sullo SPA abbiamo usato SPAN $=8.605576$\,MHz e RBW $=10$\,kHz, la banda più stretta compatibile con un tempo di scansione accettabile, così da comprendere le prime quattro armoniche dispari. Si ottiene lo spettro di Figura~\ref{fig:quadra_1MHz}.
 
-\begin{figure} [H]
-\centering
-\includegraphics[width=0.75\textwidth]{./Images/Relazione2_Foto/3_2_Onda_quadra.png}
-\caption{Misura dell'onda quadra tramite SPA.}
-\label{fig:quadra_1MHz}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_3_3_onda_quadra.png}
+    \caption{Spettro dell'onda quadra a 1\,MHz misurato con SPAN 8.605576\,MHz e RBW 10\,kHz.}
+    \label{fig:quadra_1MHz}
 \end{figure}
 
-Come si può vedere sui vari picchi misuriamo:
+\subsection{Valori misurati}
+Sui primi quattro picchi dello spettro si legge:
 \begin{itemize}
-\item $[5.8 dBm \pm 0.5 dB]$ a $[0.00 +18]$ kHz\\
-\item $[5.0 dBm \pm 0.5 dB]$ a $[1.00\pm 0.18]$ MHz\\
-\item $[-4.7 dBm \pm 0.5 dB]$ a $[3.00\pm 0.18]$ MHz\\
-\item $[-9.0 dBm \pm 0.5 dB]$ a $[5.00\pm 0.18]$ MHz\\
-\item $[-12.1 dBm \pm 0.5 dB]$ a $[7.00\pm 0.18]$ MHz
+\item $(5.04 \pm 0.50)$\,dBm a $(1.00 \pm 0.18)$\,MHz;
+\item $(-4.72 \pm 0.50)$\,dBm a $(3.01 \pm 0.18)$\,MHz;
+\item $(-9.01 \pm 0.50)$\,dBm a $(5.00 \pm 0.18)$\,MHz;
+\item $(-12.14 \pm 0.50)$\,dBm a $(7.00 \pm 0.18)$\,MHz.
 \end{itemize}
+L'incertezza di frequenza viene dalla (\ref{eq:deviazione}) con SPAN $=8.605576$\,MHz e RBW $=10$\,kHz; i livelli sono riportati con due decimali, come letti dai marker, per rendere riproducibili gli scarti della Tabella~\ref{tab:confronto}. Nello spettro compare anche la riga a frequenza nulla già discussa nel Capitolo~\ref{cap:sinusoide}, che non appartiene al segnale generato.
 
+\subsection{Confronto con le attese teoriche}
+Un'onda quadra di ampiezza $A$ e pulsazione $\omega = 2\pi f_0$, dispari rispetto all'origine dei tempi, si sviluppa in serie di Fourier come
+\begin{equation}
+x(t) = \frac{4A}{\pi}\sum_{m=0}^{\infty} \frac{1}{2m+1}\,\sin\!\big[(2m+1)\,\omega t\big],
+\end{equation}
+mentre nella versione pari si ha
+\begin{equation}
+x(t) = \frac{4A}{\pi}\sum_{m=0}^{\infty} \frac{(-1)^{m}}{2m+1}\,\cos\!\big[(2m+1)\,\omega t\big] .
+\end{equation}
+In entrambi i casi sono presenti le sole armoniche dispari, con ampiezza che decresce come $1/n$. La trasformata di Fourier del segnale è quindi un pettine di righe,
+\begin{equation}
+X(f) = \sum_{\substack{n = -\infty \\ n\ \mathrm{dispari}}}^{+\infty} c_n\,\delta(f - n f_0),
+\qquad c_n = \frac{2A}{\mathrm{j}\pi n}, \qquad |c_n| = \frac{2A}{\pi |n|} .
+\end{equation}
 
-\subsubsection{Valutazione teorica del segnale}
-Un'onda quadra si può scrivere tramite serie di Fourier come:
-\begin{align}
-x(t)&= \frac{4A}{\pi}\bigg(sin(\omega t)+\frac{1}{3}sin(3\omega t)+\frac{1}{5}sin(5\omega t)+\frac{1}{7}sin(7\omega t)+... \bigg) \quad \text{Segnale dispari} \\
-x(t)&= \frac{4A}{\pi}\bigg(cos(\omega t)-\frac{1}{3}cos(3\omega t)+\frac{1}{5}cos(5\omega t)-\frac{1}{7}cos(7\omega t)+... \bigg) \quad \text{Segnale pari} \\
-\end{align} 
-Dove i segnali vengono da:
-\begin{align}
-x(t)&=\sum_{n=1}^\infty b_n sin(n\omega t), \qquad b_{2m}=0,\quad b_{2m+1}=\frac{4A}{\pi(2m+1)} \quad \text{Segnale dispari} \\
-x(t)&=\sum_{n=1}^\infty a_n cos(n\omega t), \qquad a_{2m}=0,\quad a_{2m+1}=(-1)^m\frac{4A}{\pi(2m+1)} \quad \text{Segnale pari}  
-\end{align}
-Dove A è l'ampiezza del segnale, valore di picco, e $\omega$ la pulsazione del segnale, $2\pi\cdot 1M[ \frac{rad}{s}$].
-\\Nel nostro caso $A=0.5\,\mathrm{V}$. L'ampiezza di picco dell'armonica di ordine dispari $n$ e il suo valore efficace sono
-\begin{align}
-V_{n,\mathrm{p}}&=\frac{4A}{n\pi}, &
-V_{n,\mathrm{RMS}}&=\frac{4A}{n\pi\sqrt{2}}, \qquad n=1,3,5,\ldots
-\end{align}
-Su un carico $R=50\,\Omega$, la potenza associata a ciascuna armonica vale quindi
-\begin{align}
-P_n=\frac{V_{n,\mathrm{RMS}}^2}{R}
-=\frac{8A^2}{R\pi^2n^2}.
-\end{align}
-Lo spettro  di potenza, considerando solo le frequenze positive e soltanto i primi quattro contributi, che sono i contributi
-presenti nella misurazione, è pari a:
-\begin{align}
-Y(f)=4.05\cdot10^{-3}\bigg[
-\delta(f-10^6)+\frac{1}{9}\delta(f-3\cdot10^6)
-+\frac{1}{25}\delta(f-5\cdot10^6)
-+\frac{1}{49}\delta(f-7\cdot10^6)\bigg] \quad \mathrm{W/Hz}.
-\end{align}
-L'integrale di ogni riga spettrale restituisce la potenza della corrispondente armonica. Convertendo tali potenze mediante
-$P_{\mathrm{dBm}}=10\log_{10}\!\left(P/1\,\mathrm{mW}\right)$, ci aspettiamo
-$6.08\,\mathrm{dBm}$ a $1\,\mathrm{MHz}$, $-3.46\,\mathrm{dBm}$ a $3\,\mathrm{MHz}$,
-$-7.90\,\mathrm{dBm}$ a $5\,\mathrm{MHz}$ e $-10.83\,\mathrm{dBm}$ a $7\,\mathrm{MHz}$,
-prima di considerare le perdite di cavi e connettori.
+Nel nostro caso $A = 0.5$\,V, cioè l'ampiezza di picco del segnale all'ingresso dello SPA. L'ampiezza di picco e il valore efficace dell'armonica di ordine dispari $n$ valgono
+\begin{equation}
+V_{n,\mathrm{p}} = \frac{4A}{n\pi}, \qquad
+V_{n,\mathrm{RMS}} = \frac{4A}{n\pi\sqrt{2}}, \qquad n = 1, 3, 5, \ldots
+\end{equation}
+e su un carico $R = 50\,\Omega$ la potenza della singola armonica è
+\begin{equation}
+P_n = \frac{V_{n,\mathrm{RMS}}^{2}}{R} = \frac{8A^{2}}{R\,\pi^{2} n^{2}} .
+\end{equation}
+Convertendo con $P_{\mathrm{dBm}} = 10\log_{10}(P/1\,\mathrm{mW})$ ci si attende 6.08\,dBm a 1\,MHz, $-3.46$\,dBm a 3\,MHz, $-7.90$\,dBm a 5\,MHz e $-10.82$\,dBm a 7\,MHz.
 
+I valori misurati sono tutti inferiori a quelli teorici, di una quantità compresa fra 1.04 e 1.32\,dB (Tabella~\ref{tab:confronto}). Lo scarto non cresce con la frequenza, il che esclude l'attenuazione del cavo, che aumenterebbe con essa, e lo riconduce, come per la sinusoide, all'accuratezza di ampiezza del generatore e dello SPA.
 
-\subsubsection{Confronto tra i valori misurati e i valori teorici}
-Confrontando i valori si nota che i valori misurati sono inferiori di poco più di 1dB (tra 1.04dB 1.32dB). Questa differenza
-è legata non ad errori nella teoria o nell'impostazione della misura, ma molto probabilmente alle perdite del cavo e dei
-connettori, che come esposto in precedenza, non sono state valutate, e che abbiamo già visto avere un peso rilevante.
-\\Possiamo quindi in conclusione ritenerci soddisfatti della misurazione.
-	
-\section{Confronto della misura con la FFT calcolata}
-Siamo passati poi ad utilizzare Matlab per calcolare la FFT (Fast Fourier Transform) della nostra 
-onda quadra. Il riusltato è il seguente:
-\begin{figure} [H]
-\centering
-\includegraphics[width=0.8\textwidth]{./Images/Relazione2_Foto/3_3_FFT_Onda_quadra.png}
-\caption{Grafico della FFT dell'onda quadra.}
-\label{fig:FFT_onda_quad}
+\section{Confronto con la FFT}
+\label{sec:3_3}
+La practice chiede infine di confrontare la misura con il risultato di una FFT. Abbiamo quindi calcolato in MATLAB la trasformata veloce di un'onda quadra a 1\,MHz di ampiezza $A = 0.5$\,V su un carico da 50\,$\Omega$; il risultato è in Figura~\ref{fig:FFT_onda_quad}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_3_4_fft.png}
+    \caption{Spettro di potenza dell'onda quadra ottenuto mediante FFT: le righe cadono sulle sole armoniche dispari.}
+    \label{fig:FFT_onda_quad}
 \end{figure}
-Come si può osservare, i valori rappresentati nel grafico sono prossimi a  quelli ottenuti
-teoricamente nel paragrafo precedente. Rimangono quindi valide le considerazioni esposte in
- precedenza riguardo alla differenza rispetto ai valori misurati: la differenza di circa 1dB tra i
-risultati della FFT e quelli sperimentali è attribuibile alle perdite introdotte dal cavo e
- dal connettore.
-\\Di seguito una tabella con le differenze dei valori teorici e della FFT rispetto ai valori misurati.
 
+I livelli delle prime quattro armoniche risultano 6.08, $-3.45$, $-7.87$ e $-10.75$\,dBm, molto vicini ai valori teorici del paragrafo precedente, come atteso per un segnale ideale: la FFT non introduce quindi informazione nuova rispetto alla serie di Fourier, ma conferma il calcolo. Gli scarti rispetto alla misura, riportati nella Tabella~\ref{tab:confronto}, restano di poco superiori a 1\,dB e non mostrano alcun andamento con la frequenza.
 
 \begin{table}[H]
-\centering
-\begin{tabular}{c|c|c}
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|c|c|c|c}
 \hline
-Frequenza [MHz] & $\lvert P_{\mathrm{mis}}-P_{\mathrm{teo}}\rvert$ [dB]
-& $\lvert P_{\mathrm{FFT}}-P_{\mathrm{mis}}\rvert$ [dB] \\
+$f$ [MHz] & $P_{\mathrm{mis}}$ [dBm] & $P_{\mathrm{teo}}$ [dBm] & $P_{\mathrm{FFT}}$ [dBm]
+& $\lvert P_{\mathrm{mis}} - P_{\mathrm{teo}}\rvert$ [dB]
+& $\lvert P_{\mathrm{mis}} - P_{\mathrm{FFT}}\rvert$ [dB] \\
 \hline
-$1$ & $1.04$ & $1.04$ \\
-$3$ & $1.26$ & $1.27$ \\
-$5$ & $1.11$ & $1.14$ \\
-$7$ & $1.31$ & $1.39$ \\
+$1$ & $5.04$    & $6.08$    & $6.08$    & $1.04$ & $1.04$ \\
+$3$ & $-4.72$   & $-3.46$   & $-3.45$   & $1.26$ & $1.27$ \\
+$5$ & $-9.01$   & $-7.90$   & $-7.87$   & $1.11$ & $1.14$ \\
+$7$ & $-12.14$  & $-10.82$  & $-10.75$  & $1.32$ & $1.39$ \\
 \hline
 \end{tabular}
-\caption{Scarti tra i valori di potenza misurati, teorici e ottenuti mediante FFT.}
-\label{tab:confronto_potenze_onda_quadra}
+\caption{Potenze delle prime quattro armoniche dell'onda quadra: valori misurati, teorici e ottenuti mediante FFT, con i relativi scarti.}
+\label{tab:confronto}
 \end{table}
 
-
+% =====================================================================
+%  CAPITOLO 4 - Punto 4 della practice
+% =====================================================================
 \chapter{Risposta in frequenza di un filtro}
-In questa sezione valutiamo la risposta in frequenza di un filtro, connesso in serie tra cavo 
-coassiale e connettore di ingresso dello SPA.
-\\Per valutare la risposta in frequenza del filtro è necessario fare uno sweep in frequenza dal 
-generatore; abbiamo impostato il generatore per fare uno sweep da 10MHz (il minimo del generatore)
- a 200MHz (frequenza acui ci aspettiamo di essere fuori banda), poi abbiamo messo lo sweep time a 20s
-e l'IF Bandwidth a 100Hz, in questo modo lo sweep risulta molto preciso e graduale, senza salti, oltre
-che visibile sullo schermo ad occhio umano.
-\\Lo SPA è stato impostato a 1MHz di RBW, banda più piccola possibile senza rendere le variazioni
-troppo lente, abbiamo impostato "Trace$\rightarrow$Max Hold" in modo da non perdere i dati al variare
-della frequenza durante lo sweep.
-\\Si ottiene dalla misurazione il seguente grafico:
-\begin{figure} [H]
-\centering
-\includegraphics[width=0.8\textwidth]{./Images/Relazione2_Foto/4_filtro.png}
-\caption{Risposta in frequenza del filtro tra 0 e 200MHz.}
-\label{fig:filtro}
-\end{figure}
-Come si può notare in banda il filro fa passare un segnale a $[-20.9 dBm\pm 0.5 dB]$, mentre la
-frequenza di taglio a -3dB miusrata è a $[114.93 \pm 4.21 MHz]$.   
+\chaptermark{Risposta in frequenza di un filtro}
+\label{cap:filtro}
 
+Il filtro del banco è stato inserito in serie fra il cavo coassiale e il connettore di ingresso dello SPA. Per misurarne la risposta in frequenza il generatore è stato posto in modalità sweep fra 10\,MHz, la frequenza minima che può produrre, e 200\,MHz, frequenza alla quale ci si attende di essere fuori banda, con tempo di sweep di 20\,s e IF bandwidth di 100\,Hz, per una scansione lenta e senza salti. Sullo SPA abbiamo impostato RBW $=1$\,MHz, come chiede la practice, e Trace $\rightarrow$ Max Hold, che conserva a ogni frequenza il livello massimo raggiunto. Si ottiene la traccia di Figura~\ref{fig:filtro}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/fig_4_1_filtro.png}
+    \caption{Risposta in frequenza del filtro misurata in max hold fra 0 e 200\,MHz.}
+    \label{fig:filtro}
+\end{figure}
+
+In banda il filtro lascia passare un segnale di $(-20.85 \pm 0.50)$\,dBm, letto con il marker a 51.47\,MHz. Prendendo questo livello come riferimento, la traccia scende di 3\,dB alla frequenza
+\begin{equation}
+f_t = (114.93 \pm 4.21)\ \mathrm{MHz},
+\end{equation}
+con l'incertezza data dalla (\ref{eq:deviazione}) per SPAN $=200$\,MHz e RBW $=1$\,MHz. Nell'intervallo esplorato la risposta è piatta da 10\,MHz fino al taglio, per cui la banda passante a $-3$\,dB si estende da una frequenza inferiore non determinata fino a $f_t$. Il fronte che si osserva intorno a 10\,MHz non è un bordo del filtro ma l'inizio dello sweep del generatore: al di sotto di quella frequenza nessun segnale viene prodotto e la traccia riporta soltanto il fondo dello strumento, per cui con questo set-up non è possibile stabilire se il filtro abbia anche un taglio inferiore. Se, come la forma della risposta suggerisce, si tratta di un passa-basso, la sua banda coincide con l'intervallo da 0 a $f_t$, di ampiezza $(114.93 \pm 4.21)$\,MHz.
 
 % =====================================================================
-%  CAPITOLO 5 - Misura del campo elettromagnetico di un'antenna
-%  Script e dati: MatLab/2_Exp (punto5_1_full_span.m, punto5_2_radio_FM.m,
-%  punto5_4_campo_EH.m, AF_antenna_biconica.txt; genera_figure_cap5_6.m
-%  li lancia tutti). Figure: Images/Relazione2_Foto/5_*.png (create dagli script)
+%  CAPITOLO 5 - Punti 5.1, 5.2 e 5.4 della practice
 % =====================================================================
 \chapter{Misura del campo elettromagnetico di un'antenna}
 \chaptermark{Campo di un'antenna}
 \label{cap:campo}
+
 In questa parte abbiamo collegato all'ingresso dello SPA, con un cavo coassiale, l'antenna a dipolo biconico del banco (banda 80\,MHz--2.5\,GHz). Le tracce sono state salvate con la routine \texttt{DataAcquisition} ed elaborate in MATLAB.
 
 \section{Segnali presenti nell'ambiente}
@@ -373,8 +315,8 @@ Abbiamo impostato tutta la banda dello strumento (full span, 0--3.2\,GHz, 751 pu
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{Images/Relazione2_Foto/5_1_full_span.png}
-\caption{Spettro ricevuto dall'antenna su tutta la banda dello SPA: max hold di circa dieci minuti (blu) e traccia breve (grigio).}
+\includegraphics[width=0.95\textwidth]{Images/Relazione2copy_Foto/5_1_full_span.png}
+\caption{Spettro ricevuto dall'antenna su tutta la banda dello SPA: max hold di circa dieci minuti (rosso) e traccia breve (grigio).}
 \label{fig:5_1_fullspan}
 \end{figure}
 
@@ -385,46 +327,44 @@ In MATLAB abbiamo stimato il fondo con una mediana mobile su 51 punti e cercato 
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{c|c|c|c}
 \hline
-$f$ [MHz] & $P$ [dBm] & sopra il fondo [dB] & nella traccia breve \\ \hline
-$[102 \pm 65]$  & $[-49.5]$ & 7.2 & sì \\
-$[772 \pm 65]$  & $[-49.5]$ & 5.8 & no \\
-$[836 \pm 65]$  & $[-50.8]$ & 4.4 & no \\
-$[1745 \pm 65]$ & $[-47.9]$ & 5.6 & no \\
-$[1762 \pm 65]$ & $[-50.1]$ & 3.3 & no \\
-$[1886 \pm 65]$ & $[-43.5]$ & 9.5 & sì \\
-$[1963 \pm 65]$ & $[-49.2]$ & 3.8 & no \\
-$[2551 \pm 65]$ & $[-43.3]$ & 8.5 & no \\
-$[2569 \pm 65]$ & $[-46.6]$ & 5.1 & no \\ \hline
+$f$ [MHz] & $P$ [dBm] & sopra il fondo [dB] & presente anche nella traccia breve \\ \hline
+$102 \pm 65$  & $-49.5$ & 7.2 & sì \\
+$772 \pm 65$  & $-49.5$ & 5.8 & no \\
+$836 \pm 65$  & $-50.8$ & 4.4 & no \\
+$1745 \pm 65$ & $-47.9$ & 5.6 & no \\
+$1762 \pm 65$ & $-50.1$ & 3.3 & no \\
+$1886 \pm 65$ & $-43.5$ & 9.5 & sì (vedi testo) \\
+$1963 \pm 65$ & $-49.2$ & 3.8 & no \\
+$2551 \pm 65$ & $-43.3$ & 8.5 & no \\
+$2569 \pm 65$ & $-46.6$ & 5.1 & no \\ \hline
 \end{tabular}
-\caption{Picchi della traccia in max hold.}
+\caption{Picchi della traccia in max hold di dieci minuti. L'ultima colonna indica se la riga supera il fondo di almeno 3\,dB anche nella traccia breve.}
 \label{tab:5_1_picchi}
 \end{table}
 
-L'incertezza sulla frequenza viene dalla formula del primo capitolo: in full span vale $\pm 65$\,MHz, quasi tutta dovuta al termine $2\%\cdot\mathrm{SPAN}$. Le potenze sono solo indicative, perché i picchi superano il fondo di 3--10\,dB, mentre l'errore di $\pm 0.5$\,dB vale per un rapporto segnale/rumore maggiore di 16\,dB.
+L'incertezza sulla frequenza viene dalla (\ref{eq:deviazione}): in full span vale $\pm 65$\,MHz, quasi tutta dovuta al termine $2\,\%\cdot\mathrm{SPAN}$. Le potenze sono solo indicative, perché i picchi superano il fondo di 3--10\,dB, mentre l'errore di $\pm 0.5$\,dB vale per un rapporto segnale/rumore maggiore di 16\,dB.
 
-Fra i segnali indicati dalla practice, la radio c'è: la riga a 102\,MHz cade nella banda della radio FM, che a Roma va da 88 a 108\,MHz, e la risolviamo nel paragrafo successivo. Il Wi-Fi, attorno a 2.45\,GHz, non si distingue (la traccia supera il fondo al massimo di 1.3\,dB) e non abbiamo riconosciuto segnali televisivi. Tutte le altre righe, tranne quella a 1.88\,GHz, mancano nella traccia breve: sono emissioni intermittenti, che solo il max hold ha raccolto nei dieci minuti. Il fondo è alto perché in full span la RBW è larga e il max hold conserva anche i massimi del rumore (nella traccia breve è 2.7\,dB più basso); la riga a 0\,Hz è l'oscillatore locale dello SPA, come visto nel primo capitolo.
+Fra i segnali indicati dalla practice, la radio c'è: la riga a 102\,MHz cade nella banda della radio FM, che va da 87.5 a 108\,MHz, e la risolviamo nel paragrafo successivo. Il Wi-Fi, attorno a 2.45\,GHz, non si distingue, perché lì la traccia supera il fondo al massimo di 1.3\,dB, e non abbiamo riconosciuto segnali televisivi. Tutte le altre righe mancano nella traccia breve: sono emissioni intermittenti, che solo il max hold ha raccolto nei dieci minuti. Fa eccezione parziale la riga a 1.88\,GHz: nella traccia breve è la riga più alta dopo quella a 0\,Hz, ma supera il fondo locale soltanto di 1.5\,dB, cioè meno della soglia di 3\,dB usata per la tabella. Il fondo è alto perché in full span la RBW è larga e il max hold conserva anche i massimi del rumore: nella traccia breve è 2.7\,dB più basso. La riga a 0\,Hz è l'oscillatore locale dello SPA, come visto nel Capitolo~\ref{cap:sinusoide}.
 
-% ---------------------------------------------------------------------
 \section{Le tre radio FM più potenti}
 \label{sec:5_2}
-Abbiamo impostato start 80\,MHz, stop 110\,MHz e la traccia in max hold. Per separare le emittenti e abbassare il fondo abbiamo ridotto la RBW a 1\,kHz e portato l'attenuatore d'ingresso a 0\,dB: fuori dalla banda FM il fondo scende a circa $-102$\,dBm. Due punti della traccia distano 40\,kHz. Si ottiene il grafico in Figura~\ref{fig:5_2_fm}.
+Abbiamo impostato start 80\,MHz, stop 110\,MHz e la traccia in max hold. Per separare le emittenti e abbassare il fondo abbiamo ridotto la RBW a 1\,kHz e portato l'attenuatore d'ingresso a 0\,dB: fuori dalla banda FM il fondo scende a circa $-101$\,dBm. Due punti della traccia distano 40\,kHz. Si ottiene il grafico in Figura~\ref{fig:5_2_fm}.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Images/Relazione2_Foto/5_2_banda_FM.png}
+\includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/5_2_banda_FM.png}
 \caption{Banda 80--110\,MHz in max hold con RBW 1\,kHz; a destra l'ingrandimento sulle emittenti 1 e 2.}
 \label{fig:5_2_fm}
 \end{figure}
 
-Sulla traccia salvata lo script MATLAB cerca i massimi locali, li ordina dal più alto e scarta quelli a meno di 200\,kHz da un massimo già scelto: una stessa emittente occupa fino a 4 punti entro 10\,dB dal massimo e può dare due massimi vicini (la prima ne ha uno a 101.88 e uno a 101.96\,MHz). Le tre emittenti più potenti sono:
+Sulla traccia salvata lo script MATLAB cerca i massimi locali, li ordina dal più alto e scarta quelli a meno di 200\,kHz da un massimo già scelto: una stessa emittente occupa fino a 4 punti entro 10\,dB dal massimo e può dare due massimi vicini, come la prima, che ne ha uno a 101.88 e uno a 101.96\,MHz. Le tre emittenti più potenti sono:
 \begin{itemize}
-\item emittente 1: $[101.88 \pm 0.61\ \mathrm{MHz}]$, $[-59.4 \pm 0.5\ \mathrm{dBm}]$;
-\item emittente 2: $[101.68 \pm 0.61\ \mathrm{MHz}]$, $[-60.1 \pm 0.5\ \mathrm{dBm}]$;
-\item emittente 3: $[100.00 \pm 0.61\ \mathrm{MHz}]$, $[-64.1 \pm 0.5\ \mathrm{dBm}]$.
+\item emittente 1: $(101.88 \pm 0.61)$\,MHz, $(-59.4 \pm 0.5)$\,dBm;
+\item emittente 2: $(101.68 \pm 0.61)$\,MHz, $(-60.1 \pm 0.5)$\,dBm;
+\item emittente 3: $(100.00 \pm 0.61)$\,MHz, $(-64.1 \pm 0.5)$\,dBm.
 \end{itemize}
-L'incertezza sulla frequenza, sempre con la formula del primo capitolo, è dovuta quasi tutta al termine $2\%\cdot\mathrm{SPAN}$; per la potenza le condizioni dell'errore di $\pm 0.5$\,dB sono rispettate (livelli fra $-60$ e $-65$\,dBm, RBW 1\,kHz, rapporto segnale/rumore di almeno 37\,dB). Le emittenti 1 e 2, distanti 200\,kHz, sono comunque ben separate, perché fra le due la traccia scende di oltre 17\,dB. La quarta emittente, $[103.48 \pm 0.61\ \mathrm{MHz}]$, $[-64.5 \pm 0.5\ \mathrm{dBm}]$, è solo 0.4\,dB sotto la terza, meno dell'incertezza: l'ordine fra le due non è certo.
+L'incertezza sulla frequenza, sempre dalla (\ref{eq:deviazione}), è dovuta quasi tutta al termine $2\,\%\cdot\mathrm{SPAN}$; per la potenza le condizioni dell'errore di $\pm 0.5$\,dB sono rispettate, con livelli fra $-60$ e $-65$\,dBm, RBW 1\,kHz e rapporto segnale/rumore di almeno 36\,dB. Le emittenti 1 e 2, distanti 200\,kHz, sono comunque ben separate, perché fra le due la traccia scende di oltre 17\,dB. La quarta emittente, $(103.48 \pm 0.61)$\,MHz e $(-64.5 \pm 0.5)$\,dBm, è solo 0.4\,dB sotto la terza, meno dell'incertezza: l'ordine fra le due non è certo.
 
-% ---------------------------------------------------------------------
 \setcounter{section}{3}% nella practice non c'è un punto 5.3
 \section{Campo elettrico e magnetico}
 \label{sec:5_4}
@@ -434,22 +374,22 @@ E\,[\mathrm{dBV/m}] = P_{RIC}\,[\mathrm{dBm}] + AF\,[\mathrm{dB/m}] - 13,
 \qquad E\,[\mathrm{V/m}] = 10^{E[\mathrm{dBV/m}]/20},
 \label{eq:5_campo}
 \end{equation}
-dove il fattore d'antenna $AF$, dato nel datasheet allegato, comprende l'attenuazione del cavo. In campo lontano il campo magnetico è $H = E/\eta_0$, con $\eta_0 = 120\pi \simeq 377\,\Omega$. L'antenna misura solo la componente del campo parallela al suo asse: il supporto ha tre posizioni a scatto, ruotate di $120^\circ$ attorno alla verticale e con l'asse inclinato di $54.7^\circ$, così che i tre assi siano a due a due ortogonali. Il modulo si ottiene combinando in V/m le tre componenti:
+dove il fattore d'antenna $AF$, dato nel datasheet allegato alla practice, comprende l'attenuazione del cavo. In campo lontano il campo magnetico è $H = E/\eta_0$, con $\eta_0 = 120\pi \simeq 377\,\Omega$. L'antenna misura solo la componente del campo parallela al suo asse: il supporto ha tre posizioni a scatto, ruotate di $120^\circ$ attorno alla verticale e con l'asse inclinato di $54.7^\circ$, così che i tre assi siano a due a due ortogonali. Il modulo si ottiene combinando in V/m le tre componenti:
 \begin{equation}
 |E| = \sqrt{E_1^2 + E_2^2 + E_3^2}, \qquad |H| = |E|/\eta_0 .
 \label{eq:5_modulo}
 \end{equation}
 
-Nella traccia full span acquisita con l'antenna nella prima posizione (in grigio in Figura~\ref{fig:5_1_fullspan}) la riga più alta, esclusa quella a 0\,Hz, è a 1.88\,GHz ($[-45.3\ \mathrm{dBm}]$): è presente sia nella traccia lunga sia in quella breve, e l'abbiamo scelta per la misura. Abbiamo impostato centro 1883.6\,MHz, span 10\,MHz (con 2\,MHz il segnale non entrava tutto nello schermo), RBW 300\,kHz e max hold come chiede la practice, attenuazione 0\,dB; per ognuna delle tre posizioni abbiamo azzerato il max hold e salvato la traccia (Figura~\ref{fig:5_4_tracce}). A 1.88\,GHz $\lambda = 16$\,cm, quindi la condizione di campo lontano è soddisfatta se la sorgente è ad almeno qualche metro.
+Nella traccia full span acquisita con l'antenna nella prima posizione, in grigio in Figura~\ref{fig:5_1_fullspan}, la riga più alta, esclusa quella a 0\,Hz, è a 1.88\,GHz con $-45.3$\,dBm: è presente sia nella traccia lunga sia in quella breve, e l'abbiamo scelta per la misura. Abbiamo impostato centro 1883.6\,MHz, span 10\,MHz, perché con 2\,MHz il segnale non entrava tutto nello schermo, RBW 300\,kHz e max hold come chiede la practice, attenuazione 0\,dB; per ognuna delle tre posizioni abbiamo azzerato il max hold e salvato la traccia (Figura~\ref{fig:5_4_tracce}). A 1.88\,GHz si ha $\lambda = 16$\,cm, quindi la condizione di campo lontano è soddisfatta se la sorgente è ad almeno qualche metro.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Images/Relazione2_Foto/5_4_tre_posizioni.png}
+\includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/5_4_tre_posizioni.png}
 \caption{Il segnale a 1.88\,GHz nelle tre posizioni dell'antenna (span 10\,MHz, RBW 300\,kHz, max hold).}
 \label{fig:5_4_tracce}
 \end{figure}
 
-Il fattore d'antenna vale $AF = 39.0$\,dB/m: lo abbiamo letto sul grafico del datasheet a passi di 50\,MHz (38.5\,dB/m a 1850\,MHz e 39.3\,dB/m a 1900\,MHz) e interpolato linearmente a 1883.5\,MHz. Con la (\ref{eq:5_campo}) e la (\ref{eq:5_modulo}) si ottengono i valori della Tabella~\ref{tab:5_4_campo}.
+Il fattore d'antenna vale $AF = 39.0$\,dB/m. Lo abbiamo ricavato leggendo sul grafico del datasheet i valori a passi di 50\,MHz, 38.5\,dB/m a 1850\,MHz e 39.3\,dB/m a 1900\,MHz, e interpolando linearmente a 1883.5\,MHz. Con la (\ref{eq:5_campo}) e la (\ref{eq:5_modulo}) si ottengono i valori della Tabella~\ref{tab:5_4_campo}.
 
 \begin{table}[H]
 \centering\small
@@ -457,27 +397,27 @@ Il fattore d'antenna vale $AF = 39.0$\,dB/m: lo abbiamo letto sul grafico del da
 \begin{tabular}{c|c|c|c|c|c}
 \hline
 posizione & $f$ [MHz] & $P_{RIC}$ [dBm] & $E$ [dBV/m] & $E$ [mV/m] & $H$ [mA/m] \\ \hline
-$\varphi = 0^\circ$   & $[1883.55 \pm 0.27]$ & $[-42.78]$ & $[-16.8^{+2.5}_{-3.4}]$ & $[145 \pm 47]$ & $[0.38 \pm 0.13]$ \\
-$\varphi = 120^\circ$ & $[1883.47 \pm 0.27]$ & $[-46.29]$ & $[-20.3^{+2.5}_{-3.4}]$ & $[97 \pm 31]$  & $[0.256 \pm 0.082]$ \\
-$\varphi = 240^\circ$ & $[1883.48 \pm 0.27]$ & $[-41.35]$ & $[-15.4^{+2.5}_{-3.4}]$ & $[171 \pm 55]$ & $[0.45 \pm 0.15]$ \\
-modulo                &                      &            & $[-12.3^{+1.6}_{-2.0}]$ & $[244 \pm 49]$ & $[0.65 \pm 0.13]$ \\ \hline
+$\varphi = 0^\circ$   & $1883.55 \pm 0.27$ & $-42.78$ & $-16.8^{+2.5}_{-3.4}$ & $145 \pm 47$ & $0.38 \pm 0.13$ \\
+$\varphi = 120^\circ$ & $1883.47 \pm 0.27$ & $-46.29$ & $-20.3^{+2.5}_{-3.4}$ & $97 \pm 31$  & $0.256 \pm 0.082$ \\
+$\varphi = 240^\circ$ & $1883.48 \pm 0.27$ & $-41.35$ & $-15.4^{+2.5}_{-3.4}$ & $171 \pm 55$ & $0.45 \pm 0.15$ \\
+modulo                &                    &          & $-12.3^{+1.6}_{-2.0}$ & $244 \pm 49$ & $0.65 \pm 0.13$ \\ \hline
 \end{tabular}
 \caption{Potenza ricevuta e campo nelle tre posizioni dell'antenna (incertezze estese, $k = 2$).}
 \label{tab:5_4_campo}
 \end{table}
 
-Ogni componente è una misura diretta: i tre contributi d'incertezza dati dalla practice sono convertiti in incertezza relativa sul campo ($\pm a$\,dB su una grandezza di tensione corrisponde a $10^{a/20}-1$), divisi per il fattore della rispettiva distribuzione e sommati in quadratura (Tabella~\ref{tab:5_4_budget}).
+Ogni componente è una misura diretta: i tre contributi d'incertezza dati dalla practice sono convertiti in incertezza relativa sul campo, poiché $\pm a$\,dB su una grandezza di tensione corrisponde a $10^{a/20}-1$, divisi per il fattore della rispettiva distribuzione e sommati in quadratura (Tabella~\ref{tab:5_4_budget}).
 
 \begin{table}[H]
 \centering\small
-\renewcommand{\arraystretch}{1.2}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{l|c|c|c|c|c}
 \hline
 contributo & $\pm a$ & distribuzione & $10^{a/20}-1$ & divisore & $u_i$ \\ \hline
 fattore d'antenna & 2\,dB & normale & 25.9\,\% & 2 & 12.9\,\% \\
 AF interpolato & 0.5\,dB & rettangolare & 5.9\,\% & $\sqrt3$ & 3.4\,\% \\
 disadattamento & 1\,dB & a U & 12.2\,\% & $\sqrt2$ & 8.6\,\% \\ \hline
-\multicolumn{5}{l|}{incertezza tipo relativa di ogni componente, $u_r = \sqrt{\textstyle\sum u_i^2}$} & 15.9\,\% \\ \hline
+\multicolumn{5}{l|}{incertezza tipo relativa di ogni componente, $u_r = \sqrt{\sum u_i^2}$\rule{0pt}{3.0ex}} & 15.9\,\% \\ \hline
 \end{tabular}
 \caption{Bilancio d'incertezza di una componente del campo.}
 \label{tab:5_4_budget}
@@ -485,31 +425,31 @@ disadattamento & 1\,dB & a U & 12.2\,\% & $\sqrt2$ & 8.6\,\% \\ \hline
 
 Con $k = 2$ l'incertezza estesa di ogni componente è 31.9\,\%, cioè $+2.5/-3.4$\,dB. Il modulo invece è una misura indiretta: propagando l'incertezza nella (\ref{eq:5_modulo}) come nelle slide del corso, con la stessa incertezza relativa $u_r$ per le tre componenti,
 \begin{equation}
-u_r(|E|) = u_r\,\frac{\sqrt{E_1^4 + E_2^4 + E_3^4}}{|E|^2} = 15.9\,\% \times 0.624 = 9.9\,\%,
+u_r(|E|) = u_r\,\frac{\sqrt{E_1^4 + E_2^4 + E_3^4}}{|E|^2} = 15.9\,\% \times 0.624 = 9.9\,\% ,
 \end{equation}
-e con $k = 2$ otteniamo:
+e con $k = 2$ otteniamo
 \begin{equation}
-|E| = [0.244 \pm 0.049\ \mathrm{V/m}] \qquad\qquad |H| = [0.65 \pm 0.13\ \mathrm{mA/m}]
+|E| = (0.244 \pm 0.049)\ \mathrm{V/m}, \qquad |H| = (0.65 \pm 0.13)\ \mathrm{mA/m} .
 \end{equation}
-Le tre componenti sono diverse: il 49\,\% della potenza cade sulla posizione a $240^\circ$ e solo il 16\,\% su quella a $120^\circ$ (4.9\,dB di differenza fra le due letture), quindi il campo ha una direzione prevalente, come per un'onda che arriva da un solo trasmettitore. Il contributo maggiore all'incertezza è il fattore d'antenna; la lettura dello SPA non entra nel bilancio, anche perché la practice dà l'errore di $\pm 0.5$\,dB solo per RBW minori di 100\,kHz.
+
+Le tre componenti sono diverse: il 49\,\% della potenza cade sulla posizione a $240^\circ$ e solo il 16\,\% su quella a $120^\circ$, con 4.9\,dB di differenza fra le due letture, quindi il campo ha una direzione prevalente, come per un'onda che arriva da un solo trasmettitore. Il contributo maggiore all'incertezza è il fattore d'antenna; la lettura dello SPA non entra nel bilancio, anche perché la practice dà l'errore di $\pm 0.5$\,dB solo per RBW minori di 100\,kHz.
 
 % =====================================================================
-%  CAPITOLO 6 - Armoniche di un diodo Schottky
-%  Script e dati: MatLab/2_Exp (punto6_armoniche_diodo.m, Prima_Misura.mat)
-%  Figura: Images/Relazione2_Foto/6_armoniche_diodo.png
+%  CAPITOLO 6 - Punto 6 della practice
 % =====================================================================
 \chapter{Risposta in frequenza di un diodo Schottky}
 \chaptermark{Armoniche di un diodo Schottky}
 \label{cap:diodo}
+
 Un diodo è un componente non lineare: se lo si eccita con una sinusoide a frequenza $f_0$, la corrente che lo attraversa contiene anche componenti a $2f_0$, $3f_0$ e così via. In questa misura abbiamo eccitato un diodo Schottky con un tono a $f_0 = 800$\,MHz e misurato con lo SPA la potenza della seconda e della terza armonica rispetto a quella della fondamentale (dBc).
 
-Per tensioni piccole rispetto a $nV_T$ ($V_T$ tensione termica, $n$ fattore di idealità) la caratteristica del diodo, $i = I_s\left(e^{v/(nV_T)} - 1\right)$, si può sviluppare in serie:
+Per tensioni piccole rispetto a $nV_T$, con $V_T$ tensione termica e $n$ fattore di idealità, la caratteristica del diodo, $i = I_s\left(e^{v/(nV_T)} - 1\right)$, si può sviluppare in serie:
 \begin{equation}
-i(v) \simeq a_1 v + a_2 v^2 + a_3 v^3 + \dots, \qquad a_k = \frac{I_s}{k!\,(nV_T)^k}.
+i(v) \simeq a_1 v + a_2 v^2 + a_3 v^3 + \dots, \qquad a_k = \frac{I_s}{k!\,(nV_T)^k} .
 \end{equation}
-Con $v = V\cos\omega_0 t$, poiché $\cos^2\alpha = \frac12(1 + \cos 2\alpha)$ e $\cos^3\alpha = \frac14(3\cos\alpha + \cos 3\alpha)$, il termine quadratico produce la riga a $2f_0$ e quello cubico la riga a $3f_0$, con
+Con $v = V\cos\omega_0 t$, poiché $\cos^2\alpha = \tfrac12(1 + \cos 2\alpha)$ e $\cos^3\alpha = \tfrac14(3\cos\alpha + \cos 3\alpha)$, il termine quadratico produce la riga a $2f_0$ e quello cubico la riga a $3f_0$, con
 \begin{equation}
-\frac{I_2}{I_1} = \frac{V}{4nV_T}, \qquad \frac{I_3}{I_1} = \frac{V^2}{24\,(nV_T)^2}.
+\frac{I_2}{I_1} = \frac{V}{4nV_T}, \qquad \frac{I_3}{I_1} = \frac{V^2}{24\,(nV_T)^2} .
 \label{eq:6_piccolo}
 \end{equation}
 Ci aspettiamo quindi armoniche via via più basse; in potenza la seconda cresce di 2\,dB e la terza di 3\,dB per ogni dB in più in ingresso, quindi i livelli in dBc dipendono dalla potenza con cui si pilota il diodo.
@@ -522,10 +462,10 @@ Il set-up è quello della practice (Figura~\ref{fig:6_setup}). La sorgente, l'an
   box/.style={draw,thick,rounded corners=2pt,minimum height=1.2cm,minimum width=2.5cm,align=center,font=\small}]
   \node[box] (src) at (0,0) {Sorgente\\$f_0 = 800$\,MHz};
   \node[box,minimum width=3.4cm,minimum height=1.5cm] (cpl) at (4.7,0) {};
-  \node[font=\small,align=center] at (4.7,-0.2) {Accoppiatore\\direzionale};
-  \node[font=\scriptsize,anchor=west] at ([yshift=0.3cm]cpl.west) {OUT};
-  \node[font=\scriptsize,anchor=east] at ([yshift=0.3cm]cpl.east) {IN};
-  \node[font=\scriptsize,anchor=north] at (cpl.north) {CPL};
+  \node[font=\small,align=center] at (4.7,-0.25) {Accoppiatore\\direzionale};
+  \node[font=\scriptsize,anchor=west] at ([yshift=0.35cm]cpl.west) {OUT};
+  \node[font=\scriptsize,anchor=east] at ([yshift=0.35cm]cpl.east) {IN};
+  \node[font=\scriptsize,anchor=south east] at ([xshift=-3pt]cpl.north) {CPL};
   \node[box] (d) at (9.4,0) {Diodo\\Schottky};
   \node[box] (sa) at (4.7,2.7) {SPA};
   \draw[thick] (src.east) -- (cpl.west);
@@ -538,26 +478,25 @@ Il set-up è quello della practice (Figura~\ref{fig:6_setup}). La sorgente, l'an
 \label{fig:6_setup}
 \end{figure}
 
-Le prime tre armoniche devono cadere nella banda dell'accoppiatore, che parte da circa 0.7\,GHz, e in quella dello SPA, che arriva a 3.2\,GHz: abbiamo scelto $f_0 = 800$\,MHz, con le righe a 0.8, 1.6 e 2.4\,GHz. Sullo SPA abbiamo impostato start 400\,MHz, stop 2.8\,GHz, RBW 30\,kHz per tenere basso il fondo (circa $-86$\,dBm) senza rallentare troppo la scansione, e attenuazione 0\,dB. Si ottiene il grafico in Figura~\ref{fig:6_armoniche}.
+Le prime tre armoniche devono cadere nella banda dell'accoppiatore, che parte da circa 0.7\,GHz, e in quella dello SPA, che arriva a 3.2\,GHz: abbiamo scelto $f_0 = 800$\,MHz, con le righe a 0.8, 1.6 e 2.4\,GHz. Sullo SPA abbiamo impostato start 400\,MHz, stop 2.8\,GHz, RBW 30\,kHz per tenere basso il fondo senza rallentare troppo la scansione, e attenuazione 0\,dB. Si ottiene il grafico in Figura~\ref{fig:6_armoniche}. Il fondo non è costante: cresce con la frequenza, da circa $-87$\,dBm a 0.8\,GHz a circa $-83$\,dBm a 2.4\,GHz.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Images/Relazione2_Foto/6_armoniche_diodo.png}
+\includegraphics[width=\textwidth]{Images/Relazione2copy_Foto/6_armoniche_diodo.png}
 \caption{Spettro alla porta CPL con il diodo pilotato a $f_0 = 800$\,MHz.}
 \label{fig:6_armoniche}
 \end{figure}
 
 Sulle tre righe misuriamo:
 \begin{itemize}
-\item fondamentale, a 800\,MHz: $[-47.8 \pm 0.5\ \mathrm{dBm}]$, 39\,dB sopra il fondo;
-\item seconda armonica, a 1600\,MHz: $[-69.3 \pm 0.5\ \mathrm{dBm}]$, cioè $[-21.49 \pm 0.82\ \mathrm{dBc}]$, 17\,dB sopra il fondo;
-\item terza armonica, a 2400\,MHz: $[-75.7\ \mathrm{dBm}]$, cioè $[-27.9\ \mathrm{dBc}]$, solo 7\,dB sopra il fondo.
+\item fondamentale, a 800\,MHz: $(-47.8 \pm 0.5)$\,dBm, 39\,dB sopra il fondo locale;
+\item seconda armonica, a 1600\,MHz: $(-69.3 \pm 0.5)$\,dBm, cioè $(-21.49 \pm 0.82)$\,dBc, 17\,dB sopra il fondo locale;
+\item terza armonica, a 2400\,MHz: $-75.7$\,dBm, cioè $-27.9$\,dBc, solo 8\,dB sopra il fondo locale.
 \end{itemize}
 Per ogni livello la practice indica un errore massimo di $\pm 0.5$\,dB, valido per livelli fra $+10$ e $-70$\,dBm, RBW minore di 100\,kHz e rapporto segnale/rumore maggiore di 16\,dB: condizioni rispettate dalla fondamentale e dalla seconda armonica. Il rapporto in dBc è la differenza di due letture: con distribuzione rettangolare $u = \sqrt2 \cdot 0.5/\sqrt3 = 0.41$\,dB e, con $k = 2$, $U = 0.82$\,dB. La terza armonica è fuori da due condizioni: il rumore che cade nel filtro si somma alla riga e ne alza la lettura di circa 0.9\,dB; sottraendolo in mW il livello diventa $-76.6$\,dBm, cioè $-28.8$\,dBc, e lo riportiamo come valore indicativo.
 
-Le righe potrebbero venire anche dallo SPA o dalla sorgente. Per stimarlo usiamo la traccia \texttt{Prima\_Misura}, acquisita all'inizio dell'esercitazione con la sorgente a 800\,MHz collegata direttamente allo SPA: fondamentale a $-1.2$\,dBm, seconda armonica a $-41.0$\,dBc e terza a $-37.8$\,dBc. Anche attribuendo allo SPA tutte queste armoniche, nella misura del diodo il segnale in ingresso è 46.6\,dB più basso: poiché la seconda armonica prodotta da una non linearità cala di 2\,dB per ogni dB in meno di segnale e la terza di 3\,dB, quelle dello SPA finirebbero decine di dB sotto il fondo. Le armoniche della sorgente invece seguono lo stesso percorso della fondamentale e sono 19.5\,dB (seconda) e 9.9\,dB (terza) sotto quelle misurate con il diodo: sommandosi con fase ignota possono spostare la seconda armonica di circa $\pm 1$\,dB e la terza di qualche dB (il confronto è indicativo, perché la potenza della sorgente non è stata annotata). La seconda armonica è quindi del diodo; la terza, fra $-28$ e $-29$\,dBc, resta indicativa.
+Le righe potrebbero venire anche dallo SPA o dalla sorgente. Per stimarlo usiamo la traccia \texttt{Prima\_Misura}, acquisita all'inizio dell'esercitazione con la sorgente a 800\,MHz collegata direttamente allo SPA: fondamentale a $-1.2$\,dBm, seconda armonica a $-41.0$\,dBc e terza a $-37.8$\,dBc. Anche attribuendo allo SPA tutte queste armoniche, nella misura del diodo il segnale in ingresso è 46.6\,dB più basso: poiché la seconda armonica prodotta da una non linearità cala di 2\,dB per ogni dB in meno di segnale e la terza di 3\,dB, quelle dello SPA finirebbero decine di dB sotto il fondo. Le armoniche della sorgente invece seguono lo stesso percorso della fondamentale e sono 19.5\,dB, la seconda, e 9.9\,dB, la terza, sotto quelle misurate con il diodo: sommandosi con fase ignota possono spostare la seconda armonica di circa $\pm 1$\,dB e la terza di qualche dB. Il confronto è indicativo, perché la potenza della sorgente non è stata annotata. La seconda armonica è quindi del diodo; la terza, fra $-28$ e $-29$\,dBc, resta indicativa.
 
 Le armoniche ci sono e decrescono con l'ordine, ma la terza è solo 6.4\,dB sotto la seconda. Con le (\ref{eq:6_piccolo}), dalla seconda armonica si ricava $V/(nV_T) = 0.34$ e ci si aspetterebbe la terza attorno a $-46.5$\,dBc; viceversa il rapporto misurato $I_3/I_2 = V/(6nV_T) = 0.48$ vorrebbe $V \simeq 2.9\,nV_T$, fuori dall'ipotesi di piccolo segnale. Il diodo lavorava quindi probabilmente in grande segnale, e alla terza armonica può contribuire la sorgente. Per verificarlo bisognerebbe ripetere la misura a due o tre potenze della sorgente e controllare le pendenze: in piccolo segnale, per ogni dB in più, i dBc della seconda armonica salgono di 1\,dB e quelli della terza di 2\,dB. Una misura con un carico da 50\,$\Omega$ al posto del diodo darebbe invece il residuo dovuto a sorgente e accoppiatore, da confrontare con le righe misurate. Infine, il confronto in dBc risente della risposta in frequenza di accoppiatore, cavi e SPA fra 0.8 e 2.4\,GHz, che non abbiamo calibrato.
 
 \end{document}
-
