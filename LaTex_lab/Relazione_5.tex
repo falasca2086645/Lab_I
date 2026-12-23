@@ -6,6 +6,8 @@
 
 \begin{document}
 \input{common/copertina}
+% Uniforma l'altezza delle figure della relazione mantenendo le proporzioni.
+\setkeys{Gin}{height=0.22\textheight,keepaspectratio}
 
 \frontmatter 
 \tableofcontents
@@ -40,8 +42,18 @@ Come si nota i modi sono divisi in due gruppi, ognuno dei quali corrisponde al m
         \caption{Risonanza dei modi tra 2.85 e 2.99 GHz.}
     \end{minipage}
 \end{figure}
-Come si nota facilmente il primo gruppo di modi è a circa 1.976 GHz, mentre il secondo è a circa 2.860 GHz.
+Come si nota facilmente il primo gruppo di modi è a circa 1.976 GHz, mentre il secondo è a circa 2.860 GHz. Il primo gruppo corrisponde ai modi di tipo TM$_{010}$, mentre il secondo gruppo corrisponde ai modi di tipo TM$_{110}$. Complessivamente sono stati identificati cinque modi: i primi tre TM$_{010}$-like e gli ultimi due TM$_{110}$-like.
 \\Come si vede chiaramente dai due grafici il valore di $|S_{11}|_{dB}$ è inferiore nel secondo range di frequenze, ed infatti il deflettore lavora a 2.856 GHz proprio per questo motivo.
+\begin{table}[H]
+\centering
+\caption{Identificazione dei gruppi di modi del deflettore RF nella banda S.}
+\begin{tabular}{|c|c|c|}
+\hline
+Gruppo & Intervallo di frequenza & Modo della cella singola \\ \hline
+1 & circa $1.976$--$2.011\ \mathrm{GHz}$ & TM$_{010}$-like \\ \hline
+2 & circa $2.860$--$2.880\ \mathrm{GHz}$ & TM$_{110}$-like \\ \hline
+\end{tabular}
+\end{table}
 
 
 \chapter{Deflettore RF (banda S): modi di tipo TM$_{010}$}
@@ -70,13 +82,13 @@ Poi abbiamo introdotto un offset di fase di 43.52° per portare lo Smith chart i
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{./Images/Relazione5_Foto/2_1_c_smith_sfasato_open.png}
-    \caption{Misura di $S_{11}$ sullo Smith chart con offset per portarlo in open position.}
+    \caption{Misura di $S_{11}$ sullo Smith chart con offset per portarlo in short position.}
 \end{figure}
 In seguito abbiamo introdotto un offset di 180° per portare il grafico in short position.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.9\textwidth]{./Images/Relazione5_Foto/2_1_d_short.png}
-    \caption{Misura di $S_{11}$ sullo Smith chart con offset per portarlo in open position.}
+    \caption{Misura di $S_{11}$ sullo Smith chart con offset per portarlo in short position.}
 \end{figure}
 Fatti questi passaggi sullo Smith chart siamo passati a misurare il modulo dell'impedenza in dB al variare della frequenza.
 \\I passaggi precedenti sono necessari per rendere valida la misura della banda dell'impedenza.
@@ -115,7 +127,11 @@ lo span, in modo da avere una retta molto precisa nella zona lineare.
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/2_2_fase_di_Z_con_linear_fit.png}
     \caption{Grafico della fase dell'impedenza con linear fit nella zona lineare.}
 \end{figure}
-Dal linearFit troviamo: $\overline{p}=-4.015318806635485\cdot 10^{-4}\,\mathrm{^\circ/Hz}$ e $\sigma_p=1.557248247795225\cdot10^{-7}\,\mathrm{^\circ/Hz}$
+Dal fit lineare troviamo:
+\[
+\overline{p}=-4.015318806635485\cdot 10^{-4}\,\mathrm{^\circ/Hz},\qquad
+\sigma_p=1.557248247795225\cdot10^{-7}\,\mathrm{^\circ/Hz}.
+\]
 
 
 
@@ -235,7 +251,7 @@ della fase nella regione lineare, tramite la quale abbiamo ricavato $Q_0$.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/2_7_fase_S21_con_linear_fit.png}
-    \caption{Misura della fase di $S11$ con approssimazione lineare nella regione lineare.}
+    \caption{Misura della fase di $S_{11}$ con approssimazione lineare nella regione lineare.}
 \end{figure}
 La retta ha:
 \begin{align*}
@@ -267,13 +283,15 @@ Da questa ricaviamo $Q_0$ come:
 \section{Confronto tra la frequenza di risonanza misurata e valutata tramite matlab}
 Mostriamo di seguito una tabella con i due valori della frequenza di risonanza, uno trovato dalla misura
 (pedice m), e una trovata tramite matlab (pedice M).
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Confronto tra la frequenza di risonanza misurata e quella ottenuta tramite Matlab.}
     \begin{tabular}{|c|c|c|}
         \hline
      &$f_{0m}$ & $f_{0M}$ \\ \hline
      & 1.97637 GHz &  1.97637 GHz \\ \hline
 \end{tabular}
-\end{center}
+\end{table}
 Come si nota i valori sono identici, ma questo ovviamente risulta per impostazione dello script matlab.
 
 \section{Confronto tra il fattore di qualità misurato e valutato tramite matlab}
@@ -282,7 +300,9 @@ due ottenuti dalla misura della fase di $S_{11}$
 (pedice $S_{11}$), due ricavati dall'impedenza (pedice $Z$), e uno
 ottenuto tramite la routine Matlab (pedice $M$).
 
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Confronto tra i valori di $Q_0$ ottenuti con i diversi metodi.}
     \begin{tabular}{|c|c|c|c|c|c|}
         \hline
         & $Q_{0S_{11}}^{(1)}$ & $Q_{0S_{11}}^{(2)}$ 
@@ -290,38 +310,41 @@ ottenuto tramite la routine Matlab (pedice $M$).
         & 6832 & 7187
         & 7058 & 6925.3 & 7122 \\ \hline
     \end{tabular}
-\end{center}
+\end{table}
 
 
 \section{Confronto tra il fattore di accoppiamento misurato e valutato tramite matlab}
 Mostriamo infine una tabella con i tre valori del fattore di accoppiamento, uno trovato dalla misura
 (pedice m), e uno trovato tramite matlab (pedice M).
 
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Confronto tra il fattore di accoppiamento misurato e quello ottenuto tramite Matlab.}
     \begin{tabular}{|c|c|c|}
         \hline
      &$\beta_{0m}$ &$\beta_{0M}$ \\ \hline
      &  0.330 &    0.326 \\ \hline
 \end{tabular}
-\end{center}
+\end{table}
 Anche in questo caso il valore misurato e quello teorico sono molto vicini tra loro, quindi la misura è valida. 
 
-\section{Confronto tra l'S11 misurata e teorica }
+\section{Confronto tra $S_{11}$ misurato e teorico}
 Infine, abbiamo graficato sullo Smith chart la S11 misurata e teorica in short position.
 In rosso il valore misurato, in blu quello teorico.
 \\Come si nota facilmente i due grafici sono molto vicini tra loro, quindi possiamo ritenere nuovamente la misura valida.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/ACAB.png}
+    \caption{Confronto sullo Smith Chart tra $S_{11}$ misurato e modello teorico in short position.}
 \end{figure}
 
 \chapter{Deflettore RF (banda S): modi di tipo TM$_{110}$}
 Siamo passati poi a valutare il secondo gruppo di modi, quello a frequenze maggiori, e abbiamo preso il primo modo sovraccoppiato.
-\\Dei vari modi che si vedono nel secondo gruppo di modi della prima figura del report, il primo modo sottoaccoppiato è quello del secondo picco.
-Lo si nota facilmente dallo Smith chart perché contiene l'origine.
+\\Dei vari modi che si vedono nel secondo gruppo di modi della prima figura del report, abbiamo selezionato il primo modo sovraccoppiato.
+Lo si verifica dallo Smith Chart, la cui circonferenza comprende l'origine.
 \begin{figure} [H]
     \centering
-    \includegraphics[width=0.5\textwidth]{./Images/Relazione5_Foto/3_0_primo_mood_sovracc.png}
+    \includegraphics[width=0.5\textwidth]{./Images/Relazione5_Foto/3_1_Smith_Chart_in_short_position.png}
     \caption{Grafico dell' $S_{11}$ sullo Smith chart.}
 \end{figure}
 
@@ -351,7 +374,7 @@ per misurare la banda.
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/DAJE.png}
     \caption{Grafico del modulo dell'impedenza con offset di fase.}
 \end{figure}
-Dal grafico ricaviamo una BW di 354 KHz, che danno un fattore di qualità $Q_0=8070$.
+Dal grafico ricaviamo una BW di 354 kHz, da cui otteniamo il fattore di qualità $Q_0=8079.6$.
 
 \subsection{Misura del fattore di accoppiamento}
 Per questa misura abbiamo usato l'SWR, che alla frequenza di risonanza è proprio pari a $\beta$ per cavità sopraccoppiate.
@@ -377,7 +400,7 @@ Di seguito un grafico per confrontare il modulo di $S_{11}$ misurato e teorico.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione5_Foto/Confronto_S11_misurato_e_teorico.png}
-    \caption{Grafici del modulo di $S_{11}$ teorico e misurato rispetto a delta.}
+    \caption{Grafici del modulo di $S_{11}$ teorico e misurato rispetto a $\delta$.}
 \end{figure}
 Come si può vedere i due grafici anche in questo caso sono molto vicini tra loro, quindi la misura risulta nuovamente valida.
 
@@ -394,18 +417,19 @@ il modulo è molto più grande nel caso di chiusura con carico adattato (-6.07dB
 
 \chapter{Deflettore RF (banda S): modi di tipo TM$_{010}$ e TM$_{110}$}
 Di seguito una tabella che riassume la frequenza di risonanza, il fattore di qualità non caricato, il fattore di accoppiamento e di perdita per ogni modo fino ai 3 GHz.
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Parametri dei modi del deflettore RF fino a 3 GHz. I valori, incluso $\alpha$, sono ottenuti dalla function Matlab di analisi.}
     \begin{tabular}{|c|c|c|c|c|}
         \hline
       Modo & $f_0$(GHz) & $Q_0$ & $\beta$ & $\alpha$  \\ \hline
-      I & 1.97634 & 7134 & 0.324 & 0.99 \\ \hline
-      II & 1.99262   & 6966 & 0.071& 0.99 \\ \hline
-      III & 2.01101   & 7391 & 0.041& 0.99 \\ \hline
-      IV & 2.85997   & 8098 & 1.2 & 0.99 \\ \hline
-      V & 2.87981   & 7884 & 0.752 & 0.99 \\ \hline
-       VI & 2.87981   & 7884 & 0.752 & 0.99 \\ \hline
+      I (TM$_{010}$-like) & 1.97634 & 7134 & 0.324 & 0.99 \\ \hline
+      II (TM$_{010}$-like) & 1.99262   & 6966 & 0.071& 0.99 \\ \hline
+      III (TM$_{010}$-like) & 2.01101   & 7391 & 0.041& 0.99 \\ \hline
+      IV (TM$_{110}$-like) & 2.85997   & 8098 & 1.2 & 0.99 \\ \hline
+      V (TM$_{110}$-like) & 2.87981   & 7884 & 0.752 & 0.99 \\ \hline
 \end{tabular}
-\end{center}
+\end{table}
 
 
 \chapter{Cavità multicella decelerante (banda X)}
@@ -419,13 +443,15 @@ per valutarne i modi nell'intorno di questa frequenza.
     \caption{Misura di $|S_{11}|$ tra 11.2 e 11.44 GHz.}
 \end{figure}
 
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Frequenze dei modi della cavità multicella decelerante tra 11.2 e 11.44 GHz.}
     \begin{tabular}{|c|c|c|c|c|c|}
         \hline
       Modo &I & II & III & IV & V  \\ \hline
      Frequenza (GHz) &  11.223 & 11.2532 & 11.3076 & 11.3762 & 11.422 \\ \hline
 \end{tabular}
-\end{center}
+\end{table}
 Come si nota facilmente il modo con $|S_{11}|$ minore è quello a 11.422 GHz, che corrisponde al modo di lavoro della cavità, dichiarato a 11.424 GHz. 
 
 \section{Misura della frequenza di risonanza, del fattore di qualità e di accoppiamento del modo criticamente accoppiato}
@@ -471,7 +497,7 @@ Passiamo infine a graficare il $|S_{11}|$ teorico per confrontarlo con quello mi
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{./Images/Relazione5_Foto/5_3_confronto_misurato_teorico.png}
-    \caption{Grafici del modulo di $S_{11}$ teorico e misurato rispetto a delta.}
+    \caption{Grafici del modulo di $S_{11}$ teorico e misurato rispetto a $\delta$.}
 \end{figure}
 Per concludere, anche in questo caso la misura è molto vicina al valore trovato grazie alla teoria, e possiamo quindi ritenere tutte le misure fatte valide.
 

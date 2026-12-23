@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper,oneside]{book}
 \newcommand{\NumeroRelazione}{4}
 
-\newcommand{\TitoloRelazione}{Titolo}
+\newcommand{\TitoloRelazione}{Misure nel dominio del tempo}
 \input{common/preambolo}
 
 \begin{document}
@@ -12,6 +12,63 @@
 
 \mainmatter
  
-\chapter{AAA}
+\chapter{Tempo di salita e effetto delle finestre sulle misure TDR}
+Tutte le misure sono state prese con un PNA (Performance Vector Analyzer). Lo strumento ha due calibrazioni, una a massimo 2GHz e una a massimo 20GHz.
+\section{Misura del cavo chiuso in circuito aperto con le due calibrazioni in Low Pass Step Mode}
+Abbiamo inziato misurando la risposta del cavo chiuso in aperto con le due diverse calibrazioni per vedere la differenza che comportano.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{./Images/Relazione4_Foto/1_2_misure_due_calibr_sovrapp.png}
+    \caption{Misura del tempo di salita su cavo chiuso in circuito aperto; in rosso con calibrazione fino a 2GHz e in blu con calibrazione fino a 20GHz.}
+\end{figure}
+Come si nota facilemente il tempo di salita nel caso di calibrazione fino a 20GHz è molto minore, come ci aspettiamo da una calibrazione a frequenze più elevate. Misurando manualmente si ottiene
+\section{Misura manuale del tempo di salita tramite marker}
+Abbiamo misurato manualmente il tempo di salita vedendo l'intervallo di tempo tra il valore al 90\% e il 10\%. 
+I due tempi di salita, $\Delta T$, sono:
+\begin{equation}
+    \Delta T_{2GHz}= [3.06533-(-1.75879)] \cdot 10^{-10}
+    =4.82412 \cdot 10^{-10}\,\mathrm{s}
+\end{equation} 
+\begin{equation}
+    \Delta T_{20GHz}= [8.95448-3.95198] \cdot 10^{-11}
+    =5.00250 \cdot 10^{-11}\,\mathrm{s}
+\end{equation} 
+I risultati sono riassunti nella tabella seguente:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c c c c} [H]
+        \hline
+        Calibrazione & $t_{10\%}$ & $t_{90\%}$ & $\Delta T$ \\
+        \hline
+        $2\,\mathrm{GHz}$  & $-1.75879\cdot10^{-10}\,\mathrm{s}$ &
+        $3.06533\cdot10^{-10}\,\mathrm{s}$ & $4.82412\cdot10^{-10}\,\mathrm{s}$ \\
+        $20\,\mathrm{GHz}$ & $3.95198\cdot10^{-11}\,\mathrm{s}$ &
+        $8.95448\cdot10^{-11}\,\mathrm{s}$ & $5.00250\cdot10^{-11}\,\mathrm{s}$ \\
+        \hline
+    \end{tabular}
+    \caption{Tempi di salita ricavati dai marker della figura 1.2.}
+\end{table}
+\section{Misura al variare del kaiser $\beta$}
+Abbiamo variato, con la calibrazione a 20GHz, il valore del kaiser $\beta$ sullo strumento, impostandolo a 0, 6 e 13, e abbiamo misurato i 3 tempi di salita.
+\\Le tre misure sono state inserite nello stesso grafico con intervallo da 0 a 2 ns.
+Rosso il 0, b 6, verde 13
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{./Images/Relazione4_Foto/1_4_misura_con_3_beta.png}
+    \caption{Misura del tempo di salita su cavo chiuso in circuito aperto variando $\beta$ con calibrazione a 20GHz, in rosso con $\beta$ pari a 0, in blu con $\beta$ pari a 6 e in verde con $\beta$ pari a 13.}
+\end{figure}
+
+\chapter{Localizzazzione di un danno in una struttura coassiale}
+
+
+\chapter{Misura dell'impedenza caratteristica di una strip}
+
+
+\chapter{Caratterizzazione di un filtro VBFZ-3590 usando il gating}
+
+\chapter{Misura TDR di un'induttanza}
+
+
+\chapter{Misura dell'impedenza caratteristica di una microstriscia}
 
 \end{document}
