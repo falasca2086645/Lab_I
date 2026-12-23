@@ -22,33 +22,28 @@
 % Capitolo 1
 % =====================================================================
 \chapter{Calibrazione del VNA e sua verifica}
-Per prima cosa abbiamo calibrato l'analizzatore di reti vettoriale (VNA, versione USB) con una calibrazione \emph{Full 2-Port} nella banda da 300\,kHz a 1.5\,GHz e di acquisire, salvare e graficare i risultati della calibrazione, cioè tre verifiche:
+Per prima cosa abbiamo calibrato l'analizzatore di reti vettoriale (VNA, versione USB) con una calibrazione \emph{Full 2-Port} nella banda da 300\,kHz a 1.5\,GHz, quindi abbiamo acquisito, salvato e graficato i risultati della calibrazione, cioè tre verifiche:
 \begin{itemize}
   \item il modulo in dB di $S_{11}$ del carico adattato da 50\,$\Omega$, su carta rettangolare (formato Log Mag);
   \item $S_{11}$ del corto circuito sulla carta di Smith;
   \item il modulo in dB di $S_{21}$ con la porta 1 collegata alla porta 2 (\emph{thru}), su carta rettangolare.
 \end{itemize}
 
-\section{Modello d'errore del VNA e risposta attesa}
-Il VNA non misura direttamente i parametri $S$ del dispositivo: fra i ricevitori e il dispositivo ci sono accoppiatori, cavi e connettori, i cui errori sistematici sono descritti dal modello a 12 termini (direttività, adattamento di sorgente e di carico, tracking in riflessione e in trasmissione, isolamento, per ciascuna delle due direzioni). La calibrazione misura degli standard noti, ricava i termini d'errore e da quel momento li toglie da ogni misura; il piano di riferimento diventa l'estremità dei due cavi di misura. Se la calibrazione funziona, misurando oggetti di cui conosciamo la risposta dobbiamo ritrovare la risposta ideale:
+\section{Risposta attesa dopo la calibrazione}
+La calibrazione porta il piano di riferimento alle estremità dei cavi di misura. Se la calibrazione funziona, misurando oggetti di cui conosciamo la risposta dobbiamo ritrovare, entro gli errori residui, la risposta ideale:
 \begin{itemize}
   \item \textbf{carico adattato}: $S_{11} = 0$, cioè $|S_{11}|_{dB}\to-\infty$; in pratica un valore molto basso;
   \item \textbf{corto}: $S_{11} = -1$, cioè $|S_{11}| = 0$\,dB e un punto sul bordo della carta di Smith. Se il corto non è esattamente sul piano di riferimento ma dietro un breve tratto di linea, la traccia resta sul bordo e ruota in senso orario al crescere della frequenza;
   \item \textbf{thru}: $S_{21} = 1$, cioè $|S_{21}| = 0$\,dB. Per collegare fra loro i due cavi serve un raccordo, che non è un thru ideale di lunghezza nulla: aggiunge un piccolo ritardo.
 \end{itemize}
-Quello che si misura in più rispetto alla risposta ideale è l'errore residuo dopo la correzione. Al primo ordine nei termini d'errore residui (direttività $D$, adattamento di sorgente $M_S$ e di carico $M_L$, tracking in riflessione $F_R$ e in trasmissione $F_T$, isolamento $C$)
-\begin{align}
-\Delta_{11} = S_{11,m}-S_{11} &\simeq D + (F_R-1)\,S_{11} + M_L\,S_{12}S_{21} + M_S\,S_{11}^2, \\
-\Delta_{21} = S_{21,m}-S_{21} &\simeq C + (F_T-1)\,S_{21} + M_S\,S_{21}S_{11} + M_L\,S_{21}S_{22}.
-\end{align}
-Quindi il carico ($S_{11} = 0$) misura la direttività residua, il corto ($S_{11} = -1$) soprattutto il tracking in riflessione e l'adattamento di sorgente residui, il thru ($S_{21} = 1$, porte adattate) il tracking residuo in trasmissione. Le tre verifiche ci dicono quindi anche quale incertezza attribuire alle misure successive.
+Le tre verifiche permettono quindi di controllare il comportamento residuo dello strumento e di valutare qualitativamente l'adeguatezza della calibrazione per le misure successive.
 
 \section{Strumento e calibrazione}
 L'analizzatore è un Keysight P9372A con interfaccia USB, comandato dal PC del banco. 
 Le tracce sono state acquisite con
 la routine del corso \texttt{DataAquisition11.m}, che salva la struttura \texttt{dataStruct}
 con le frequenze, il parametro $S$ complesso e il dato nel formato dello schermo. 
-La prima calibrazione Full 2-Port va da 300\,kHz a 1.5\,GHz (300K\_1500M\_2PORT\_10 \_22\_26.csa).
+La prima calibrazione Full 2-Port va da 300\,kHz a 1.5\,GHz. Il file di calibrazione utilizzato è \texttt{300K\_1500M\_2PORT\_10\_22\_26.csa}.
 
 \section{Carico adattato}
 \begin{figure}[H]
@@ -183,7 +178,7 @@ u^2(y) = \frac{1}{N-2}\sum_{j=1}^{N}\big[y_j-(p\,x_j+q)\big]^2 , \qquad u(p) = u
 con $\Delta = N\sum x_j^2-\big(\sum x_j\big)^2$.
 \end{comment}
 
-Ci aspettiamo quindi un'intercetta un'attenuazione a 750\,MHz compatibile con quella del marker. 
+Ci aspettiamo quindi un'attenuazione a 750\,MHz compatibile con quella del marker.
 
 
 \section{Regressione lineare}
@@ -192,12 +187,14 @@ Abbiamo usato la routine \texttt{LinearFit} con $\sqrt f$ in ascissa, portando i
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{Images/Relazione1_Foto/3_1_confronto_misura_fit.pdf}
-    \caption{$|S_{21}|$ del cavo in funzione della frequenza: misura (rosso) e fit $p\sqrt f + q$ ottenuto con \texttt{LinearFit} (blu tratteggiato).}
+\caption{$|S_{21}|$ del cavo in funzione di $\sqrt f$: misura (rosso) e fit $p\sqrt f + q$ ottenuto con \texttt{LinearFit} (blu tratteggiato).}
     \label{fig:p3}
 \end{figure}
 
 \section{Costante \texorpdfstring{$\alpha'$}{alpha'} e attenuazione a \texorpdfstring{750\,MHz}{750 MHz}}
-Dalla pendenza $p = -1.18841\cdot10^{-4}$\,dB/$\sqrt{\mathrm{Hz}}$ e dalla sua incertezza $\sigma_p = 8.566\cdot10^{-8}$\,dB/$\sqrt{\mathrm{Hz}}$, con $L = 10$\,m e $20\log_{10}\mathrm{e} = 8.6859$, il valore medio di $\alpha'$ è
+\begin{sloppypar}
+Dalla pendenza $p = -1.18841\cdot10^{-4}$\,dB/$\sqrt{\mathrm{Hz}}$ e dalla sua incertezza $\sigma_p = 8.566\cdot10^{-8}$\,dB/$\sqrt{\mathrm{Hz}}$, con $L = 10$\,m e $20\log_{10}\mathrm{e} = 8.6859$, il valore medio di $\alpha'$ è:
+\end{sloppypar}
 \begin{equation}
 \bar\alpha' = \frac{|p|}{8.6859\,\sqrt{2\pi}\,L} = \frac{1.18841\cdot10^{-4}}{8.6859\cdot\sqrt{2\pi}\cdot10} = 5.4584\cdot10^{-7}\ \mathrm{m}^{-1}(\mathrm{rad/s})^{-1/2},
 \end{equation}
@@ -236,10 +233,10 @@ In conclusione: il modello della practice segue bene l'andamento della misura ($
 \chapter{Misura della fase di \texorpdfstring{$S_{21}$}{S21} tramite delay elettrico}
 Lo scopo della seguente misura è valutare l'electrical delay in funzione del parametro S21, che, essendo un numero complesso, può essere espresso nella seguente forma:
 \begin{equation}
-S21 = |S21|exp(-j\omega\tau)
+S_{21} = |S_{21}|\exp(-\mathrm{j}\omega\tau)
 \end{equation}
 \section{Fase di \texorpdfstring{$S_{21}$}{S21} e compensazione del ritardo}
-Andando a visualizzare la fase sul VNA, individueremo un segnale periodico tra -180\(°\) e +180\(°\) come si può osservare in figura \ref{fig:4_1}.
+Andando a visualizzare la fase sul VNA, individueremo un segnale periodico tra $-180^\circ$ e $+180^\circ$, come si può osservare in figura \ref{fig:4_1}.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/4_1_fase_wrapped_cavo_10m.png} 
@@ -247,7 +244,7 @@ Andando a visualizzare la fase sul VNA, individueremo un segnale periodico tra -
     \label{fig:4_1}
 \end{figure}
 Questo andamento periodico è causato dal metodo di visualizzazione adottato dal VNA ed è costituito dalla visualizzazione del valore principale dell'argomento che riporta la fase nel suo intervallo convenzionale [-180,+180], dunque nel momento in cui il valore della fase oltrepassa l'intervallo di visualizzazione del VNA, quest'ultimo la riporta nel range e ciò ne determina il salto e la periodicità della fase.
-Come visto nella formula \ref{fig:4_1} la fase di $S_{21}$ decresce linearmente all'aumentare della frequenza e al fine di ricavare l'electrical delay dovuto al cavo coassiale (dopo aver srotolato la fase, ottenendo la fase unwrapped mostrata in figura \ref{fig:4_2}) siamo andati ad aggiungere un ritardo fittizio in modo tale da annullare la pendenza della fase unwrapped di $S_{21}$. 
+Come previsto dalla (4.1), la fase di $S_{21}$ decresce linearmente all'aumentare della frequenza. Per ricavare l'electrical delay dovuto al cavo coassiale abbiamo srotolato la fase, ottenendo la fase unwrapped mostrata in figura \ref{fig:4_2}, e aggiunto un ritardo fittizio in modo da annullarne la pendenza.
 \begin{equation}
 \Phi(S21) = -\omega\tau+\omega\tau' = 0
 \end{equation}
@@ -268,10 +265,10 @@ n = \sqrt{\epsilon_r} = L0/L
 \end{equation}
 Essendo \(L = 10 m\) la lunghezza del cavo e \(c\) la velocità della luce nel vuoto, otteniamo i seguenti valori misurati:
 \begin{equation}
-\epsilon_r = 1,6548
+\epsilon_r = 1.6548
 \end{equation}
 \begin{equation}
-n = 1,2864
+n = 1.2864
 \end{equation}
 \section{Limite dello strumento}
 \begin{figure}[H]
@@ -280,7 +277,7 @@ n = 1,2864
     \caption{Zoom sulla fase S21 wrapped}
     \label{fig:4_3}
 \end{figure}
-Nella figura \ref{fig:4_3} osserviamo come, facendo uno zoom sulla pendenza della curva fase S21 in funzione della frequenza, questa non sia stata completamente appiattita; questo effetto ci mostra il limite effettivo dello strumento.
+Nella figura \ref{fig:4_3} osserviamo che, anche dopo la compensazione, la fase di $S_{21}$ non è perfettamente orizzontale. La pendenza residua evidenzia il limite effettivo dello strumento. Inoltre, la permittività ricavata deve essere intesa come un valore efficace, perché può variare leggermente con la frequenza.
 
 % =====================================================================
 % Capitolo 5
@@ -306,31 +303,31 @@ Utilizzando la routine MATLAB LinearFit.m (figura \ref{fig:5_2}) otteniamo il va
 \end{figure}
 
 \begin{equation}
-\bar p = -1,5472\cdot 10^{-5} \quad °/Hz
+\bar p = -1.5472\cdot 10^{-5} \quad \mathrm{deg}/\mathrm{Hz}
 \end{equation}
 \begin{equation}
-\sigma_p = 4,6777775720636 \cdot 10^{-9} \quad °/Hz
+\sigma_p = 4.6777775720636 \cdot 10^{-9} \quad \mathrm{deg}/\mathrm{Hz}
 \end{equation}
 
 \begin{equation}
-  p= (-1,5472 \pm 0.0005 )\cdot10^{-5} \quad °/Hz
+  p= (-1.5472 \pm 0.0005 )\cdot10^{-5} \quad \mathrm{deg}/\mathrm{Hz}
 \end{equation}
 
 \section{Ritardo elettrico}
 Ora passiamo a calcolare il ritardo elettrico, ricordando che la pendenza è espressa in gradi:
 \begin{equation}
-  \bar\tau=42,978\ ns
+  \bar\tau=42.978\ ns
 \end{equation}
 \begin{equation}
-  \sigma_{\tau}=\frac{\sigma_{p}}{360}= 0,013\ ns
+  \sigma_{\tau}=\frac{\sigma_{p}}{360}= 0.013\ ns
 \end{equation}
 \begin{equation}
-  \tau= [42,978 \pm 0,013]\ ns 
+  \tau= [42.978 \pm 0.013]\ ns 
 \end{equation}
 \section{Confronto con il delay elettrico}
 Infine andiamo a confrontare le misure del ritardo elettrico del cavo coassiale eseguite al punto 4 e al punto 5 della relazione.
 
-I due valori (42,88 ns e 42,978 ns) differiscono di circa un decimo di nanosecondo, cioè di circa lo 0,2\%. Questa differenza è circa 7,5 volte l'incertezza del fit, che però è solo statistica; inoltre il valore del punto 4 è ottenuto regolando il ritardo fino ad annullare la pendenza della fase e non ha un'incertezza associata. Le due misure sono quindi in buon accordo, ma non possiamo affermare che siano compatibili entro l'incertezza.
+I due valori (42.88 ns e 42.978 ns) differiscono di circa un decimo di nanosecondo, cioè di circa lo 0.2\%. Questa differenza è circa 7.5 volte l'incertezza del fit, che però è solo statistica; inoltre il valore del punto 4 è ottenuto regolando il ritardo fino ad annullare la pendenza della fase e non ha un'incertezza associata. Le due misure sono quindi in buon accordo, ma non possiamo affermare che siano compatibili entro l'incertezza.
 
 % =====================================================================
 % Capitolo 6
@@ -340,56 +337,65 @@ I due valori (42,88 ns e 42,978 ns) differiscono di circa un decimo di nanosecon
 Il setup sperimentale di questa misura è stato fatto collegando il cavo coassiale alla porta 1 del VNA e lasciandone l'altra estremità aperta.
 
 \section{Ritardo dalle oscillazioni di \texorpdfstring{$|S_{11}|$}{|S11|}}
-La figura \ref{fig:6_1} grafica l'andamento del modulo di $S_{11}$ in dB. Da questo setup possiamo misurare l'electrical delay, attraverso l'utilizzo delle seguenti formule:
+La figura \ref{fig:6_1} mostra l'andamento del modulo di $S_{11}$ in dB. Da questa configurazione possiamo misurare l'electrical delay attraverso la seguente relazione:
 \begin{equation}
 \Delta f = \frac{f_2-f_1}{N} = 0.0115 GHz
 \end{equation}
-dove $f_2$ e $f_1$ sono i valori di frequenza presi dallo zoom della figura \ref{fig:6_2}, ed $N$ è il numero di oscillazioni periodiche tra i due marker.
+dove $f_2$ e $f_1$ sono i valori di frequenza presi dallo zoom della figura \ref{fig:6_2}, e $N$ è il numero di oscillazioni periodiche tra i due marker.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/6_1_modulo_dB_S11_porta2_aperta.png} 
-    \caption{Modulo S11 open end}
+\caption{Modulo di $S_{11}$ in dB con il cavo terminato a circuito aperto.}
     \label{fig:6_1}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/6_2_extra.png} 
-    \caption{Zoom modulo S11 open end}
+\caption{Zoom del modulo di $S_{11}$ in dB usato per ricavare la periodicità $\Delta f$.}
     \label{fig:6_2_extra}
 \end{figure}
 L'electrical delay può essere calcolato mediante:
 \begin{equation}
-\tau = \frac{1}{2\Delta f}\ = 43,42 ns
+\tau = \frac{1}{2\Delta f}\ = 43.42\,\mathrm{ns}
 \end{equation}
+Il fattore 2 tiene conto del percorso di andata e ritorno dell'onda riflessa lungo il cavo.
 Successivamente possiamo ricavare l'indice di rifrazione $n$:
 \begin{equation}
 n = \frac{c}{2L\Delta f} = 1.303,
 \end{equation}
-il quale non si discosta molto dal valore ricavato al punto 4, ovvero: \( n = 1,2864\).
+il quale non si discosta molto dal valore ricavato al punto 4, ovvero: \( n = 1.2864\).
 
 \section{Ritardo dalla pendenza della fase di \texorpdfstring{$S_{11}$}{S11}}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/6_2_Fase_S11_unwrapped_porta_2_in_aperto.png} 
-    \caption{}
+    \caption{Fase unwrapped di $S_{11}$ con il cavo terminato a circuito aperto.}
     \label{fig:6_2}
 \end{figure}
+\begin{sloppypar}
+Dal fit lineare della fase unwrapped si ottiene una pendenza pari a circa
+$-1.549\cdot10^{-5}\,\mathrm{deg}/\mathrm{Hz}$, corrispondente a un electrical delay
+$\tau=43.03\,\mathrm{ns}$. Questo è il quarto valore riportato nella tabella seguente.
+\end{sloppypar}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/6_2_1_Fase_S11_unwrapped_porta_2_in_aperto_linear_fit.png} 
-    \caption{}
+    \caption{Fit lineare della fase unwrapped di $S_{11}$ e determinazione dell'electrical delay.}
     \label{fig:6_2_1}
 \end{figure}
 
 \section{Confronto fra i quattro metodi}
-\begin{center}
+\begin{table}[H]
+\centering
+\caption{Confronto dei quattro valori dell'electrical delay ottenuti con i diversi metodi.}
+\label{tab:delay}
 \begin{tabular}{|c|c|c|c|c|}
 \hline
 Metodo & \shortstack{Electrical delay\\(punto 4)} & \shortstack{Pendenza fase $S_{21}$\\(punto 5)} & \shortstack{Oscillazioni $|S_{11}|$\\(punto 6)} & \shortstack{Pendenza fase $S_{11}$\\(punto 6)} \\ \hline
-$\tau$ [ns] & 42,88 & 42,98 & 43,42 & 43,03 \\ \hline
+$\tau$ [ns] & 42.88 & 42.98 & 43.42 & 43.03 \\ \hline
 \end{tabular}
-\end{center}
-I quattro metodi danno valori molto vicini: la differenza massima è di 0,54 ns, cioè circa l'1,3\%. Il valore più lontano è quello ricavato dalle oscillazioni di $|S_{11}|$, che dipende dai minimi scelti per calcolare $\Delta f$; gli altri tre differiscono al massimo di 0,15 ns.
+\end{table}
+I quattro metodi danno valori molto vicini: la differenza massima è di 0.54 ns, cioè circa l'1.3\%. Il valore più lontano è quello ricavato dalle oscillazioni di $|S_{11}|$, che dipende dai minimi scelti per calcolare $\Delta f$; gli altri tre differiscono al massimo di 0.15 ns.
 
 % =====================================================================
 % Capitolo 7
@@ -397,7 +403,7 @@ I quattro metodi danno valori molto vicini: la differenza massima è di 0,54 ns,
 \chapter{Misura di impedenza e permettività di una microstriscia}
 \section{Misura dell'impedenza caratteristica}
 Per la misurazione avevamo due microstrisce, che distingueremo in seguito come "microstriscia larga" e "microstriscia stretta" in base 
-alla larghezza del metallo della microstriscia. Per
+alla larghezza del metallo della microstriscia. Le due linee appartengono alla stessa struttura e hanno quindi la stessa lunghezza fisica. Per
 entrambe le microstrisce abbiamo usato la tecnica di trasformazione a "$\lambda/4$" e la tecnica di misura "corto circuito-
 circuito aperto". Le misurazioni sono state fatte tra 2MHz e 200MHz, con calibrazione dello strumento in queste frequenze, tranne quelle in circuito aperto e in corto circuito della microstriscia larga, fatte tra 1MHz e 100MHz.
 
@@ -561,7 +567,7 @@ Dalla teoria, per una guida d'onda rettangolare, sappiamo che il primo modo, il 
   f_{c,10}=\frac{c}{2a}=\frac{3\cdot 10^8}{2\cdot 0.04755}=   3.1546 \cdot 10^9\ \mathrm{Hz}
 \end{equation}
 dove $a$ è il lato più lungo della guida.
-La costante di propagazione $\beta_z$ è:
+La costante di propagazione $\beta_z$ è, per $f>f_{c,10}$:
 \begin{equation}
   \beta_z = \sqrt{\left(\frac{2\pi f}{c}\right)^2 - \left(\frac{\pi}{a}\right)^2}
 \end{equation}
@@ -593,7 +599,7 @@ L'SWR si ricava dalla seguente relazione (con $S_{11}$ in lineare); il grafico �
   \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/8_c_swr.png}
   \caption{Grafico di SWR in funzione della frequenza.}
 \end{figure}
-Come si può notare, nella banda del modo TE10, il coefficiente di riflessione assume valori molto piccoli, come ci aspettavamo,
+Alla frequenza di progetto $5.712\,\mathrm{GHz}$ si legge dal grafico $|S_{11}|\simeq 0.02$ in forma lineare, cioè circa $-34$\,dB, da cui si ottiene $\mathrm{SWR}\simeq 1.04$. Nella banda del modo TE10, il coefficiente di riflessione assume valori molto piccoli, come ci aspettavamo,
 e di conseguenza il valore di SWR tende a 1, come risulta effettivamente dalla misurazione.
 
 % =====================================================================
@@ -616,14 +622,16 @@ Ricordiamo che la linea di ritardo ha la vite completamente svitata, quindi ci t
   \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/9_2_delay_con_fit.png}
   \caption{Misura della fase di $S_{21}$ con linear fit.}
 \end{figure}
-Dal linear fit abbiamo una pendenza $ -4.5419 \cdot 10^{-7}$°/Hz e una $\sigma_p = 5.005631105905910 \cdot 10^{-10}$°/Hz.
+\begin{sloppypar}
+Dal fit lineare abbiamo una pendenza $-4.5419 \cdot 10^{-7}\,\mathrm{deg}/\mathrm{Hz}$ e una $\sigma_p = 5.005631105905910 \cdot 10^{-10}\,\mathrm{deg}/\mathrm{Hz}$.
+\end{sloppypar}
 
 Dalla pendenza troviamo il ritardo elettrico come nei capitoli precedenti:
 \begin{equation}
   \bar\tau= \frac{-p(deg)}{360}= 1.2616 \cdot 10^{-9}\ \mathrm{s}
 \end{equation}
 \begin{equation}
-  \tau= [1,2616 \pm 0,0014]\ ns 
+  \tau= [1.2616 \pm 0.0014]\ ns 
 \end{equation}
 Un altro metodo per valutare il ritardo della linea è tramite l'aggiunta di un ritardo elettrico che annulli la fase.
 
@@ -632,7 +640,7 @@ Nel nostro caso questo accade per un ritardo $\tau=1.22ns$, un valore prossimo a
 \begin{figure}[H]
   \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/9_3_delay.png}
-        \caption{Grafico della fase di $S_{21}$ con electrical delay per ritardo massimo.}
+\caption{Fase di $S_{21}$ compensata con l'electrical delay nel caso di ritardo massimo.}
 
 \end{figure}
 
@@ -643,7 +651,7 @@ quindi con il ritardo minimo. In questo caso l'electrical delay è di 1.12 ns.
 \begin{figure}[H]
   \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione1_Foto/9_3_delay2.png}
-    \caption{Grafico della fase di $S_{21}$ con electrical delay per ritardo minimo.}
+\caption{Fase di $S_{21}$ compensata con l'electrical delay nel caso di ritardo minimo.}
 \end{figure}
 
 \end{document}
