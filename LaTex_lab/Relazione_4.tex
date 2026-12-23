@@ -33,25 +33,36 @@ I due tempi di salita, $\Delta T$, sono:
     \Delta T_{20GHz}= [8.95448-3.95198] \cdot 10^{-11}
     =5.00250 \cdot 10^{-11}\,\mathrm{s}
 \end{equation} 
-I risultati sono riassunti nella tabella seguente:
-\begin{table}[H]
-    \centering
-    \begin{tabular}{c c c c} [H]
-        \hline
-        Calibrazione & $t_{10\%}$ & $t_{90\%}$ & $\Delta T$ \\
-        \hline
-        $2\,\mathrm{GHz}$  & $-1.75879\cdot10^{-10}\,\mathrm{s}$ &
-        $3.06533\cdot10^{-10}\,\mathrm{s}$ & $4.82412\cdot10^{-10}\,\mathrm{s}$ \\
-        $20\,\mathrm{GHz}$ & $3.95198\cdot10^{-11}\,\mathrm{s}$ &
-        $8.95448\cdot10^{-11}\,\mathrm{s}$ & $5.00250\cdot10^{-11}\,\mathrm{s}$ \\
-        \hline
-    \end{tabular}
-    \caption{Tempi di salita ricavati dai marker della figura 1.2.}
-\end{table}
 \section{Misura al variare del kaiser $\beta$}
 Abbiamo variato, con la calibrazione a 20GHz, il valore del kaiser $\beta$ sullo strumento, impostandolo a 0, 6 e 13, e abbiamo misurato i 3 tempi di salita.
 \\Le tre misure sono state inserite nello stesso grafico con intervallo da 0 a 2 ns.
-Rosso il 0, b 6, verde 13
+Rosso il 0, blu 6, verde 13.
+I tre tempi di salita ricavati dai marker sono:
+\begin{equation}
+    \Delta T_{\beta=0}=[7.55378-5.35268]\cdot10^{-11}
+    =2.20110\cdot10^{-11}\,\mathrm{s}
+\end{equation}
+\begin{equation}
+    \Delta T_{\beta=6}=[8.95448-3.95198]\cdot10^{-11}
+    =5.00250\cdot10^{-11}\,\mathrm{s}
+\end{equation}
+\begin{equation}
+    \Delta T_{\beta=13}=[10.0550-2.75138]\cdot10^{-11}
+    =7.30362\cdot10^{-11}\,\mathrm{s}
+\end{equation}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{| c | c | }
+        \hline
+        $\beta$ & $\Delta T$ \\
+        \hline
+        0  & $2.20110\cdot10^{-11}\,\mathrm{s}$ \\
+        6  & $5.00250\cdot10^{-11}\,\mathrm{s}$ \\
+        13 & $7.30362\cdot10^{-11}\,\mathrm{s}$ \\
+        \hline
+    \end{tabular}
+    \caption{Tempi di salita al variare del parametro di Kaiser $\beta$.}
+\end{table}
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.8\textwidth]{./Images/Relazione4_Foto/1_4_misura_con_3_beta.png}
