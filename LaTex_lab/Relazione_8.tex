@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper,oneside]{book}
 \newcommand{\NumeroRelazione}{8}
 
-\newcommand{\TitoloRelazione}{Misura di segnali complessi e dispositivi non lineari con l'analizzatore di spettro}
+\newcommand{\TitoloRelazione}{Misure di intermodulazione e del punto di compressione con l'analizzatore di spettro}
 \input{common/preambolo}
 
 \begin{document}
@@ -11,6 +11,179 @@
 \tableofcontents
 
 \mainmatter
+ 
+
+
+\chapter{Analisi dei datasheet}
+
+Prima della giornata di laboratorio abbiamo letto i datasheet degli strumenti e dei componenti
+usati nella misura. I valori che servono nel seguito sono raccolti in tabella~\ref{tab:datasheet}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|l|l}
+\hline
+ & modello & valori di interesse \\ \hline
+prima sorgente & Agilent E4432B & generatore di segnale \\
+seconda sorgente & VNA HP 8753E & usato in CW \\
+amplificatore & Mini-Circuits ZKL-33ULN-S+ & 400--3000 MHz, $+5$ V, $G = 27$ dB, \\
+ & & $P_{1dB}$ in uscita 18 dBm, $OIP3 = 34$ dBm \\
+power combiner & Mini-Circuits ZAPDJ-2-S+ & divisore/sommatore a 2 vie \\
+mixer & Mini-Circuits ZEM-2B & mixer a diodi di livello 7, LO a $+7$ dBm \\ \hline
+\end{tabular}
+\caption{Componenti della practice e valori di datasheet usati nei confronti.}
+\label{tab:datasheet}
+\end{table}
+
+Il punto di compressione a 1 dB dell'amplificatore è riferito all'uscita e in quel punto il
+guadagno è già sceso di 1 dB, quindi il livello di ingresso corrispondente vale
+\[ P_{1dB,in} = P_{1dB,out} - (G-1) = 18 - 26 = -8 \ \mathrm{dBm}. \]
+Lavorando con un back-off di 6 dB, il livello di ciascuno dei due toni all'ingresso
+dell'amplificatore deve quindi essere di circa $-14$ dBm.
+
+
+\chapter{Scelta dei parametri e setup per la misura di IP3}
+\chaptermark{Setup per la misura di IP3}
+
+\section{Alimentazione dell'amplificatore}
+L'amplificatore ZKL-33ULN-S+ si alimenta a $+5$ V. Sull'alimentatore abbiamo impostato la tensione
+di uscita a 5 V e il limite di corrente a un valore inferiore al massimo riportato sul datasheet,
+in modo che un eventuale cortocircuito sui due cavetti a coccodrillo non danneggi il componente.
+
+% Manca la foto del setup richiesta dal punto 2: non e' fra il materiale scaricato, va aggiunta.
+
+\section{Misura dei due toni all'uscita del power combiner}
+Il generatore di segnale e il VNA sono stati collegati ai due ingressi del power combiner e
+l'uscita del combiner all'analizzatore di spettro. Abbiamo scelto $f_0 = 1500$ MHz, che cade
+all'interno della banda dell'amplificatore, e i due toni a $f_0 \pm \Delta f$ con
+$\Delta f = 50$ MHz, cioè a 1450 e 1550 MHz. L'analizzatore di spettro è stato centrato su $f_0$,
+con span 500 MHz e RBW 1 MHz. Il risultato è il seguente:
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/2_1_toni_combiner.png}
+    \caption{I due toni all'uscita del power combiner.}
+    \label{fig:combiner}
+\end{figure}
+
+I due toni misurati valgono $-13.87$ dBm a 1450 MHz e $-14.00$ dBm a 1550 MHz: sono quindi uguali
+entro 0.12 dB, ben al di sotto di 1 dB, e coincidono con il livello di lavoro di
+$-14$ dBm calcolato nel capitolo precedente.
+
+
+\chapter{Potenza di uscita dell'amplificatore}
+
+\section{Misura della potenza dei quattro toni principali}
+Abbiamo inserito l'amplificatore alimentato fra l'uscita del combiner e l'analizzatore di spettro
+e abbiamo misurato la potenza dei quattro toni principali, cioè i due toni a $f_0 \pm \Delta f$ e
+i prodotti di intermodulazione del terzo ordine a $f_0 \pm 3\Delta f$.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_1_quattro_toni.png}
+    \caption{Uscita dell'amplificatore: i due toni e i prodotti del terzo ordine.}
+    \label{fig:quattrotoni}
+\end{figure}
+
+Le quattro potenze lette sono riportate in tabella~\ref{tab:quattrotoni}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|c|c}
+\hline
+riga & frequenza [MHz] & potenza [dBm] \\ \hline
+tono, $f_0-\Delta f$          & 1450 & $+11.10$ \\
+tono, $f_0+\Delta f$          & 1550 & $+9.88$ \\
+terzo ordine, $f_0-3\Delta f$ & 1350 & $-11.58$ \\
+terzo ordine, $f_0+3\Delta f$ & 1650 & $-11.48$ \\ \hline
+\end{tabular}
+\caption{Potenza dei quattro toni principali all'uscita dell'amplificatore.}
+\label{tab:quattrotoni}
+\end{table}
+
+I due toni in uscita differiscono di 1.22 dB, mentre all'uscita del combiner erano uguali entro
+0.12 dB. Il guadagno medio che si ricava è
+\[ G = 10.49 - (-13.93) = 24.4 \ \mathrm{dB}, \]
+cioè 2.6 dB sotto i 27 dB di datasheet.
+
+\section{Ricerca dei prodotti del quinto ordine}
+I prodotti del quinto ordine cadono a $f_0 \pm 5\Delta f$, cioè a 1250 e 1750 MHz, proprio agli
+estremi dello span da 500 MHz usato finora, dove se ne vede soltanto il fianco. Abbiamo quindi
+allargato lo span a 1 GHz e ridotto la RBW: il fondo dello strumento scende di circa 9 dB, da
+$-33$ a $-42$ dBm, e i due prodotti si leggono per intero.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_2_quinto_ordine.png}
+    \caption{Stessa configurazione con span 1 GHz e RBW ridotta: i prodotti del quinto ordine.}
+    \label{fig:quintoordine}
+\end{figure}
+
+I prodotti del quinto ordine valgono $-23.42$ dBm a 1250 MHz e $-24.05$ dBm a 1750 MHz, cioè
+circa 34 dB sotto i toni principali.
+
+\section{Valutazione di IM3 e IP3 e confronto con il datasheet}
+Il rapporto di intermodulazione del terzo ordine è la distanza fra un tono principale e il
+prodotto del terzo ordine adiacente; da questo si ricavano i punti di intercetta riferiti
+all'uscita e all'ingresso:
+\begin{equation}
+IM3 = P_{tono} - P_{IM3}, \qquad OIP3 = P_{tono} + \frac{IM3}{2}, \qquad IIP3 = OIP3 - G.
+\end{equation}
+
+Sul lato basso si ottiene $IM3 = 22.68$ dB e sul lato alto $IM3 = 21.36$ dB; mediando i due lati
+\[ IM3 = 22.0 \ \mathrm{dB}, \qquad OIP3 = +21.5 \ \mathrm{dBm}, \qquad IIP3 = -2.9 \ \mathrm{dBm}. \]
+
+Il valore di datasheet è $OIP3 = 34$ dBm, quindi la misura è 12.5 dB più bassa. La ragione sta nel
+livello di lavoro: con due toni di pari ampiezza la potenza di picco dell'inviluppo è 6 dB sopra
+quella del singolo tono, cioè $-7.9$ dBm all'ingresso, esattamente il punto di compressione
+riferito all'ingresso, $-8$ dBm. L'amplificatore non lavora quindi in piccolo segnale e i
+prodotti del terzo ordine non crescono più con pendenza 3 rispetto all'ingresso, per cui
+l'intercetta estrapolata dalle formule precedenti risulta più bassa di quella dichiarata dal
+costruttore.
+
+\section{Ripetizione della misura con back-off di 3 dB}
+Abbiamo ripetuto la misura alzando di 3 dB il livello di entrambe le sorgenti, passando così da un
+back-off di 6 dB a uno di 3 dB rispetto al punto di compressione.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_3_margine_3dB.png}
+    \caption{Uscita dell'amplificatore con back-off di 3 dB.}
+    \label{fig:margine}
+\end{figure}
+
+I toni principali valgono $+11.62$ dBm e $+9.83$ dBm e i prodotti del terzo ordine $-8.58$ dBm su
+entrambi i lati, da cui
+\[ IM3 = 19.3 \ \mathrm{dB}, \qquad OIP3 = +20.4 \ \mathrm{dBm}. \]
+L'IM3 scende quindi da 22.0 a 19.3 dB. A fronte di 3 dB in più all'ingresso i toni in uscita
+salgono in media di 0.2 dB mentre i prodotti del terzo ordine salgono di 3.0 dB, cioè con
+pendenza 1 invece che 3. È il comportamento di un amplificatore in compressione: il guadagno sul
+fondamentale si riduce mentre i prodotti di intermodulazione continuano a crescere.
+
+\section{Ripetizione della misura con $\Delta f = 100$ MHz}
+Infine, mantenendo il back-off di 3 dB, abbiamo portato la distanza fra i due toni a
+$\Delta f = 100$ MHz, cioè i toni a 1400 e 1600 MHz; i prodotti del terzo ordine si spostano di
+conseguenza a 1200 e 1800 MHz.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_4_deltaf_100MHz.png}
+    \caption{Uscita dell'amplificatore con $\Delta f = 100$ MHz e back-off di 3 dB.}
+    \label{fig:deltaf}
+\end{figure}
+
+I toni valgono $+11.77$ dBm e $+9.94$ dBm e i prodotti del terzo ordine $-4.57$ dBm a 1200 MHz e
+$-7.19$ dBm a 1800 MHz, da cui
+\[ IM3 = 16.7 \ \mathrm{dB}, \qquad OIP3 = +19.2 \ \mathrm{dBm}. \]
+L'IM3 peggiora di altri 2.6 dB rispetto alla misura con $\Delta f = 50$ MHz e i due prodotti, che
+prima erano uguali, ora differiscono di 2.6 dB. Allontanando i due toni i prodotti del terzo
+ordine cadono a 300 MHz da $f_0$, dove il guadagno dell'amplificatore non è più lo stesso, e i
+due lati dello spettro non si comportano allo stesso modo.
+
+\end{document}
  
 \chapter{Caratterizzazione del mixer}
 \section{Identificazione dei modi in usicta dal mixer}

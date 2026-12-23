@@ -134,51 +134,354 @@ Anche in questa misurazione valgono le considerazioni del paragrafo precedente, 
 
 \chapter{Circolatore}
 
+Il circolatore è stato misurato fra 108.3 e 637.0 MHz, chiudendo ogni volta la terza porta sul
+carico da 50 $\Omega$.
+
 \section{Valutazione della banda -3dB}
+Dal modulo del parametro di trasmissione abbiamo valutato la banda in cui il circolatore lavora.
+Il picco vale $-0.29$ dB a 374.30 MHz e il livello a $-3$ dB viene attraversato a 301.96 e a
+494.96 MHz, quindi
+\[ B_{3dB} = [193.0 \pm 0.5\ \mathrm{MHz}], \qquad f_0 = 398.5\ \mathrm{MHz}, \]
+cioè una banda relativa del 48\%. L'incertezza viene dal passo della traccia, 330.5 kHz.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/3_1_banda_3dB.png}
+    \caption{Modulo di $S_{21}$ del circolatore con il livello a $-3$ dB dal picco.}
+    \label{fig:circbanda}
+\end{figure}
 
 \section{Matrice di scattering}
+Il circolatore non è reciproco, quindi i nove parametri della matrice sono tutti indipendenti e
+li abbiamo misurati uno per uno in modulo.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/3_2_trasmissioni.png}
+    \caption{Parametri di trasmissione: verso diretto (continuo) e verso inverso (tratteggiato).}
+    \label{fig:circtr}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/3_2_riflessioni.png}
+    \caption{Adattamento delle tre porte.}
+    \label{fig:circrif}
+\end{figure}
+
+I tre parametri $S_{21}$, $S_{32}$ e $S_{13}$ stanno molto più in alto dei tre opposti $S_{12}$,
+$S_{23}$ e $S_{31}$, quindi il verso di circolazione è
+$1 \rightarrow 2 \rightarrow 3 \rightarrow 1$. Prendendo come frequenza di lavoro quella in cui
+il rapporto fra $S_{21}$ e $S_{12}$ è massimo, cioè 439.74 MHz, la matrice misurata
+(moduli in dB) è
+\[
+S(439.74\ \mathrm{MHz}) =
+\begin{pmatrix}
+-30.56 & -38.81 & -0.43 \\
+-0.43  & -30.84 & -29.24 \\
+-29.86 & -0.43  & -41.17
+\end{pmatrix} \mathrm{dB},
+\qquad
+S_{teorica} =
+\begin{pmatrix}
+0 & 0 & 1 \\
+1 & 0 & 0 \\
+0 & 1 & 0
+\end{pmatrix}.
+\]
+A questa frequenza la perdita di inserzione è di $0.43$ dB ed è uguale sui tre percorsi
+diretti, l'isolamento è compreso fra $29.2$ dB e $38.8$ dB e il return loss fra
+$30.6$ dB e $41.2$ dB.
 
 \section{Misura del ritardo}
+Abbiamo acquisito il ritardo di gruppo sul percorso diretto fra la porta 2 e la porta 3.
 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/3_3_ritardo.png}
+    \caption{Ritardo di gruppo del circolatore sul percorso $2 \rightarrow 3$.}
+    \label{fig:circrit}
+\end{figure}
 
-
+Nella banda a $-3$ dB il ritardo vale in media $[4.0 \pm 0.8$ ns$]$ e alla frequenza di lavoro
+$4.14$ ns; il valore comprende anche i cavi di collegamento.
 
 \chapter{Accoppiatore direzionale}
 
+L'accoppiatore direzionale è stato misurato fra 0.8 e 2.5 GHz, numerando le porte come segue:
+1 ingresso, 2 porta diretta, 3 porta accoppiata e 4 porta isolata. Le due porte non collegate
+allo strumento sono state chiuse sul carico da 50 $\Omega$. Le grandezze richieste si ricavano
+dai parametri di scattering con le definizioni
+\begin{equation}
+IL = -20\log_{10}|S_{21}|, \quad
+C  = -20\log_{10}|S_{31}|, \quad
+I  = -20\log_{10}|S_{41}|,
+\end{equation}
+\begin{equation}
+D = I - C = 20\log_{10}\left|\frac{S_{31}}{S_{41}}\right|, \qquad
+RL_i = -20\log_{10}|S_{ii}|.
+\end{equation}
+
 \section{Insertion loss}
+È la perdita sul percorso diretto, dalla porta 1 alla porta 2. Vale in media $0.47$ dB e
+cresce con la frequenza, da $0.31$ dB a 1 GHz a $0.78$ dB a 2.5 GHz.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/4_1_insertion_loss.png}
+    \caption{Perdita di inserzione dell'accoppiatore direzionale.}
+    \label{fig:cplIL}
+\end{figure}
 
 \section{Isolamento}
+È l'attenuazione verso la porta isolata. Vale in media $38.82$ dB e scende lentamente con la
+frequenza, da $39.42$ dB a 1 GHz a $37.39$ dB a 2.5 GHz.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/4_2_isolamento.png}
+    \caption{Isolamento dell'accoppiatore direzionale.}
+    \label{fig:cplI}
+\end{figure}
 
 \section{Accoppiamento}
+È l'attenuazione verso la porta accoppiata. Vale in media $18.64$ dB, quindi si tratta di un
+accoppiatore nominale da 20 dB, con una piattezza di 1.59 dB picco-picco fra 1 e 2 GHz.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/4_3_accoppiamento.png}
+    \caption{Accoppiamento dell'accoppiatore direzionale.}
+    \label{fig:cplC}
+\end{figure}
 
 \section{Direttività}
+È la differenza fra isolamento e accoppiamento e dice quanto l'accoppiatore distingue l'onda che
+viaggia in un verso da quella che viaggia nell'altro. Vale in media $20.18$ dB.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/4_4_direttivita.png}
+    \caption{Direttività dell'accoppiatore direzionale.}
+    \label{fig:cplD}
+\end{figure}
 
 \section{Return Loss}
+Il return loss è stato misurato su tutte e quattro le porte.
 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/4_5_return_loss.png}
+    \caption{Return loss delle quattro porte dell'accoppiatore direzionale.}
+    \label{fig:cplRL}
+\end{figure}
 
+I valori misurati alle quattro frequenze principali sono riportati nella tabella seguente.
 
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|c|c|c|c}
+\hline
+ & 1.0 GHz & 1.5 GHz & 2.0 GHz & 2.5 GHz & media sulla banda \\ \hline
+$IL$ [dB] & 0.31 & 0.45 & 0.49 & 0.78 & 0.47 \\
+$I$ [dB]  & 39.42 & 39.15 & 38.15 & 37.39 & 38.82 \\
+$C$ [dB]  & 18.96 & 17.86 & 19.37 & 18.27 & 18.64 \\
+$D$ [dB]  & 20.46 & 21.29 & 18.77 & 19.12 & 20.18 \\
+$RL_1$ [dB] & 27.0 & 19.6 & 21.7 & 14.9 & 22.44 \\
+$RL_2$ [dB] & 25.7 & 18.4 & 22.4 & 16.5 & 22.09 \\
+$RL_3$ [dB] & 24.9 & 41.9 & 23.7 & 29.2 & 28.65 \\
+$RL_4$ [dB] & 26.9 & 31.1 & 26.0 & 29.1 & 27.91 \\ \hline
+\end{tabular}
+\caption{Accoppiatore direzionale: valori misurati a quattro frequenze e media sulla banda.}
+\end{table}
 
 \chapter{Accoppiatore ibrido}
 
+L'ibrido è stato misurato nello span 2--3 GHz, con le due porte libere chiuse di volta in volta
+sul carico da 50 $\Omega$.
+
 \section{Accoppiamento tra la porta 1 e le porte 3 e 4}
+Eccitando la porta 1, la potenza si divide fra le porte 3 e 4.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/5_1_accoppiamento.png}
+    \caption{Moduli di $S_{31}$ e $S_{41}$; in nero tratteggiato il valore ideale $-3.01$ dB.}
+    \label{fig:ibr1}
+\end{figure}
+
+I valori medi sullo span sono $|S_{31}| = -3.675$ dB e $|S_{41}| = -2.885$ dB, contro i
+$-3.01$ dB di un ibrido ideale a 3 dB: la potenza si divide quindi in parti quasi uguali.
+Lo sbilanciamento fra i due rami vale in media 0.79 dB e si annulla a 3 GHz; eccitando la porta 2
+si ottiene la situazione speculare, $|S_{32}| = -2.953$ dB e $|S_{42}| = -3.634$ dB.
+La somma delle potenze sulle due uscite vale $|S_{31}|^2+|S_{41}|^2 = 0.945$, cioè 0.25 dB in
+meno del caso ideale.
 
 \section{Isolamento tra la porta 1 e la porta 2}
 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/5_2_isolamento.png}
+    \caption{Modulo di $S_{21}$ misurato con le porte 3 e 4 chiuse su 50 $\Omega$.}
+    \label{fig:ibr2}
+\end{figure}
+
+La misura di $|S_{21}|$ dà un valore praticamente costante su tutto lo span, in media
+$-7.32$ dB con un minimo di $-8.00$ dB a 2.42 GHz. Questo risultato non è compatibile con
+la misura del paragrafo precedente: se dalla porta 1 escono già 0.945 della potenza entrante
+verso le porte 3 e 4, sulla porta 2 non può finirne un'altra frazione pari a 0.185, perché la
+somma supererebbe l'unità e il dispositivo è passivo. Riteniamo quindi che durante questa
+acquisizione le porte 3 e 4 non fossero chiuse sui carichi da 50 $\Omega$: in quel caso l'onda
+riflessa dalle due uscite si ricombina e torna in buona parte proprio sulla porta isolata, e con
+$|\Gamma| \simeq 0.43$ si otterrebbe il valore misurato. La misura andrebbe ripetuta con i
+carichi verificati.
+
 \section{Misura della fase tra la porta 1 e le porte 3 e 4, con ricerca del tipo di accoppiatore (90° o 180°)}
+Abbiamo misurato la fase di $S_{13}$ e quella di $S_{14}$, con le altre porte chiuse su
+50 $\Omega$, e ne abbiamo fatto la differenza.
 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/5_3_fasi.png}
+    \caption{Fasi di $S_{13}$ e $S_{14}$.}
+    \label{fig:ibr3}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/5_3_differenza_fase.png}
+    \caption{Differenza $\angle S_{14}-\angle S_{13}$.}
+    \label{fig:ibr4}
+\end{figure}
 
+La differenza $\angle S_{14} - \angle S_{13}$ vale in media $-91.74^\circ$ su tutto lo span e
+$[-91.72^\circ \pm 0.10^\circ]$ nell'intervallo 2.2--2.8 GHz. Il dispositivo è quindi un
+\textbf{ibrido a 90 gradi}: le due uscite sono in quadratura, con la porta 4 in ritardo di un
+quarto di periodo rispetto alla porta 3, e lo scostamento di $1.7^\circ$ dal valore nominale è
+l'errore di quadratura dell'accoppiatore.
 
 \chapter{Amplificatore e sweep di potenza}
 
+L'amplificatore è stato collegato fra le due porte dello strumento dopo che il docente ne ha
+alimentato la polarizzazione. Lo span è stato portato da 10 MHz a 2 GHz, con la potenza di uscita
+dello strumento fissata a $-20$ dBm.
+
 \section{Misura del guadagno e del return loss di inpu e output}
 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/6_1_guadagno.png}
+    \caption{Guadagno $|S_{21}|$ dell'amplificatore a $-20$ dBm di potenza di ingresso.}
+    \label{fig:ampG}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/6_1_return_loss.png}
+    \caption{Return loss di ingresso e di uscita dell'amplificatore.}
+    \label{fig:ampRL}
+\end{figure}
+
+Il guadagno ha il massimo di $19.71$ dB a 99.5 MHz e scende con la frequenza fino a
+$11.29$ dB a 2 GHz. Il return loss è migliore alle frequenze basse, con $30.21$ dB a
+141 MHz in ingresso e $32.13$ dB a 83 MHz in uscita, e peggiora salendo in frequenza.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|c|c}
+\hline
+frequenza & $G$ [dB] & $RL$ ingresso [dB] & $RL$ uscita [dB] \\ \hline
+100 MHz  & 19.71 & 29.22 & 30.97 \\
+250 MHz  & 19.52 & 28.81 & 20.76 \\
+500 MHz  & 18.39 & 23.76 & 16.45 \\
+1.0 GHz  & 15.71 & 13.90 & 16.03 \\
+1.5 GHz  & 13.23 & 11.04 & 15.13 \\
+2.0 GHz  & 11.29 & 10.81 & 16.24 \\ \hline
+\end{tabular}
+\caption{Guadagno e return loss a $-20$ dBm di potenza di ingresso.}
+\end{table}
+
 \section{Valutazione della banda -3dB del guadagno e della banda -10dB del return loss}
+
 \subsection{Banda -3dB del guadagno}
+Il livello a $-3$ dB dal massimo vale 16.71 dB e viene attraversato a $798.1$ MHz: questa è
+la frequenza di taglio superiore. Verso il basso, a 10 MHz, cioè al primo punto dello span, il
+guadagno vale ancora $18.34$ dB, 1.63 dB sopra il livello di taglio, quindi la frequenza di
+taglio inferiore è sotto i 10 MHz e non è stata misurata. Possiamo solo dire che
+$B_{3dB} > 788$ MHz, e il limite è quello dello span impostato.
 
 \subsection{Banda -10dB del return loss}
+Il return loss di ingresso resta sopra i 10 dB su tutto lo span misurato, con il minimo di
+$10.74$ dB a 1.72 GHz. Quello di uscita scende sotto i 10 dB soltanto nel primo punto della
+traccia, dove vale $9.50$ dB a 10 MHz, e sta sopra i 10 dB da 11.2 MHz in poi. Le bande a
+10 dB sono quindi 10--2000 MHz in ingresso e 11.2--2000 MHz in uscita, in entrambi i casi
+limitate dallo span e non dal dispositivo.
 
 \section{Misura del modulo del parametro di trasmissione con sweep di potenza e valutazione del punto di compressione a 1dB}
+Abbiamo impostato lo sweep in potenza da $-30$ a 0 dBm con 201 punti, a frequenza fissa
+CW = 250 MHz.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/6_3_compressione.png}
+    \caption{Guadagno in funzione della potenza di ingresso a 250 MHz. Il punto nero segna la compressione a 1 dB.}
+    \label{fig:ampP1}
+\end{figure}
+
+Per potenze basse il guadagno è costante: mediando i punti sotto $-25$ dBm si ottiene il guadagno
+di piccolo segnale $G_0 = [19.908 \pm 0.036$ dB$]$. Il livello $G_0 - 1$ dB viene raggiunto a
+\[ P_{in,1dB} = [-16.77 \pm 0.10\ \mathrm{dBm}] \quad \rightarrow \quad
+   P_{out,1dB} = 2.14\ \mathrm{dBm}. \]
+A 0 dBm di ingresso il guadagno è sceso a $8.56$ dB, cioè 11.35 dB di compressione.
+Il guadagno di piccolo segnale è più alto dei $19.52$ dB misurati a 250 MHz nello sweep in
+frequenza, perché quella misura è fatta a $-20$ dBm, dove l'amplificatore comprime già di
+$0.40$ dB: lo sweep in potenza letto a $-20$ dBm dà infatti $19.51$ dB.
 
 \section{Misura del coefficiente di riflessione d'ingresso e della ressiitenza in funzione della potenza}
+Durante lo stesso sweep in potenza abbiamo acquisito $S_{11}$. Avendo salvato parte reale e
+immaginaria del coefficiente di riflessione, l'impedenza di ingresso si ricava con
+\begin{equation}
+Z_{in} = Z_0\,\frac{1+S_{11}}{1-S_{11}}.
+\end{equation}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/6_4_S11_potenza.png}
+    \caption{Modulo di $S_{11}$ in funzione della potenza di ingresso; la linea verticale segna il punto di compressione a 1 dB.}
+    \label{fig:ampS11}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione7_Foto/6_4_Zin_potenza.png}
+    \caption{Parte reale e immaginaria dell'impedenza di ingresso in funzione della potenza.}
+    \label{fig:ampZ}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|c|c|c|c}
+\hline
+$P_{in}$ [dBm] & $|S_{11}|$ [dB] & $|\Gamma|$ & $\angle\Gamma$ & $R_{in}$ [$\Omega$] & $X_{in}$ [$\Omega$] \\ \hline
+$-30$ & $-28.70$ & 0.037 & $-178.0^\circ$ & 46.5 & $-0.1$ \\
+$-25$ & $-28.56$ & 0.037 & $-164.3^\circ$ & 46.5 & $-0.9$ \\
+$-20$ & $-29.07$ & 0.035 & $-118.6^\circ$ & 48.2 & $-3.0$ \\
+$-17$ & $-23.73$ & 0.065 & $-82.6^\circ$  & 50.4 & $-6.5$ \\
+$-15$ & $-19.48$ & 0.106 & $-69.3^\circ$  & 52.8 & $-10.6$ \\
+$-10$ & $-11.15$ & 0.277 & $-56.2^\circ$  & 60.0 & $-30.0$ \\
+$-5$  & $-7.36$  & 0.429 & $-53.2^\circ$  & 60.9 & $-51.2$ \\
+$0$   & $-5.64$  & 0.523 & $-52.9^\circ$  & 56.6 & $-64.9$ \\ \hline
+\end{tabular}
+\caption{Coefficiente di riflessione e impedenza di ingresso a 250 MHz in funzione della potenza.}
+\end{table}
+
+Fino a $-20$ dBm l'ingresso è ben adattato: $|S_{11}|$ resta sotto $-28$ dB, la resistenza di
+ingresso vale 46--48 $\Omega$ e la reattanza è trascurabile. Da $-17$ dBm in poi, cioè proprio
+dove comincia la compressione, $|S_{11}|$ sale rapidamente fino a $-5.64$ dB a 0 dBm. Il
+peggioramento non è dovuto alla parte resistiva, che passa da 46 a 61 $\Omega$ e poi torna a 57,
+ma soprattutto alla parte reattiva, che da zero scende a $-64.9\ \Omega$: a 250 MHz
+corrisponde a una capacità equivalente di 9.8 pF in serie. Quando il transistore entra in
+compressione il punto di lavoro si sposta e le capacità di giunzione, che dipendono dalle
+tensioni applicate, cambiano valore, per cui la rete di adattamento d'ingresso, progettata per
+il piccolo segnale, non è più adattata.
 
 \end{document}
