@@ -37,6 +37,11 @@ I due tempi di salita, $\Delta T$, sono:
 Abbiamo variato, con la calibrazione a 20GHz, il valore del kaiser $\beta$ sullo strumento, impostandolo a 0, 6 e 13, e abbiamo misurato i 3 tempi di salita.
 \\Le tre misure sono state inserite nello stesso grafico con intervallo da 0 a 2 ns.
 Rosso il 0, blu 6, verde 13.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{./Images/Relazione4_Foto/1_4_misura_con_3_beta.png}
+    \caption{Misura del tempo di salita su cavo chiuso in circuito aperto variando $\beta$ con calibrazione a 20GHz, in rosso con $\beta$ pari a 0, in blu con $\beta$ pari a 6 e in verde con $\beta$ pari a 13.}
+\end{figure}
 I tre tempi di salita ricavati dai marker sono:
 \begin{equation}
     \Delta T_{\beta=0}=[7.55378-5.35268]\cdot10^{-11}
@@ -63,13 +68,137 @@ I tre tempi di salita ricavati dai marker sono:
     \end{tabular}
     \caption{Tempi di salita al variare del parametro di Kaiser $\beta$.}
 \end{table}
+
+\section{Risposta ad un impulso "Low Pass"}
+Variando la finestra tra le tre opzioni precedenti ($\beta$ che vale 0, 6 e 13), abbiamo graficato in una figura le tre misure in scala lineare, in un'altra in scala logaritmica. Il risultato è il seguente:
 \begin{figure} [H]
     \centering
-    \includegraphics[width=0.8\textwidth]{./Images/Relazione4_Foto/1_4_misura_con_3_beta.png}
-    \caption{Misura del tempo di salita su cavo chiuso in circuito aperto variando $\beta$ con calibrazione a 20GHz, in rosso con $\beta$ pari a 0, in blu con $\beta$ pari a 6 e in verde con $\beta$ pari a 13.}
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/1_5_1_linmag.png}
+    \caption{Risposta ad un impulso in modalità Low Pass in scala lineare, al variare del parametro di Kaiser $\beta$. In rosso a $\beta=0$, in blu $\beta=6$ e in verde $\beta=13$.}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/1_5_2_logmag.png}
+    \caption{Risposta ad un impulso in modalità Low Pass in scala logaritmica, al variare del parametro di Kaiser $\beta$. In rosso $\beta=0$, in blu $\beta=6$ e in verde $\beta=13$.}
 \end{figure}
 
+
+\begin{table}[H]
+    \centering
+    \caption{Parametri delle risposte impulsive e larghezza a metà altezza (FWHM).}
+    \label{tab:parametri-fwhm}
+    \begin{tabular}{|c|cc|cc|cc|c|}
+        \hline
+        $\beta$ & \multicolumn{2}{c|}{Centro} & \multicolumn{2}{c|}{Punto a sinistra} & \multicolumn{2}{c|}{Punto a destra} & FWHM \\
+        & $X$ (ns) & $Y$ & $X$ (ns) & $Y$ & $X$ (ns) & $Y$ & (ns) \\
+        \hline
+        0  & 0.647824 & 0.984989 & 0.487744 & 0.488782 & 0.792896 & 0.480591 & 0.305152 \\
+        6  & 0.647824 & 0.984989 & 0.402701 & 0.491262 & 0.892946 & 0.492615 & 0.490245 \\
+        13 & 0.647824 & 0.984989 & 0.302651 & 0.494486 & 0.997999 & 0.498695 & 0.695348 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Differenza con il primo lobo laterale.}
+    \label{tab:differenza-primo-lobo-laterale}
+    \begin{tabular}{|c|cc|cc|cc|}
+        \hline
+        $\beta$ & $A_{\mathrm{centro}}$ (dB) & $X_{\mathrm{centro}}$ (ns) &
+        $A_{\mathrm{lobo}}$ (dB) & $X_{\mathrm{lobo}}$ (ns) &
+        $\Delta A$ (dB) & $\Delta t$ (ns) \\
+        \hline
+        0  & 0.14 & $6.3782\cdot 10^{-2} $ & -14.7162 & $9.9300 \cdot 10^{-2}$  & 14.8562 & $3.5518\cdot 10^{-2}$ \\
+        6  & 0.14 & $ 6.3782 \cdot 10^{-2} $ & -36.74 & $1.6033\cdot 10^{-1}$ & 36.91 & $9.6548\cdot 10^{-2}$ \\
+        13 & 0.14 & $ 6.3782 \cdot 10^{-2} $ &-40.7952 & $1.7134 \cdot 10^{-1}$ & 40.9352 & $1.07558\cdot 10^{-1}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+I marker utilizzati per ricavare i valori riportati nelle tabelle non sono stati inseriti nelle immagini della relazione, per evitare di rendere le figure troppo caotiche e difficili da leggere.
+
 \chapter{Localizzazzione di un danno in una struttura coassiale}
+\section{Analisi e identificazione del segnale nella struttura tremite "Low Pass Impulse"}
+Per identificare la fine/inizio della guida abbiamo preso due misure, una lasciando la guida senza chiusura, e un'altra con la porta d'uscita chiusa a su un carico da 50 ohm (adattato); il risultato è il seguente.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_1_no_chiusa.png}
+    \caption{Segnale misurato con la guida coassiale lasciata aperta, in modalità Low Pass Impulse.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_1_chiusura_50_ohm.png}
+    \caption{Segnale misurato con la guida coassiale terminata su un carico adattato da $50\,\Omega$, in modalità Low Pass Impulse.}
+\end{figure}
+Dalle figure come vediamo il terzo segnale, il picco a destra nelle figure, si riduce di molto con un carico a 50 ohm, questo vuol dire che quel segnale è legato all'onda riflessa sull'uscita della struttura. È poi facile ipotizzare che il segnale al centro è legato all'onda riflessa dal corpo all'interno della struttura mentre il primo segnale è legato alla riflessione sulla porta di ingresso.
+
+\section{Misura della posizione dell'ostacolo in "Low Pass Impulse Response"}
+Come detto in precedenza, nella struttura si trova un corpo all'interno. Questo è un anello di Teflon. 
+\\Per misurare la distanza a cui si trova questo anello, che simula una rottura o un danno nella struttura, abbiamo chiuso la struttura su un carico aperto.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_2_misura_distanza_ring.png}
+    \caption{Misura della posizione dell'anello di Teflon all'interno della struttura coassiale, ottenuta in modalità Low Pass Impulse Response con la struttura terminata in circuito aperto.}
+\end{figure}
+Come si vede il tempo al centro del segnale è di circa 4.2972 ns, da ciò ricaviamo la distanza:
+\begin{equation}
+    T=\frac{2L}{v}\Rightarrow L=\frac{T v}{2}=\frac{4.2972\cdot 10^{-9}\,\mathrm{s}\cdot 3\cdot 10^{8}\,\mathrm{m/s}}{2}=0.64458\,\mathrm{m}
+\end{equation}
+La lunghezza misurata con il metro è di circa 60 cm. L'anello ha anche una dimensione in lunghezza di qualche centimetro, quindi la misura tramite PNA può essere considerata valida.
+\\Il comportamento è di tipo capacitivo, poiché inizialmente si comporta come un corto circuito, quindi ha $S_{11}$ minore di 0. 
+
+\section{Misura dell'impedenza del punto di pre, post e sull'ostacolo}
+Per valutare le tre impedenze, da cui poi ricavare l'$\epsilon_r$ del Teflon, abbiamo messo lo strumento in Low Pass Step e graficato l'S11 in funzione del tempo.
+\\La misura è la seguente:
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_3_low_pass_step.png}
+    \caption{Misura di $S_{11}$ in funzione del tempo in modalità Low Pass Step, utilizzata per determinare l'impedenza nei punti prima, dopo e in corrispondenza dell'ostacolo.}
+\end{figure}
+Tramite lo strumento siamo passati alla rappresentazione su Smith Chart, e abbiamo ricavato le tre impedenze:
+\begin{table}[H]
+    \centering
+    \caption{Impedenza misurata nei punti prima, sull'ostacolo e dopo l'ostacolo.}
+    \label{tab:impedenze-punti-struttura}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Punto & $Tempo$ (ns) & Impedenza ($\Omega$) \\
+        \hline
+        Prima dell'ostacolo & 3.52176 & 48.256 \\
+        Sull'ostacolo & 4.17209 & 33.879 \\
+        Dopo l'ostacolo & 5.36268 & 48.511 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Assumendo una lunghezza di propagazione pari a $L=0.6\,\mathrm{m}$, la velocità di propagazione per ciascun punto si ricava da:
+\begin{equation}
+    v=\frac{2L}{\Delta t}.
+\end{equation}
+Per i tre marker si ottiene:
+\begin{align}
+    v_{\mathrm{pre}} &= \frac{2\cdot0.6}{3.52176\cdot10^{-9}}
+    =3.407387\cdot10^{8}\,\mathrm{m/s},\\
+    v_{\mathrm{ostacolo}} &= \frac{2\cdot0.6}{4.17209\cdot10^{-9}}
+    =2.876256\cdot10^{8}\,\mathrm{m/s},\\
+    v_{\mathrm{post}} &= \frac{2\cdot0.6}{5.36268\cdot10^{-9}}
+    =2.237687\cdot10^{8}\,\mathrm{m/s}.
+\end{align}
+Da $n=c/v$, con $c=3\cdot10^8\,\mathrm{m/s}$, segue:
+\begin{align}
+    n_{\mathrm{pre}} &= 0.880440, &
+    n_{\mathrm{ostacolo}} &= 1.043022, &
+    n_{\mathrm{post}} &= 1.340670.
+\end{align}
+Infine, usando $\varepsilon_r=n^2$:
+\begin{align}
+    \varepsilon_{r,\mathrm{pre}} &= 0.775175, &
+    \varepsilon_{r,\mathrm{ostacolo}} &= 1.087896, &
+    \varepsilon_{r,\mathrm{post}} &= 1.797396.
+\end{align}
+
+\section{Misura dell'impedenza in funzione del tempo}
 
 
 \chapter{Misura dell'impedenza caratteristica di una strip}
