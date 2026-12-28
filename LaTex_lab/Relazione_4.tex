@@ -207,14 +207,188 @@ Dall'impedenza in funzione del tempo possiamo facilemnte ricavare l'impedenza in
 \end{figure}
 Come ci aspettavamo, l'impedenza vale 50 ohm, tipico della struttura coassiale, tranne che nella regione di ingresso e nella regione in cui si trova l'anello di Teflon, dove rispettivamente i problemi di non idealità e di cambiamento di materiale comportano una variazione dell'impedenza. 
 
-\chapter{Misura dell'impedenza caratteristica di una strip}
+\chapter{Misura dell'impedenza caratteristica di una linea a microstriscia}
 
 \section{Misura della lunghezza elettrica e geometrica e della velocità di propagazione del segnale nella strip}
+In modalità "Low Pass Impulse" abbiamo misurato l'$S_{11}$ nel tempo, da cui poi ricavare la lunghezza eletrica (il tempo), quella geometrica e la velocità di propagazione del segnale.
+\\Le 3 misure sono state prese per due microstrisce diverse, che chiameremo per convenzione "larga" e "stretta".
+\\Dalla microstriscia larga abbiamo misurato:
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/3_1_microstrip_larga.png}
+    \caption{Misura di $S_{11}$ nel tempo per la microstriscia larga in modalità Low Pass Impulse.}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/3_1_microstrip_stretta.png}
+    \caption{Misura di $S_{11}$ nel tempo per la microstriscia stretta in modalità Low Pass Impulse.}
+\end{figure}
+Assumendo per entrambe le microstrisce una lunghezza geometrica $L=0.32\,\mathrm{m}$, la velocità di propagazione si ricava dalla lunghezza elettrica misurata tramite i marker:
+\begin{equation}
+    v=\frac{2L}{t}.
+\end{equation}
+\begin{table}[H]
+    \centering
+    \caption{Lunghezza elettrica e velocità di propagazione delle due microstrisce.}
+    \label{tab:velocita-microstrisce}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Microstriscia & $t$ (ns) & $v$ (m/s) \\
+        \hline
+        Larga & 3.92196 & $1.63184\cdot10^8$ \\
+        Stretta & 3.83692 & $1.66800\cdot10^8$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Misura del coefficiente di riflessione all'ingresso in funzione dello spazio con la porta di uscita della microstriscia chiusa su carico adattato}
+Abbiamo misurato in seguito l'$S_{11}$ nel dominio del tempo partendo da uno dei connettori e terminando l'altra estremità della microstriscia su un carico adattato da $50\,\Omega$. L'asse temporale è stato convertito in posizione mediante la relazione $z=vt/2$, considerando il percorso di andata e ritorno del segnale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/3_2_s11_z_larga.png}
+    \caption{Parte reale del coefficiente di riflessione $S_{11}(z)$ in funzione della posizione per la microstriscia larga, con l'estremità opposta terminata su un carico adattato da $50\,\Omega$.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/3_2_s11_z_stretta.png}
+    \caption{Parte reale del coefficiente di riflessione $S_{11}(z)$ in funzione della posizione per la microstriscia stretta, con l'estremità opposta terminata su un carico adattato da $50\,\Omega$.}
+\end{figure}
+
+Come atteso, nel caso della microstriscia larga il coefficiente di riflessione tende a zero verso la fine della striscia, poiché l'estremità è terminata su un carico adattato da $50\,\Omega$ e quindi non si ha una riflessione significativa. Nel caso della microstriscia stretta, invece, l'andamento oscillatorio di $S_{11}(z)$ è probabilmente dovuto al danneggiamento della pista, che introduce discontinuità e riflessioni multiple lungo la linea.
+
+
+\section{Misura della costante dielettrica delle microstrisce}
+Per valutare la costante dielettrica delle microstrisce, ricaviamo prima l'indice di rifrazione tramite
+\begin{equation}
+    n=\frac{c}{v},
+\end{equation}
+e quindi la costante dielettrica relativa tramite
+\begin{equation}
+    \varepsilon_r=n^2.
+\end{equation}
+I valori ottenuti sono riportati nella tabella seguente:
+\begin{table}[H]
+    \centering
+    \caption{Indice di rifrazione e costante dielettrica relativa delle due microstrisce.}
+    \label{tab:epsilon-microstrisce}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Microstriscia & $n=c/v$ & $\varepsilon_r=n^2$ \\
+        \hline
+        Larga & 1.83715 & 3.37511 \\
+        Stretta & 1.79731 & 3.23033 \\
+        \hline
+    \end{tabular}
+\end{table}
+
 
 \chapter{Caratterizzazione di un filtro VBFZ-3590 usando il gating}
+\section{Parametri di riflessione e trasmissione del filtro nel dominio della frequenza}
+Per prima cosa abbiamo misurato i parametri di riflessione e trasmissione del filtro. I risultati sono i segueenti:
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_1_S11_filtro.png}
+    \caption{Parametro di riflessione $S_{11}$ del filtro misurato nel dominio della frequenza.}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_1_S21_filtro.png}
+    \caption{Parametro di trasmissione $S_{21}$ del filtro misurato nel dominio della frequenza.}
+\end{figure}
+Come ci aspettiamo per un filtro troviamo una banda in cui il segnale passa ($S_{21} =0dB$) e non c'è riflessione ($S_{11}$ molto piccola), mentre per altre frequenze il coefficiente di trasmissione è molto minore e la riflessione molto maggiore, tendente a 0 dB. Questo accade intorno a 4GHz.
+
+\section{Misura del coefficiente di riflessione porta d'uscita connesa ad un cavo lasciato in aperto}
+Abbiamo collegato lo strumento di misura alla porta di "ingresso" del filtro, mentre la porta di "uscita"\footnote{Il filtro è considerato reciproco; pertanto, per le sue proprietà di rete a due porte, i due porti sono equivalenti e non esiste una distinzione intrinseca tra ingresso e uscita. La denominazione utilizzata indica soltanto il verso della misura effettuata.} è stata collegata ad un cavo lasciato poi aperto.
+\\La misura è la seguente.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_2_confronto_porta chiusa_e_aperta.png}
+    \caption{Confronto tra il coefficiente di riflessione misurato con la porta del filtro terminata su un carico adattato e con la porta collegata a un cavo lasciato aperto. In blu è riportata la misura con terminazione adattata, mentre in rosso quella con il cavo lasciato aperto.}
+\end{figure}
+
+Come si nota facilmente, la misura con la porta d'uscita lasciata aperta presenta una riflessione molto maggiore nella banda e, in generale, un andamento più oscillatorio. Questo comportamento è dovuto al fatto che una terminazione aperta riflette quasi completamente l'onda incidente, mentre il carico adattato assorbe la potenza e riduce la riflessione. L'onda riflessa dalla porta aperta interferisce con quella incidente e produce oscillazioni molto marcate.
+
+\section{Cofronto tra la misura coefficiente di riflessione in ingresso in frequenza con e senza gating}
+Per valutare l'effetto del gating abbiamo confrontato il coefficiente di riflessione $S_{11}$ misurato nel dominio della frequenza con e senza il gating. Il gating permette di selezionare la parte del segnale associata alla risposta del filtro, riducendo il contributo delle riflessioni provenienti dalle altre sorgenti. Come mostrato in Figura~\ref{fig:s11-gating-confronto}, il gating modifica significativamente la risposta misurata.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_4_gating e no gating.png}
+    \label{fig:s11-gating-confronto}
+    \caption{Confronto tra il coefficiente di riflessione $S_{11}$ misurato nel dominio della frequenza senza gating e con gating. In rosso è riportata la misura senza gating, mentre in blu quella con gating.}
+\end{figure}
+Come si nota facilmente il gating ha avuto un effetto importantissimo, riportando l misura ad essere quasi identtica a quella ottenuta con la porta di uscita adattata come nella sezione precedente.
+
+\section{Interpretazione delle misure con gaCoting e confronto tra $S_{11}$ e $S_{21}$}
+Poiché il segnale utilizzato nella misura TDR percorre il filtro due volte, una volta in andata e una volta in ritorno, è possibile ricavare una stima del coefficiente di trasmissione $S_{21}$ a partire dal coefficiente di riflessione misurato con il gating. In decibel, l'attenuazione misurata in riflessione è infatti circa il doppio di quella associata alla trasmissione:
+\begin{equation}
+    |S_{21}|_{\mathrm{TDR}}(\mathrm{dB})
+    =\frac{|S_{11}|_{\mathrm{gated}}(\mathrm{dB})}{2}.
+\end{equation}
+Il confronto con la misura diretta di $S_{21}$ mostra che, nella banda passante, compresa indicativamente tra $2.7$ e $4.7\,\mathrm{GHz}$, le due curve presentano lo stesso andamento. Prima dell'applicazione dell'offset, la curva ricavata dal TDR risulta però traslata verso valori più bassi di circa $0.95\,\mathrm{dB}$. Questa differenza può essere attribuita alle perdite aggiuntive introdotte dal cavo coassiale e dagli altri elementi presenti nel percorso della misura TDR.
+
+Al di fuori della banda passante, e in particolare al di sotto di circa $2.5\,\mathrm{GHz}$, il confronto è meno preciso: la curva ottenuta dal TDR presenta oscillazioni aggiuntive dovute al gating e alle riflessioni residue. Applicando un offset di circa $0.95\,\mathrm{dB}$ alla curva ricavata dal TDR, si ottiene comunque una buona sovrapposizione con la misura diretta di $S_{21}$ nella banda di interesse.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_5_S21_nelle_varie_forme.png}
+    \caption{Confronto tra il coefficiente di trasmissione $S_{21}$ misurato direttamente e quello ricavato dalla misura TDR tramite $|S_{21}|_{\mathrm{TDR}}=|S_{11}|_{\mathrm{gated}}/2$ in dB, prima e dopo l'applicazione dell'offset correttivo.}
+\end{figure}
+
 
 \chapter{Misura TDR di un'induttanza}
+\section{Misura coefficiente di riflessione induttanza}
+Abbiamo misurato il coefficiente di riflessione di un'induttanza. Per l'asse tempo, considerando che L vale circa 200 nH abbiamo scelto di arrivare con la misura fino a 5ns, poichè $\tau=\frac{L}{Z_0}\simeq \frac{200 n}{50}=4 ns$, quinsi abbiamo preso un range temporale leggermente superiore alla costante tempo.
+\\La misura è la seguente:
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/5_1_misura_ind.png}
+    \caption{Coefficiente di riflessione $S_{11}$ misurato nel tempo per un'induttanza di circa $200\,\mathrm{nH}$ in modalità Low Pass Impulse.}
+\end{figure}
 
+\section{Misura dell'induttanza dalla pendenza di $S_{11}$}
+Per questa misura sono essenziali le seguenti equazioni:
+
+\begin{align}
+    S_{11}^{\mathrm{step}}(t) &= 2e^{-\frac{t-t_0}{\tau}}-1, \\
+    \tau &= \frac{L}{Z_0}, \\
+    e^{-\frac{t-t_0}{\tau}} &= \frac{S_{11}^{\mathrm{step}}(t)+1}{2}.
+\end{align}
+
+Per linearizzare la misura, in modo da ricavare L, si considera la sola regione esponenziale (da 0 ns) e si applica il logaritmo naturale all'equazione (3):
+\begin{equation}
+    \ln\left(\frac{S_{11}(t)+1}{2}\right)
+    =-\frac{t-t_0}{\tau}.
+\end{equation}
+Si rappresenta quindi $\ln((S_{11}+1)/2)$ in funzione del tempo $t$. La pendenza della retta è $m=-1/\tau$ e, usando $\tau=L/Z_0$, si ricava infine $L=-Z_0/m$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/5_2_lin.png}
+    \caption{Linearizzazione della porzione esponenziale della misura di $S_{11}(t)$ tramite il grafico di $\ln((S_{11}+1)/2)$ in funzione del tempo.}
+    \label{fig:linearizzazione-s11-induttanza}
+\end{figure}
+
+Dall'analisi dei dati si ottengono i seguenti risultati:
+\begin{align}
+    \overline{p} &= -9.510695\cdot10^{8}\,\mathrm{s^{-1}},
+    &\sigma_p &= 1.795408\cdot10^{6}\,\mathrm{s^{-1}}, \\
+    \overline{\tau} &= 1.051448\cdot10^{-9}\,\mathrm{s}, \\
+    \overline{L} &= 5.257239\cdot10^{-8}\,\mathrm{H}
+    =52.572391\,\mathrm{nH}, \\
+    \sigma_L &= \frac{Z_0}{\overline{p}^{\,2}}\sigma_p
+    =9.924502\cdot10^{-11}\,\mathrm{H}
+    =0.099245\,\mathrm{nH}.
+\end{align}
+Pertanto, il valore finale dell'induttanza è:
+\begin{equation}
+    L=\overline{L}\pm\sigma_L=(52.57\pm0.10)\,\mathrm{nH}.
+\end{equation}
+
+
+\section{Confronto $S_{11}$ misurata e teorica}
 
 \chapter{Misura dell'impedenza caratteristica di una microstriscia}
 
