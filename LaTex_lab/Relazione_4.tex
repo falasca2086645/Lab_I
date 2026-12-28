@@ -172,37 +172,44 @@ Tramite lo strumento siamo passati alla rappresentazione su Smith Chart, e abbia
     \end{tabular}
 \end{table}
 
-Assumendo una lunghezza di propagazione pari a $L=0.6\,\mathrm{m}$, la velocità di propagazione per ciascun punto si ricava da:
+
+
+Per stimare la costante dielettrica relativa del Teflon consideriamo come impedenza dell'aria la media dei valori misurati prima e dopo l'ostacolo:
 \begin{equation}
-    v=\frac{2L}{\Delta t}.
+    Z_{\mathrm{aria}}=\frac{48.256+48.511}{2}=48.3835\,\Omega.
 \end{equation}
-Per i tre marker si ottiene:
-\begin{align}
-    v_{\mathrm{pre}} &= \frac{2\cdot0.6}{3.52176\cdot10^{-9}}
-    =3.407387\cdot10^{8}\,\mathrm{m/s},\\
-    v_{\mathrm{ostacolo}} &= \frac{2\cdot0.6}{4.17209\cdot10^{-9}}
-    =2.876256\cdot10^{8}\,\mathrm{m/s},\\
-    v_{\mathrm{post}} &= \frac{2\cdot0.6}{5.36268\cdot10^{-9}}
-    =2.237687\cdot10^{8}\,\mathrm{m/s}.
-\end{align}
-Da $n=c/v$, con $c=3\cdot10^8\,\mathrm{m/s}$, segue:
-\begin{align}
-    n_{\mathrm{pre}} &= 0.880440, &
-    n_{\mathrm{ostacolo}} &= 1.043022, &
-    n_{\mathrm{post}} &= 1.340670.
-\end{align}
-Infine, usando $\varepsilon_r=n^2$:
-\begin{align}
-    \varepsilon_{r,\mathrm{pre}} &= 0.775175, &
-    \varepsilon_{r,\mathrm{ostacolo}} &= 1.087896, &
-    \varepsilon_{r,\mathrm{post}} &= 1.797396.
-\end{align}
+Usando l'impedenza misurata in corrispondenza dell'ostacolo, $Z_{\mathrm{ostacolo}}=33.879\,\Omega$, si ottiene:
+\begin{equation}
+    \frac{Z_{\mathrm{aria}}}{Z_{\mathrm{ostacolo}}}=\sqrt{\varepsilon_r}
+    \implies
+    \varepsilon_r=\left(\frac{Z_{\mathrm{aria}}}{Z_{\mathrm{ostacolo}}}\right)^2
+    =\left(\frac{48.3835}{33.879}\right)^2
+    \simeq 2.040.
+\end{equation}
 
 \section{Misura dell'impedenza in funzione del tempo}
-
+A partire dalla misura di $S_{11}$ possiamo ricavare l'impedenza Z(t) come:
+\begin{equation}
+    Z(t)=Z_0\frac{1+S_{11}(t)}{1-S_{11}(t)},
+    \qquad Z_0=50\,\Omega
+\end{equation}
+Il risultato è il seguente.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_4_misura_Z_nel_t.png}
+    \caption{Impedenza $Z(t)$ calcolata dalla misura di $S_{11}(t)$ in funzione del tempo, con la linea terminata su un carico da $50\,\Omega$.}
+\end{figure}
+Dall'impedenza in funzione del tempo possiamo facilemnte ricavare l'impedenza in funzione dello spazio tramite la formula $z=vt/2$, dove z è la distanza in metri. La velocità è considerata come la velcoità della luce nel vuoto.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_4_Z_funzione_spazio.png}
+    \caption{Impedenza $Z(z)$ in funzione della posizione lungo la linea, con una lunghezza visualizzata da $0$ a $1\,\mathrm{m}$.}
+\end{figure}
+Come ci aspettavamo, l'impedenza vale 50 ohm, tipico della struttura coassiale, tranne che nella regione di ingresso e nella regione in cui si trova l'anello di Teflon, dove rispettivamente i problemi di non idealità e di cambiamento di materiale comportano una variazione dell'impedenza. 
 
 \chapter{Misura dell'impedenza caratteristica di una strip}
 
+\section{Misura della lunghezza elettrica e geometrica e della velocità di propagazione del segnale nella strip}
 
 \chapter{Caratterizzazione di un filtro VBFZ-3590 usando il gating}
 
