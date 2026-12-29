@@ -1,198 +1,766 @@
 \documentclass[11pt,a4paper,oneside]{book}
 \newcommand{\NumeroRelazione}{3}
 
-\newcommand{\TitoloRelazione}{Misura di elementi elementi concentrati}
+\newcommand{\TitoloRelazione}{Misure su elementi concentrati}
 \input{common/preambolo}
 
 \begin{document}
+\frontmatter
 \input{common/copertina}
+\setcounter{page}{2}
 
-\frontmatter 
 \tableofcontents
 
 \mainmatter
- 
-\chapter{Misura di riflessione di un resistore a 6 ohm}
-La prima misura è svolta su un resistore a 6 ohm saldato su un connettore ad N. Il modello circuitale equivalente è il seguente.
 
-\begin{figure} [H]
+
+
+\chapter{Misure di riflessione sul resistore}
+\chaptermark{Riflessione sul resistore}
+\label{cap:resistore}
+
+Il resistore misurato, saldato su un connettore di tipo N, ha un valore nominale di
+6~$\Omega$, e non di 10~$\Omega$ come indicato nella scheda. Lo abbiamo collegato alla
+porta 1 dell'analizzatore di reti, calibrato in configurazione full 2-port fra 5~MHz e
+1.5~GHz, e abbiamo ricavato l'impedenza di ingresso con la conversione
+\begin{equation}
+    Z_{in} = Z_0\,\frac{1+S_{11}}{1-S_{11}}, \qquad Z_0 = 50\ \Omega .
+    \label{eq:zconv}
+\end{equation}
+
+Il modello circuitale del componente è quello della figura~\ref{fig:modelloR}: il ramo
+formato da $R$ e $L$ in serie ha in parallelo la capacità parassita $C_1$, per cui
+\begin{equation}
+    Z_{in}(\omega) = \left(R+j\omega L\right) \parallel \frac{1}{j\omega C_1}
+                   = \frac{R+j\omega L}{1-\omega^2 L C_1+j\omega R C_1} .
+    \label{eq:modelloR}
+\end{equation}
+
+\begin{figure}[H]
     \centering
-\begin{tikzpicture}[transform shape]
-	% Paths, nodes and wires:
-	\draw (9, 11) to[american resistor] (11.75, 11);
-	\draw (11.75, 11) to[cute inductor] (14.25, 11);
-	\draw (9, 8.5) to[short] (14.25, 8.5);
-	\draw (14.25, 11) to[short] (14.25, 8.5);
-	\draw (9, 11) to[short] (8.5, 11);
-	\draw (9, 8.5) to[short] (8.25, 8.5);
-	\draw (8.5, 11) to[short] (8.25, 11);
-	\node[shape=rectangle, rotate=90, minimum width=1.59cm, minimum height=0.965cm] at (8.25, 9.75){} node[anchor=north west, align=left, text width=1.202cm, inner sep=6pt, rotate=90] at (7.75, 8.938){Porta 1};
-	\draw (9, 10.5) to[capacitor] (9, 9);
-	\draw (9, 10.5) to[short] (9, 11);
-	\draw (9, 9) to[short] (9, 8.5);
-	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.465cm] at (9.875, 9.5){} node[anchor=north west, align=left, text width=0.327cm, inner sep=6pt] at (9.5, 9.75){C};
-	\node[shape=rectangle, minimum width=0.965cm, minimum height=0.465cm] at (10.5, 11.5){} node[anchor=north west, align=left, text width=0.577cm, inner sep=6pt] at (10, 11.75){R};
-	\node[shape=rectangle, minimum width=1.215cm, minimum height=0.465cm] at (13.375, 11.5){} node[anchor=north west, align=left, text width=0.827cm, inner sep=6pt] at (12.75, 11.75){L};
-\end{tikzpicture}
-\caption{Circuito equivalente della resistenza misurata.}
+    \begin{circuitikz}
+        \draw (0,0) to[short, o-] (1.6,0) to[R, l=$R$] (4.2,0) to[L, l=$L$] (6.8,0)
+              -- (6.8,-2.4) -- (1.6,-2.4) to[short, -o] (0,-2.4);
+        \draw (1.6,0) to[C, l=$C_1$, *-*] (1.6,-2.4);
+        \node[left] at (-0.1,-1.2) {porta 1};
+        \draw[-Latex] (0.2,-1.2) -- node[above] {$Z_{in}$} (0.95,-1.2);
+    \end{circuitikz}
+    \caption{Modello circuitale del resistore.}
+    \label{fig:modelloR}
 \end{figure}
-Siamo passati quindi a misurare tramite il vector network analizer (VNA) l'impedenza e il coefficente di riflessione. Ricordiamo che per miusurare l'impedenza
-lo strumento misura il coefficente di riflessione e poi ricava matematicamente l'impedenza, quindi le due misure sono equivalenti.
-L'equazione che lega il coefficente di riflessione in ingresso e l'impedenza di ingresso è:
-\begin{equation}
-	Z_{in}=50 \frac{1+S_{11}}{1-S_{11}}
-\end{equation}
 
-\section{Parte reale dell'impedenza d'ingresso}
-La misura della parte reale dell'impdenza è la seguente:
-\begin{figure} [H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_1_RE_zin.png}
-	\caption{Misura della parte reale dell'impedenza di ingresso.}
-\end{figure}
-Per stimare il valore della resitenza abbiamo eseguito un linear fit a base frequenze, come nel seguente grafico
-\begin{figure} [H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_1_1_Re_zin_linear_fit.png}
-	\caption{Misura della parte reale dell'impedenza di ingresso con linear fit a basse frequenze.}
-\end{figure}
-Dal linear fit abbiamo ricavato l'intercetta con l'asse delle ordinate per ricavare la resistenza: 
-\begin{equation}
-	\overline{q}= 5.713554022812274 \quad \Omega, \quad \sigma_q= 0.021703087226009 \quad \Omega
-\end{equation}
-In conclusione abbiamo:
-\begin{equation}
-	R=5.71 \pm 0.03 \Omega
-\end{equation}
-Alla risonanza (la prima) misuriamo $1393.56 \Omega$ a 442.288 MHz. Questo valore è legato alla resisntenza. Dal circuito ricaviamo:
+\section{Stima di \texorpdfstring{$R$}{R} e valore di Re(\texorpdfstring{$Z_{in}$}{Zin}) alla risonanza}
+\label{sec:R}
+Per $\omega \rightarrow 0$ la parte reale della (\ref{eq:modelloR}) tende a $R$. Abbiamo
+quindi eseguito un fit lineare di Re($Z_{in}$) fra 10 e 40~MHz, su 32 punti
+(figura~\ref{fig:1_1_fit}); i punti sotto i 10~MHz, dove le tracce sono irregolari, non sono
+stati usati. L'intercetta a frequenza nulla dà
+\[
+    R = (5.67 \pm 0.04)\ \Omega .
+\]
 
+L'incertezza combina in quadratura due contributi: la variazione del risultato quando gli
+estremi della finestra di fit si spostano di 5~MHz, senza scendere sotto i 10~MHz, e
+l'errore dell'approssimazione di bassa frequenza, valutato ripetendo lo stesso fit sul
+modello completo. La dispersione dei punti pesa almeno sette volte meno. Le incertezze di
+tutti i fit della relazione sono calcolate in questo modo.
 
-\begin{equation}
-Z_{\text{in}}(\omega) = \frac{(R + j\omega L) \cdot \frac{1}{j\omega C}}{R + j\omega L + \frac{1}{j\omega C}} = \frac{R + j\omega L}{(1 - \omega^2 L C) + j\omega R C}
-\end{equation}
-
-\begin{equation}
-Z_{\text{in}}(\omega) = \frac{(R + j\omega L)\big[(1 - \omega^2 L C) - j\omega R C\big]}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
-\end{equation}
-
-\begin{equation}
-\text{Re}(Z_{\text{in}}) = \frac{R(1 - \omega^2 L C) + (\omega L)(\omega R C)}{(1 - \omega^2 L C)^2 + (\omega R C)^2} = \frac{R - \omega^2 R L C + \omega^2 R L C}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
-\end{equation}
-
-\begin{equation}
-\text{Re}(Z_{\text{in}}) = \frac{R}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
-\end{equation}
-
-\begin{equation}
-\lim_{\omega \to 0} \text{Re}(Z_{\text{in}}) = R
-\end{equation}
-
-
-\begin{equation}
-\text{Re}(Z_{\text{in}})_{\text{res}} = \frac{R}{0 + \omega_0^2 R^2 C^2} = \frac{R}{\left(\frac{1}{L C}\right) R^2 C^2} \approx \frac{L}{R C}
-\end{equation}
-
-\begin{equation}
-\begin{cases}
-L C \approx \dfrac{1}{\omega_0^2} \\[10pt]
-\dfrac{L}{C} \approx R \cdot \text{Re}(Z_{\text{in}})_{\text{res}}
-\end{cases}
-\implies
-\begin{cases}
-L \approx \dfrac{\sqrt{R \cdot \text{Re}(Z_{\text{in}})_{\text{res}}}}{\omega_0} \\[10pt]
-C \approx \dfrac{1}{\omega_0 \sqrt{R \cdot \text{Re}(Z_{\text{in}})_{\text{res}}}}
-\end{cases}
-\end{equation}
-
-Quindi il valore dell'impedenza alla risonanza è inversamente proporzionale al valore della resistneza.
-
-\section{Parte immaginaria dell'impedenza di ingresso}
-Siamo passati poi a misurare la parte immaginaria dell'impedenza d'ingresso. Il risultato è il seguente:
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_2_ImZin.png}
-	\caption{Misura della parte immaginaria dell'impedenza d'ingresso.}
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_1_Re_Zin_fit.png}
+    \caption{Parte reale di $Z_{in}$ a bassa frequenza e fit lineare.}
+    \label{fig:1_1_fit}
 \end{figure}
-Dalla misura è facile ricavare la prima frequenza di risonanza individuando la frequenza dove si annulla la parte immaginaria:
-\begin{equation}
-	f_0 = \frac{1}{2\pi\sqrt{LC}} = 442.288\,\text{MHz}
-\end{equation}
-Riprendendo l'equazione precedente per $Z_{\text{in}}$, possiamo riscrivere la sua parte immaginaria come:
-\begin{equation}
-\text{Im}(Z_{\text{in}}) = \frac{\omega L (1 - \omega^2 L C) - \omega R^2 C}{(1 - \omega^2 L C)^2 + (\omega R C)^2} = \frac{\omega \big[ L(1 - \omega^2 L C) - R^2 C \big]}{(1 - \omega^2 L C)^2 + (\omega R C)^2}
-\end{equation}
-A basse frequenze possiamo scrivere:
-\begin{equation}
-\text{Im}(Z_{\text{in}}) = \frac{\omega \big[ L(1 - \omega^2 L C) - R^2 C \big]}{(1 - \omega^2 L C)^2 + (\omega R C)^2} \underset{\omega \to 0}{\approx} \omega (L - R^2 C)
-\end{equation}
-Eseguendo quindi un linear fit a basse frequenze la pendenza sarà pari a $2\pi (L-R^2C)$.
-I valori trovati sono:
-\begin{equation}
-	\overline{p} = 2.133911755949686 \cdot 10^{-7}\,\frac{\Omega}{\text{Hz}}, \qquad \sigma_p = 4.210750508844587 \cdot 10^{-9}\,\frac{\Omega}{\text{Hz}}
-\end{equation}
-Possiamo quindi riscrivere:
-\begin{equation}
-	2\pi (L - R^2 C) = 2\pi \left(L - R^2 \cdot \frac{1}{\omega_0^2 L}\right) = p
-\end{equation}
-Ricordando il valore della resistenza stimato in precedenza ($R = 5.71 \pm 0.03\,\Omega$), possiamo ricavare $L$ e la sua incertezza propagata come:
-\begin{equation}
-\overline{L} = \frac{\overline{p}}{4\pi} + \sqrt{\left(\frac{\overline{p}}{4\pi}\right)^2 + \left(\frac{R}{\omega_0}\right)^2} = 34.09\,\text{nH}
-\end{equation}
-\begin{equation}
-\sigma_L = \sqrt{\left(\frac{\partial L}{\partial p}\sigma_p\right)^2 + \left(\frac{\partial L}{\partial R}\sigma_R\right)^2} \approx 0.67\,\text{nH}
-\end{equation}
-Quindi in conclusione:
-\begin{equation}
-	L = 34.09 \pm 0.67\,\text{nH}
-\end{equation}
-Dato $L$ risulta quindi facile ricavare la capacità $C$ grazie alla frequenza di risonanza:
-\begin{equation}
-C = \frac{1}{(2\pi f_0)^2 L} \simeq 3.80\,\text{pF}
-\end{equation}
-\begin{equation}
-\sigma_C = C \cdot \frac{\sigma_L}{L} \simeq 0.07\,\text{pF}
-\end{equation}
-\begin{equation}
-C = 3.80 \pm 0.07\,\text{pF}
-\end{equation}
-Infine ricaviamo il fattore di qualità $Q$ e la relativa incertezza come:
-\begin{equation}
-	Q = \frac{\omega_0 L}{R} \simeq 16.59
-\end{equation}
-\begin{equation}
-	\sigma_Q = Q \sqrt{\left(\frac{\sigma_L}{L}\right)^2 + \left(\frac{\sigma_R}{R}\right)^2} \simeq 0.34
-\end{equation}
-\begin{equation}
-	Q = 16.59 \pm 0.34
-\end{equation}
 
-\section{Confronto tra l'impedenza misurata con quella valutata tramite la misura di $S_{11}$}
-Abbiamo poi misurato l'$S_{11}$ e usato l'equazione presentata in precedenza per graficare la parte reale e imamginaria dell'impedenza di ingresso in modo da confrontare con i valori di impedenza misurati.
+Sull'intero intervallo di misura (figura~\ref{fig:1_1_span}) la parte reale ha il picco più
+alto alla risonanza parallela, dove vale 1390~$\Omega$. Questo valore è legato a $R$ dal
+modello: alla pulsazione di risonanza $\omega_r$, in cui la parte immaginaria della
+(\ref{eq:modelloR}) si annulla, si trova
+\begin{equation}
+    \mathrm{Re}\left[Z_{in}(\omega_r)\right] = \frac{L}{R\,C_1} \simeq Q^2 R ,
+    \label{eq:picco}
+\end{equation}
+cioè alla risonanza la resistenza $R$ si presenta all'ingresso moltiplicata per il quadrato
+del fattore di merito $Q$: più è piccola $R$, più è alto il picco.
+
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_3_re_misuratovs_calcolato.png}
-	\caption{Grafico della parte reale dell'impdenza d'ingresso misurata (rosso) e calcoalta (blu).}
-\end{figure}  
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_1_Re_Zin_span.png}
+    \caption{Parte reale di $Z_{in}$ da 5~MHz a 1.5~GHz.}
+    \label{fig:1_1_span}
+\end{figure}
+
+\section{Stima di \texorpdfstring{$L$}{L}, della frequenza di risonanza, di \texorpdfstring{$C_1$}{C1} e del fattore di merito}
+A bassa frequenza la parte immaginaria della (\ref{eq:modelloR}) vale
+Im($Z_{in}$) $\simeq \omega\,(L-R^2C_1)$. Il fit lineare fra 15 e 40~MHz, su 27 punti
+(figura~\ref{fig:1_2_fit}), ha pendenza ${2.3397\cdot10^{-7}}\ \Omega/\mathrm{Hz}$, che
+divisa per $2\pi$ dà $L-R^2C_1 = 37.24$~nH. Aggiungendo il termine correttivo
+$R^2C_1 = 0.11$~nH, calcolato con il valore di $C_1$ ricavato più avanti, otteniamo
+\[
+    L = (37.35 \pm 0.73)\ \mathrm{nH} .
+\]
+
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_3_Im_misuratovs_calcolato.png}
-	\caption{Grafico della parte immaginaria dell'impdenza d'ingresso misurata (rosso) e calcoalta (blu).}
-\end{figure}  
-Come ci aspettavamo le curve coincidono perfettamente, poiché il VNA stesso per misurare l'impedenza misura in realtà il coefficente di riflessione, e poi ricava l'impedenza, proprio come abbiamo fatto noi in questo punto.
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_2_Im_Zin_fit.png}
+    \caption{Parte immaginaria di $Z_{in}$ a bassa frequenza e fit lineare.}
+    \label{fig:1_2_fit}
+\end{figure}
 
-\section{Confronto tra il $|S_{11}|$ misurato e l' $S_{11}$ su Smith chart rispetto al modello teorico}
-Contia, 1.4
+La frequenza di risonanza $f_r = \omega_r/2\pi$ è la prima in cui Im($Z_{in}$) si annulla
+passando da valori positivi a valori negativi (figura~\ref{fig:1_2_span}):
+\[
+    f_r = (441.9 \pm 0.5)\ \mathrm{MHz} ,
+\]
+con un'incertezza pari a mezzo passo della traccia. Dalla relazione
+${f_r = 1/(2\pi\sqrt{LC_1})}$, che trascura le perdite, seguono la capacità e il fattore di
+merito del circuito risonante:
+\[
+    C_1 = \frac{1}{(2\pi f_r)^2 L} = (3.47 \pm 0.07)\ \mathrm{pF} , \qquad
+    Q = \frac{2\pi f_r L}{R} = 18.3 \pm 0.4 .
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_2_Im_Zin_span.png}
+    \caption{Parte immaginaria di $Z_{in}$ da 5~MHz a 1.5~GHz.}
+    \label{fig:1_2_span}
+\end{figure}
+
+Con questi valori la (\ref{eq:picco}) prevede un picco di circa 1900~$\Omega$, contro i
+1390~$\Omega$ misurati. Lo scarto è dovuto alle perdite: il modello ha una $R$ costante,
+mentre la resistenza serie che si ricava dalla misura, togliendo da $Z_{in}$ la capacità
+$C_1$ in parallelo, cresce con la frequenza da 5.8~$\Omega$ a 10~MHz a 7.8~$\Omega$ alla
+risonanza, e il picco si abbassa di conseguenza.
+
+\section{Confronto fra le tracce dello strumento e la conversione applicata a \texorpdfstring{$S_{11}$}{S11}}
+Abbiamo applicato la (\ref{eq:zconv}) ai valori di $S_{11}$ misurati e abbiamo confrontato
+la parte reale e la parte immaginaria così calcolate con quelle fornite dallo strumento
+(figure~\ref{fig:1_3_re} e~\ref{fig:1_3_im}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_3_Re_Zin_confronto.png}
+    \caption{Parte reale di $Z_{in}$: traccia dello strumento e conversione di $S_{11}$.}
+    \label{fig:1_3_re}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_3_Im_Zin_confronto.png}
+    \caption{Parte immaginaria di $Z_{in}$: traccia dello strumento e conversione di $S_{11}$.}
+    \label{fig:1_3_im}
+\end{figure}
+
+Le curve coincidono: lo scarto massimo è di ${1.5\cdot10^{-4}}\ \Omega$ sulla parte reale e
+di ${6.4\cdot10^{-5}}\ \Omega$ sulla parte immaginaria, cioè dell'ordine della precisione
+numerica dei dati salvati. È il risultato atteso, perché lo strumento misura $S_{11}$ e ne
+ricava $Z_{in}$ con la stessa formula.
+
+\section{Confronto di \texorpdfstring{$|S_{11}|$}{|S11|} e della carta di Smith con il modello}
+\label{sec:S11R}
+Con i valori di $R$, $L$ e $C_1$ appena ricavati la (\ref{eq:modelloR}) dà l'impedenza
+$Z_{in}$ del modello, e da questa $S_{11} = (Z_{in}-Z_0)/(Z_{in}+Z_0)$. Il confronto con la
+misura è nelle figure~\ref{fig:1_4_mod} e~\ref{fig:1_4_smith}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_4_S11_modulo.png}
+    \caption{Modulo di $S_{11}$ del resistore, misurato e calcolato dal modello.}
+    \label{fig:1_4_mod}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/1_4_S11_smith.png}
+    \caption{$S_{11}$ del resistore sulla carta di Smith, misurato e calcolato dal modello.}
+    \label{fig:1_4_smith}
+\end{figure}
+
+Fino a circa 450~MHz il modello descrive bene il componente: lo scarto non supera
+$0.29$~dB sul modulo e $2.7^\circ$ sulla fase. Il modulo misurato resta sempre sotto quello
+del modello, $-0.63$~dB contro $-0.46$~dB alla risonanza, perché le perdite reali sono
+maggiori di quelle della sola $R$. Oltre i 600~MHz le due curve si separano: a 800~MHz la
+fase differisce di $25^\circ$, e a 1354~MHz la misura presenta un minimo di $-2.73$~dB che
+il modello non prevede. Corrisponde a una seconda risonanza parallela, visibile anche nella
+figura~\ref{fig:1_1_span} come un picco di 322~$\Omega$ a 1347~MHz. A queste frequenze la
+lunghezza d'onda, circa 22~cm, non è più molto maggiore delle dimensioni del componente e
+del connettore, e tre elementi concentrati non bastano a descriverli.
+
+\section{Stima finale di \texorpdfstring{$R$}{R}, \texorpdfstring{$L$}{L} e \texorpdfstring{$C_1$}{C1}}
+I valori ricavati dai fit a bassa frequenza e dalla frequenza di risonanza sono raccolti
+nella tabella~\ref{tab:finaleR}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ |c|c|c| }
+    \hline
+    $R$ [$\Omega$] & $L$ [nH] & $C_1$ [pF] \\ \hline
+    $5.67 \pm 0.04$ & $37.35 \pm 0.73$ & $3.47 \pm 0.07$ \\
+    \hline
+\end{tabular}
+\caption{Stima finale dei parametri del modello del resistore.}
+\label{tab:finaleR}
+\end{table}
+
+La resistenza misurata è più bassa del $5.5\%$ rispetto al valore nominale di 6~$\Omega$.
 
 
-\chapter{Misura di riflessione di un condensatore in parallelo}
+\chapter{Misure di riflessione su un condensatore in parallelo}
+\chaptermark{Riflessione sul condensatore}
+\label{cap:condensatore}
 
-\chapter{Misura di riflessione di un divisore di potenza con una porta chiusa su un induttore}
+Il condensatore è montato su una porta della giunzione a T, con un'altra porta chiusa su un
+carico da 50~$\Omega$. La misura è fatta alla porta rimanente, collegata alla porta 1
+dell'analizzatore.
 
-\chapter{Misura di trasmissione di un resistore a 6 ohm}
+\section{Espressione analitica dell'ammettenza}
+Il condensatore $C$ è in parallelo al carico, quindi l'ammettenza vale
+\begin{equation}
+    Y(\omega) = \frac{1}{Z_0} + j\omega C .
+    \label{eq:Y}
+\end{equation}
+Per $\omega \rightarrow 0$ la parte reale resta costante e pari a $1/Z_0 = 20$~mS, mentre la
+parte immaginaria cresce linearmente con la frequenza, Im($Y$) $= \omega C$, e si annulla in
+continua: il condensatore si comporta come un circuito aperto e l'ammettenza è quella del
+solo carico. Dalla parte reale si ricava quindi la resistenza $R$ del carico, e dalla
+pendenza della parte immaginaria la capacità $C$.
 
-\chapter{Misura di trasmissione di un condensatore in parallelo}
+L'ammettenza misurata è ottenuta da $S_{11}$ con la conversione
+\begin{equation}
+    Y = \frac{1}{Z_0\,\dfrac{1+S_{11}}{1-S_{11}}} .
+    \label{eq:yconv}
+\end{equation}
 
-\chapter{Misura di trasmissione di un divisore di potenza con una porta chiusa su un induttore}
+\section{Stima di \texorpdfstring{$C$}{C} da Im(\texorpdfstring{$Y$}{Y})}
+\label{sec:Criflessione}
+Il fit lineare di Im($Y$) fra 10 e 30~MHz, su 21 punti (figura~\ref{fig:2_2}), ha una
+pendenza $p$ di ${4.0807\cdot10^{-10}}$~S/Hz, da cui
+\[
+    C = \frac{p}{2\pi} = (64.9 \pm 1.3)\ \mathrm{pF} .
+\]
+L'incertezza è dovuta soprattutto all'induttanza serie del condensatore, trascurata dalla
+(\ref{eq:Y}) e discussa nel paragrafo~\ref{sec:S11C}, che in questa finestra aumenta la
+pendenza del $2\%$.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/2_2_Im_Y_fit.png}
+    \caption{Parte immaginaria di $Y$ a bassa frequenza e fit lineare.}
+    \label{fig:2_2}
+\end{figure}
+
+\section{Stima di \texorpdfstring{$R$}{R} da Re(\texorpdfstring{$Y$}{Y})}
+Nella stessa finestra Re($Y$) cresce leggermente, da 20.16 a 20.38~mS
+(figura~\ref{fig:2_3}). L'intercetta del fit a frequenza nulla vale
+$G = (20.02 \pm 0.08)$~mS e quindi
+\[
+    R = \frac{1}{G} = (49.9 \pm 0.2)\ \Omega ,
+\]
+in accordo con il carico da 50~$\Omega$ collegato alla giunzione.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/2_3_Re_Y_fit.png}
+    \caption{Parte reale di $Y$ a bassa frequenza e fit lineare.}
+    \label{fig:2_3}
+\end{figure}
+
+\section{Confronto fra le tracce dello strumento e la conversione applicata a \texorpdfstring{$S_{11}$}{S11}}
+Abbiamo applicato la (\ref{eq:yconv}) ai valori di $S_{11}$ misurati e abbiamo confrontato
+il risultato con le tracce di Re($Y$) e Im($Y$) fornite dallo strumento
+(figure~\ref{fig:2_4_re} e~\ref{fig:2_4_im}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/2_4_Re_Y_confronto.png}
+    \caption{Parte reale di $Y$: traccia dello strumento e conversione di $S_{11}$.}
+    \label{fig:2_4_re}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/2_4_Im_Y_confronto.png}
+    \caption{Parte immaginaria di $Y$: traccia dello strumento e conversione di $S_{11}$.}
+    \label{fig:2_4_im}
+\end{figure}
+
+Anche in questo caso le curve coincidono: lo scarto massimo è di $0.004$~mS sulla parte
+reale e di $0.065$~mS sulla parte immaginaria, su valori che arrivano rispettivamente a 1278
+e a 729~mS.
+
+\section{Confronto di \texorpdfstring{$|S_{11}|$}{|S11|} e della carta di Smith con il modello}
+\label{sec:S11C}
+Il modello è la (\ref{eq:Y}) con i valori appena ricavati, cioè $C = 64.9$~pF e la
+conduttanza $G = 20.02$~mS al posto di $1/Z_0$, da cui
+\[
+    S_{11} = \frac{1-Z_0 Y}{1+Z_0 Y} .
+\]
+Misura e modello sono sovrapposti nelle figure~\ref{fig:2_5_mod} e~\ref{fig:2_5_smith}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/2_5_S11_modulo.png}
+    \caption{Modulo di $S_{11}$ del condensatore, misurato e calcolato dal modello.}
+    \label{fig:2_5_mod}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/2_5_S11_smith.png}
+    \caption{$S_{11}$ del condensatore sulla carta di Smith, misurato e calcolato dal modello.}
+    \label{fig:2_5_smith}
+\end{figure}
+
+Fino a 100~MHz le due curve si sovrappongono, con uno scarto sul modulo entro $0.026$. Più
+in alto la misura si stacca dal modello: $|S_{11}|$ raggiunge un massimo di $0.984$ a
+306~MHz e poi scende fino a $0.427$ a 1.5~GHz, mentre il modello tende a 1, e sulla carta di
+Smith la traccia passa nella metà superiore, quella induttiva. La causa è l'induttanza serie
+del condensatore e dei suoi collegamenti: nella figura~\ref{fig:2_4_im} Im($Y$) ha un massimo
+a 240~MHz e si annulla a 252~MHz, che è la risonanza serie fra $C$ e un'induttanza di circa
+6~nH. Con questa induttanza il modello prevede $|S_{11}| = 0.41$ a 1.5~GHz, vicino al valore
+misurato.
+
+
+\chapter{Misure di riflessione su un divisore di potenza chiuso su un induttore}
+\chaptermark{Riflessione sull'induttore}
+\label{cap:induttore}
+
+L'induttore è montato su una porta del divisore di potenza resistivo, con un'altra porta
+chiusa su un carico da 50~$\Omega$. La misura è fatta alla porta 1.
+
+\section{Dimostrazione delle relazioni e approssimazione a bassa frequenza}
+Il divisore è una stella di tre resistenze di valore $Z_0/3$. Dalla porta 1 si vede quindi
+la resistenza del proprio ramo in serie al parallelo fra il ramo chiuso sull'induttore e il
+ramo chiuso sul carico:
+\begin{equation}
+    Z_{IN1} = \frac{Z_0}{3} + \left(\frac{Z_0}{3}+j\omega L\right) \parallel
+              \left(\frac{Z_0}{3}+Z_0\right) .
+\end{equation}
+Svolgendo il parallelo e ponendo $\tau = L/Z_0$ si ottiene
+\begin{equation}
+    Z_{IN1} = \frac{Z_0}{3} + \frac{4Z_0}{3}\,\frac{1+j3\omega\tau}{5+j3\omega\tau}
+            = Z_0\,\frac{9+j15\omega\tau}{15+j9\omega\tau}
+            = Z_0\,\frac{3+j5\omega\tau}{5+j3\omega\tau} ,
+    \label{eq:zin1}
+\end{equation}
+e da $S_{11} = (Z_{IN1}-Z_0)/(Z_{IN1}+Z_0)$
+\begin{equation}
+    S_{11} = \frac{(3+j5\omega\tau)-(5+j3\omega\tau)}{(3+j5\omega\tau)+(5+j3\omega\tau)}
+           = \frac{-2+j2\omega\tau}{8+j8\omega\tau}
+           = -\frac{1}{4}\,\frac{1-j\omega\tau}{1+j\omega\tau} .
+    \label{eq:s11L}
+\end{equation}
+Il modulo di $S_{11}$ vale quindi $1/4$ a ogni frequenza.
+
+Separando nella (\ref{eq:s11L}) la parte immaginaria e sviluppando per
+$\omega \rightarrow 0$ si trova
+\begin{equation}
+    \mathrm{Im}(S_{11}) = \frac{\omega\tau/2}{1+\omega^2\tau^2}
+                        \simeq \frac{\omega L}{2Z_0} ,
+\end{equation}
+mentre dalla (\ref{eq:zin1})
+\begin{equation}
+    \angle Z_{IN1} = \arctan\frac{5\omega\tau}{3} - \arctan\frac{3\omega\tau}{5}
+                   \simeq \frac{16}{15}\,\frac{\omega L}{Z_0} .
+\end{equation}
+Entrambe le grandezze crescono linearmente con la frequenza. Indicando con $p$ la pendenza
+rispetto a $f$ e misurando la fase in gradi, si ricava
+\begin{equation}
+    L = \frac{Z_0}{\pi}\,p_{\mathrm{Im}} , \qquad L = \frac{Z_0}{384}\,p_{\angle} .
+    \label{eq:pendL}
+\end{equation}
+
+\section{Stima di \texorpdfstring{$L$}{L} da Im(\texorpdfstring{$S_{11}$}{S11})}
+\label{sec:LdaImS11}
+Il fit lineare di Im($S_{11}$), eseguito fra 10 e 20~MHz su 11 punti
+(figura~\ref{fig:3_2}), dà una pendenza di ${3.1086\cdot10^{-9}}\ \mathrm{Hz}^{-1}$. Dalla
+prima delle (\ref{eq:pendL}) otteniamo
+\[
+    L = (49.5 \pm 2.4)\ \mathrm{nH} .
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/3_2_Im_S11_fit.png}
+    \caption{Parte immaginaria di $S_{11}$ a bassa frequenza e fit lineare.}
+    \label{fig:3_2}
+\end{figure}
+
+\section{Stima di \texorpdfstring{$L$}{L} dalla fase di \texorpdfstring{$Z_{IN1}$}{ZIN1}}
+\label{sec:LdaFase}
+Nella stessa finestra il fit della fase di $Z_{IN1}$ (figura~\ref{fig:3_3}) ha pendenza
+${3.7271\cdot10^{-7}}\,{}^\circ/\mathrm{Hz}$ e dalla seconda delle (\ref{eq:pendL}) segue
+\[
+    L = (48.5 \pm 2.4)\ \mathrm{nH} ,
+\]
+compatibile con il valore precedente. Fra 10 e 20~MHz l'approssimazione lineare sottostima
+$L$ del $2.9\%$ nel primo caso e del $3.9\%$ nel secondo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/3_3_fase_Zin_fit.png}
+    \caption{Fase di $Z_{IN1}$ a bassa frequenza e fit lineare.}
+    \label{fig:3_3}
+\end{figure}
+
+\section{Confronto di \texorpdfstring{$|Z_{IN1}|$}{|ZIN1|} con il modello}
+\label{sec:modZ}
+Abbiamo calcolato $|Z_{IN1}|$ dalla (\ref{eq:zin1}) con le due stime di $L$ e lo abbiamo
+confrontato con la misura (figure~\ref{fig:3_4a} e~\ref{fig:3_4b}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/3_4_modZin_L32.png}
+    \caption{Modulo di $Z_{IN1}$ misurato e calcolato con $L = 49.5$~nH
+    (paragrafo~\ref{sec:LdaImS11}).}
+    \label{fig:3_4a}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/3_4_modZin_L33.png}
+    \caption{Modulo di $Z_{IN1}$ misurato e calcolato con $L = 48.5$~nH
+    (paragrafo~\ref{sec:LdaFase}).}
+    \label{fig:3_4b}
+\end{figure}
+
+Con entrambe le stime lo scarto resta sotto il $2\%$ fino a 20~MHz, mentre a 100~MHz la
+misura supera il modello dell'$11.5\%$ con $L = 49.5$~nH e del $12.3\%$ con $L = 48.5$~nH. Il
+modulo misurato ha poi un massimo di 82.1~$\Omega$ a 322~MHz, scende a 30.2~$\Omega$ a
+1040~MHz e risale a 53.1~$\Omega$ a 1.5~GHz; il modello cresce invece in modo monotono verso
+$5Z_0/3 = 83.3\ \Omega$.
+
+La differenza è dovuta alla capacità parassita in parallelo all'induttore (circa 1~pF) e al
+tratto di linea che lo collega al divisore (circa 150~ps), che fanno crescere la reattanza
+vista dal divisore più in fretta di $\omega L$. Una rete che li comprende, adattata insieme a
+queste misure e a quelle del capitolo~\ref{cap:divisore}, porta lo scarto quadratico medio da
+34 a 0.7~$\Omega$. Per la (\ref{eq:s11L}) una reattanza diversa da $\omega L$ cambia solo la
+fase di $S_{11}$: il modulo misurato resta infatti fra $0.228$ e $0.263$, e $|Z_{IN1}|$
+oscilla fra $3Z_0/5 = 30\ \Omega$ e $5Z_0/3$.
+
+
+\chapter{Misure di trasmissione su un resistore in parallelo}
+\chaptermark{Trasmissione sul resistore}
+
+Il resistore del capitolo~\ref{cap:resistore} è montato sulla giunzione a T, in parallelo
+alla linea che collega la porta 1 alla porta 2. Da $S_{21}$ si ricavano due impedenze:
+$Z_s$, con la conversione valida per un elemento in serie, e $Z_t$, con quella valida per un
+elemento in parallelo.
+
+\section{Confronto di Re(\texorpdfstring{$Z_s$}{Zs}) e Im(\texorpdfstring{$Z_s$}{Zs}) con la conversione applicata a \texorpdfstring{$S_{21}$}{S21}}
+La conversione per un elemento in serie è
+\begin{equation}
+    Z_s = 2Z_0\,\frac{1-S_{21}}{S_{21}} .
+    \label{eq:zs}
+\end{equation}
+Abbiamo applicato la (\ref{eq:zs}) ai valori di $S_{21}$ misurati e abbiamo confrontato il
+risultato con le tracce fornite dallo strumento (figure~\ref{fig:4_1_re}
+e~\ref{fig:4_1_im}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/4_1_Re_Zs_confronto.png}
+    \caption{Parte reale di $Z_s$: traccia dello strumento e conversione di $S_{21}$.}
+    \label{fig:4_1_re}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/4_1_Im_Zs_confronto.png}
+    \caption{Parte immaginaria di $Z_s$: traccia dello strumento e conversione di $S_{21}$.}
+    \label{fig:4_1_im}
+\end{figure}
+
+Le curve coincidono: lo scarto massimo è di ${1.8\cdot10^{-4}}\ \Omega$ sulla parte reale e di
+$0.020\ \Omega$ sulla parte immaginaria, su valori che arrivano a 2866 e a 2204~$\Omega$.
+
+\section{Confronto di Re(\texorpdfstring{$Z_t$}{Zt}) e Im(\texorpdfstring{$Z_t$}{Zt}) con la conversione applicata a \texorpdfstring{$S_{21}$}{S21}}
+La conversione per un elemento in parallelo è
+\begin{equation}
+    Z_t = \frac{Z_0}{2}\,\frac{S_{21}}{1-S_{21}} .
+    \label{eq:zt}
+\end{equation}
+Il confronto con le tracce dello strumento è nelle figure~\ref{fig:4_2_re}
+e~\ref{fig:4_2_im}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/4_2_Re_Zt_confronto.png}
+    \caption{Parte reale di $Z_t$: traccia dello strumento e conversione di $S_{21}$.}
+    \label{fig:4_2_re}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/4_2_Im_Zt_confronto.png}
+    \caption{Parte immaginaria di $Z_t$: traccia dello strumento e conversione di $S_{21}$.}
+    \label{fig:4_2_im}
+\end{figure}
+
+Anche qui le curve coincidono, con scarti massimi di ${7.1\cdot10^{-4}}\ \Omega$ e
+$0.013\ \Omega$. Poiché il resistore è in parallelo, è $Z_t$ a rappresentarne l'impedenza: a
+5~MHz la parte reale vale 5.77~$\Omega$, vicina alla $R$ del paragrafo~\ref{sec:R}.
+Dalle (\ref{eq:zs}) e (\ref{eq:zt}) segue invece $Z_s = Z_0^2/Z_t$, e infatti il picco di
+$Z_s$ a 1037~MHz cade dove $|Z_t|$ è minimo.
+
+Rispetto alla misura in riflessione la risonanza parallela si sposta da 442 a 318~MHz e
+Re($Z_t$) diventa leggermente negativa, fino a $-7.6\ \Omega$, e con essa Re($Z_s$): cosa
+impossibile per un componente passivo. Entrambi gli effetti sono dovuti ai bracci della giunzione a T, che la
+(\ref{eq:zt}) non considera: aggiungendo alla $Z_{in}$ misurata nel
+capitolo~\ref{cap:resistore} un ritardo di 43~ps verso il resistore e di 57~ps fra le due
+porte, si ritrovano una risonanza a 320~MHz e una parte reale minima di $-6.8\ \Omega$.
+
+\section{Stima analitica di \texorpdfstring{$S_{21}$}{S21} e confronto con la misura}
+\label{sec:S21R}
+Il modello è quello della figura~\ref{fig:modelloS21}: la porta 1 è alimentata da un
+generatore $E$ di impedenza interna $Z_0$, la porta 2 è chiusa su $Z_0$, e fra la linea e
+massa c'è il resistore, con i valori di $R$, $L$ e $C_1$ della tabella~\ref{tab:finaleR}.
+
+\begin{figure}[H]
+    \centering
+    \begin{circuitikz}
+        \draw (0,0) to[sV, l=$E$] (0,3) to[R, l=$Z_0$] (2.6,3) -- (9.2,3)
+              to[R, l_=$Z_0$, v^<=$V_2$] (9.2,0) -- (0,0);
+        \draw (4.7,3) to[R, l=$R$, *-] (4.7,1.5) to[L, l=$L$, -*] (4.7,0);
+        \draw (6.2,3) to[C, l=$C_1$, *-*] (6.2,0);
+        \node[ocirc] at (3.3,3) {};
+        \node[ocirc] at (3.3,0) {};
+        \node[ocirc] at (8.1,3) {};
+        \node[ocirc] at (8.1,0) {};
+        \node[above=2pt] at (3.3,3) {porta 1};
+        \node[above=2pt] at (8.1,3) {porta 2};
+        \draw[dashed, gray] (4.15,-0.35) rectangle (7.4,3.35);
+        \node[below] at (5.77,-0.35) {resistore, impedenza $Z$};
+    \end{circuitikz}
+    \caption{Modello circuitale per il calcolo di $S_{21}$.}
+    \label{fig:modelloS21}
+\end{figure}
+
+L'impedenza $Z(\omega)$ del resistore è data dalla (\ref{eq:modelloR}). La tensione sulla
+porta 2 si ricava dal partitore e, poiché l'onda incidente alla porta 1 ha ampiezza $E/2$,
+\begin{equation}
+    V_2 = E\,\frac{Z \parallel Z_0}{Z_0 + Z \parallel Z_0} , \qquad
+    S_{21} = \frac{2V_2}{E} = \frac{2Z}{2Z+Z_0} ,
+    \label{eq:s21R}
+\end{equation}
+che è la relazione inversa della (\ref{eq:zt}). Il risultato, calcolato numericamente alle
+frequenze della misura, è confrontato con $|S_{21}|$ misurato nella figura~\ref{fig:4_3}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/4_3_S21_modulo.png}
+    \caption{Modulo di $S_{21}$ del resistore in parallelo, misurato e calcolato dal modello.}
+    \label{fig:4_3}
+\end{figure}
+
+A bassa frequenza il resistore è quasi un corto circuito fra la linea e massa e a 5~MHz
+$|S_{21}|$ vale $-14.40$~dB, contro i $-14.49$~dB del modello. Al crescere della frequenza
+$|Z|$ aumenta e la trasmissione si avvicina a 0~dB in prossimità della risonanza parallela
+($-0.19$~dB misurati e $-0.11$~dB calcolati a 442~MHz). Fino a 600~MHz lo scarto fra le due
+curve resta entro $0.5$~dB. Oltre, la misura ha un minimo di $-30.0$~dB a 1037~MHz e scende a
+$-17.0$~dB a 1.5~GHz, mentre il modello resta sopra i $-2$~dB.
+
+Le cause sono due: sopra i 600~MHz il modello a tre elementi non descrive più il componente
+(paragrafo~\ref{sec:S11R}), e il braccio della giunzione a T ne trasforma l'impedenza prima
+che si presenti in parallelo alla linea. Se nella (\ref{eq:s21R}) si usa la $Z_{in}$ misurata
+nel capitolo~\ref{cap:resistore}, riportata attraverso un tratto di linea da 50~$\Omega$ con
+ritardo di 43~ps, il minimo viene infatti riprodotto: $-27.0$~dB a 1041~MHz.
+
+
+\chapter{Misure di trasmissione su un condensatore in parallelo}
+\chaptermark{Trasmissione sul condensatore}
+
+Il condensatore del capitolo~\ref{cap:condensatore} è montato sulla giunzione a T, in
+parallelo alla linea che collega la porta 1 alla porta 2.
+
+\section{Dimostrazione della relazione e approssimazione a bassa frequenza}
+Con le notazioni del paragrafo~\ref{sec:S21R}, il parallelo fra il condensatore e il carico
+della porta 2 è
+\[
+    Z_p = Z_0 \parallel \frac{1}{j\omega C} = \frac{Z_0}{1+j\omega Z_0C} .
+\]
+Ponendo $\tau = Z_0C$, il partitore fra l'impedenza del generatore e $Z_p$ dà
+\begin{equation}
+    S_{21} = \frac{2V_2}{E} = \frac{2Z_p}{Z_0+Z_p} = \frac{2}{2+j\omega\tau} .
+    \label{eq:s21C}
+\end{equation}
+Per $\omega \rightarrow 0$ si ha
+\begin{equation}
+    \mathrm{Im}(S_{21}) = -\frac{2\omega\tau}{4+\omega^2\tau^2} \simeq -\frac{\omega Z_0C}{2} ,
+    \qquad
+    \angle S_{21} = -\arctan\frac{\omega\tau}{2} \simeq -\frac{\omega Z_0C}{2} ,
+\end{equation}
+e quindi, con le pendenze $p$ rispetto a $f$ e la fase in gradi,
+\begin{equation}
+    C = -\frac{p_{\mathrm{Im}}}{\pi Z_0} , \qquad C = -\frac{p_{\angle}}{180\,Z_0} .
+    \label{eq:pendC}
+\end{equation}
+
+\section{Stima di \texorpdfstring{$C$}{C} da Im(\texorpdfstring{$S_{21}$}{S21})}
+Il fit lineare di Im($S_{21}$), eseguito fra 10 e 20~MHz su 11 punti
+(figura~\ref{fig:5_2}), dà una pendenza di ${-9.2484\cdot10^{-9}}\ \mathrm{Hz}^{-1}$. Dalla
+prima delle (\ref{eq:pendC}) otteniamo
+\[
+    C = (58.9 \pm 4.7)\ \mathrm{pF} .
+\]
+La maggior parte dell'incertezza viene dall'approssimazione lineare, che in questa
+finestra sottostima $C$ del $6.8\%$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/5_2_Im_S21_fit.png}
+    \caption{Parte immaginaria di $S_{21}$ del condensatore a bassa frequenza e fit lineare.}
+    \label{fig:5_2}
+\end{figure}
+
+\section{Stima di \texorpdfstring{$C$}{C} dalla fase di \texorpdfstring{$S_{21}$}{S21}}
+Nella stessa finestra il fit della fase di $S_{21}$ (figura~\ref{fig:5_3}) ha pendenza
+${-5.5747\cdot10^{-7}}\,{}^\circ/\mathrm{Hz}$ e dalla seconda delle (\ref{eq:pendC}) segue
+\[
+    C = (61.9 \pm 1.5)\ \mathrm{pF} ,
+\]
+compatibile con il valore precedente e più preciso, perché la fase resta lineare fino a
+frequenze più alte: qui la sottostima è del $2.3\%$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/5_3_fase_S21_fit.png}
+    \caption{Fase di $S_{21}$ del condensatore a bassa frequenza e fit lineare.}
+    \label{fig:5_3}
+\end{figure}
+
+\section{Confronto di \texorpdfstring{$|S_{21}|$}{|S21|} con il modello}
+\label{sec:modC}
+La media delle due stime è
+\[
+    C = \frac{(58.9+61.9)\ \mathrm{pF}}{2} = (60.4 \pm 3.1)\ \mathrm{pF} .
+\]
+L'approssimazione lineare sottostima $C$ in entrambi i casi, quindi i due errori non si
+compensano e come incertezza abbiamo preso la media delle due. Il valore è più basso dei
+$(64.9 \pm 1.3)$~pF del paragrafo~\ref{sec:Criflessione}, e lo scostamento ha il segno
+atteso, perché in riflessione l'induttanza serie fa invece sovrastimare $C$. Con il valor
+medio abbiamo calcolato $|S_{21}|$ dalla (\ref{eq:s21C}) e lo abbiamo confrontato con la
+misura, sull'intero intervallo (figura~\ref{fig:5_4_span}) e sotto i 100~MHz
+(figura~\ref{fig:5_4_zoom}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/5_4_S21_span.png}
+    \caption{Modulo di $S_{21}$ del condensatore, misurato e calcolato con \mbox{$C = 60.4$~pF}.}
+    \label{fig:5_4_span}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/5_4_S21_zoom.png}
+    \caption{Modulo di $S_{21}$ del condensatore sotto i 100~MHz, misurato e calcolato.}
+    \label{fig:5_4_zoom}
+\end{figure}
+
+Fino a 50~MHz lo scarto resta entro $0.016$; a 100~MHz la misura vale $0.664$ contro lo
+$0.725$ del modello. Più in alto le due curve si separano: la misura scende fino a $0.011$ a
+293~MHz e poi risale fino a $0.874$ a 1.5~GHz, mentre il modello decresce sempre. Il minimo è
+la risonanza serie del condensatore con la propria induttanza, che per $C = 60.4$~pF vale
+4.9~nH: a questa frequenza il condensatore cortocircuita la linea, e oltre si comporta da
+induttore. Con questa induttanza in serie a $C$ il modello prevede $|S_{21}| = 0.871$ a
+1.5~GHz, in accordo con la misura. In riflessione la stessa risonanza cadeva più in basso, a
+252~MHz (paragrafo~\ref{sec:S11C}), perché lì si aggiunge il braccio della giunzione fra la
+porta 1 e il condensatore: un ritardo di 30~ps basta a portarla da 293 a circa 255~MHz.
+
+
+\chapter{Misure di trasmissione su un divisore di potenza chiuso su un induttore}
+\chaptermark{Trasmissione sull'induttore}
+\label{cap:divisore}
+
+Il divisore di potenza è collegato fra la porta 1 e la porta 2, con la terza porta chiusa
+sull'induttore del capitolo~\ref{cap:induttore}.
+
+\section{Dimostrazione della relazione e approssimazione a bassa frequenza}
+Con le notazioni del paragrafo~\ref{sec:S21R}, il nodo centrale della stella vede in parallelo
+il ramo dell'induttore e quello della porta 2. Ponendo $\tau = L/Z_0$,
+\[
+    Z_p = \left(\frac{Z_0}{3}+j\omega L\right) \parallel \left(\frac{Z_0}{3}+Z_0\right)
+        = \frac{4Z_0}{3}\,\frac{1+j3\omega\tau}{5+j3\omega\tau} .
+\]
+Il generatore alimenta il nodo attraverso $Z_0+Z_0/3 = 4Z_0/3$, quindi la tensione del nodo è
+\[
+    V_N = E\,\frac{Z_p}{\dfrac{4Z_0}{3}+Z_p}
+        = E\,\frac{1+j3\omega\tau}{(5+j3\omega\tau)+(1+j3\omega\tau)}
+        = \frac{E}{6}\,\frac{1+j3\omega\tau}{1+j\omega\tau} ,
+\]
+e il partitore fra la resistenza del ramo di uscita e il carico ne porta alla porta 2 i
+$3/4$. Si ottiene così
+\begin{equation}
+    S_{21} = \frac{2V_2}{E} = \frac{2}{E}\cdot\frac{3}{4}\,V_N
+           = \frac{1}{4}\,\frac{1+j3\omega\tau}{1+j\omega\tau} .
+    \label{eq:s21L}
+\end{equation}
+Per $\omega \rightarrow 0$ si ha
+\begin{equation}
+    \mathrm{Im}(S_{21}) = \frac{\omega\tau/2}{1+\omega^2\tau^2} \simeq \frac{\omega L}{2Z_0} ,
+    \qquad
+    \angle S_{21} = \arctan(3\omega\tau)-\arctan(\omega\tau) \simeq \frac{2\omega L}{Z_0} ,
+\end{equation}
+e quindi, con le pendenze $p$ rispetto a $f$ e la fase in gradi,
+\begin{equation}
+    L = \frac{Z_0}{\pi}\,p_{\mathrm{Im}} , \qquad L = \frac{Z_0}{720}\,p_{\angle} .
+    \label{eq:pendL21}
+\end{equation}
+
+\section{Stima di \texorpdfstring{$L$}{L} da Im(\texorpdfstring{$S_{21}$}{S21})}
+Il fit lineare di Im($S_{21}$), eseguito fra 10 e 20~MHz su 11 punti
+(figura~\ref{fig:6_2}), dà una pendenza di ${3.1528\cdot10^{-9}}\ \mathrm{Hz}^{-1}$. Dalla
+prima delle (\ref{eq:pendL21}) otteniamo
+\[
+    L = (50.2 \pm 2.7)\ \mathrm{nH} .
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/6_2_Im_S21_fit.png}
+    \caption{Parte immaginaria di $S_{21}$ del divisore a bassa frequenza e fit lineare.}
+    \label{fig:6_2}
+\end{figure}
+
+\section{Stima di \texorpdfstring{$L$}{L} dalla fase di \texorpdfstring{$S_{21}$}{S21}}
+Nella stessa finestra il fit della fase di $S_{21}$ (figura~\ref{fig:6_3}) ha pendenza
+${6.4206\cdot10^{-7}}\,{}^\circ/\mathrm{Hz}$ e dalla seconda delle (\ref{eq:pendL21}) segue
+\[
+    L = (44.6 \pm 7.5)\ \mathrm{nH} ,
+\]
+compatibile con il valore precedente ma meno preciso. Il termine $\arctan(3\omega\tau)$
+smette di essere lineare già a frequenze basse, e in questa finestra l'approssimazione
+sottostima $L$ dell'$11\%$, contro il $3\%$ del caso precedente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/6_3_fase_S21_fit.png}
+    \caption{Fase di $S_{21}$ del divisore a bassa frequenza e fit lineare.}
+    \label{fig:6_3}
+\end{figure}
+
+\section{Confronto di \texorpdfstring{$|S_{21}|$}{|S21|} con il modello}
+La media delle due stime, con l'incertezza valutata come nel paragrafo~\ref{sec:modC}, è
+\[
+    L = \frac{(50.2+44.6)\ \mathrm{nH}}{2} = (47.4 \pm 5.1)\ \mathrm{nH} ,
+\]
+in accordo con i valori trovati in riflessione nei paragrafi~\ref{sec:LdaImS11}
+e~\ref{sec:LdaFase}. Con questo valore abbiamo calcolato $|S_{21}|$ dalla (\ref{eq:s21L}) e lo
+abbiamo confrontato con la misura, sull'intero intervallo (figura~\ref{fig:6_4_span}) e sotto
+i 100~MHz (figura~\ref{fig:6_4_zoom}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/6_4_S21_span.png}
+    \caption{Modulo di $S_{21}$ del divisore, misurato e calcolato con \mbox{$L = 47.4$~nH}.}
+    \label{fig:6_4_span}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione3_Foto/6_4_S21_zoom.png}
+    \caption{Modulo di $S_{21}$ del divisore sotto i 100~MHz, misurato e calcolato.}
+    \label{fig:6_4_zoom}
+\end{figure}
+
+A bassa frequenza la misura è più alta del modello, con uno scarto del $2.6\%$ a 20~MHz, del
+$6.6\%$ a 50~MHz e del $9.9\%$ a 100~MHz. Raggiunge poi un massimo di $0.741$ a 376~MHz,
+incrocia il modello a circa 490~MHz e scende a $0.247$ a 1339~MHz, mentre il modello
+tende in modo monotono a $3/4$. Il comportamento è lo stesso visto nel
+paragrafo~\ref{sec:modZ} e ha la stessa causa: la rete con gli elementi parassiti, adattata
+insieme alle due misure, porta lo scarto quadratico medio su $|S_{21}|$ da $0.29$ a $0.005$.
 
 \end{document}

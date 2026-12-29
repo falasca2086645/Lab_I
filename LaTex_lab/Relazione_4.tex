@@ -13,34 +13,34 @@
 \mainmatter
  
 \chapter{Tempo di salita e effetto delle finestre sulle misure TDR}
-Tutte le misure sono state prese con un PNA (Performance Vector Analyzer). Lo strumento ha due calibrazioni, una a massimo 2GHz e una a massimo 20GHz.
-\section{Misura del cavo chiuso in circuito aperto con le due calibrazioni in Low Pass Step Mode}
-Abbiamo inziato misurando la risposta del cavo chiuso in aperto con le due diverse calibrazioni per vedere la differenza che comportano.
+Tutte le misure sono state prese con un PNA (Performance Vector Analyzer). Per le misure TDR sono state usate le calibrazioni a partire da $10\,\mathrm{MHz}$ con frequenza massima di $2\,\mathrm{GHz}$ e $20\,\mathrm{GHz}$; la banda IF era di $10\,\mathrm{kHz}$, come indicato nella consegna. Per le misure successive del capitolo è stata usata la calibrazione con $f_{\max}=20\,\mathrm{GHz}$.
+\section{Misura del cavo terminato in circuito aperto con le due calibrazioni in Low Pass Step Mode}
+Abbiamo iniziato misurando la risposta del cavo terminato in circuito aperto con le due diverse calibrazioni, per confrontarne gli effetti.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.8\textwidth]{./Images/Relazione4_Foto/1_2_misure_due_calibr_sovrapp.png}
-    \caption{Misura del tempo di salita su cavo chiuso in circuito aperto; in rosso con calibrazione fino a 2GHz e in blu con calibrazione fino a 20GHz.}
+    \caption{Misura del tempo di salita su cavo terminato in circuito aperto; in rosso con calibrazione fino a $2\,\mathrm{GHz}$ e in blu con calibrazione fino a $20\,\mathrm{GHz}$.}
 \end{figure}
-Come si nota facilemente il tempo di salita nel caso di calibrazione fino a 20GHz è molto minore, come ci aspettiamo da una calibrazione a frequenze più elevate. Misurando manualmente si ottiene
+Come si nota, il tempo di salita con la calibrazione fino a $20\,\mathrm{GHz}$ è molto minore, come ci aspettiamo da una calibrazione a frequenze più elevate. La misura manuale è descritta nella sezione seguente.
 \section{Misura manuale del tempo di salita tramite marker}
 Abbiamo misurato manualmente il tempo di salita vedendo l'intervallo di tempo tra il valore al 90\% e il 10\%. 
 I due tempi di salita, $\Delta T$, sono:
 \begin{equation}
-    \Delta T_{2GHz}= [3.06533-(-1.75879)] \cdot 10^{-10}
+    \Delta T_{2\,\mathrm{GHz}}= [3.06533-(-1.75879)] \cdot 10^{-10}
     =4.82412 \cdot 10^{-10}\,\mathrm{s}
 \end{equation} 
 \begin{equation}
-    \Delta T_{20GHz}= [8.95448-3.95198] \cdot 10^{-11}
+    \Delta T_{20\,\mathrm{GHz}}= [8.95448-3.95198] \cdot 10^{-11}
     =5.00250 \cdot 10^{-11}\,\mathrm{s}
 \end{equation} 
-\section{Misura al variare del kaiser $\beta$}
-Abbiamo variato, con la calibrazione a 20GHz, il valore del kaiser $\beta$ sullo strumento, impostandolo a 0, 6 e 13, e abbiamo misurato i 3 tempi di salita.
+\section{Misura al variare del parametro di Kaiser $\beta$}
+Abbiamo variato, con la calibrazione a $20\,\mathrm{GHz}$, il parametro di Kaiser $\beta$ sullo strumento, impostandolo a 0, 6 e 13, e abbiamo misurato i tre tempi di salita.
 \\Le tre misure sono state inserite nello stesso grafico con intervallo da 0 a 2 ns.
 Rosso il 0, blu 6, verde 13.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.8\textwidth]{./Images/Relazione4_Foto/1_4_misura_con_3_beta.png}
-    \caption{Misura del tempo di salita su cavo chiuso in circuito aperto variando $\beta$ con calibrazione a 20GHz, in rosso con $\beta$ pari a 0, in blu con $\beta$ pari a 6 e in verde con $\beta$ pari a 13.}
+    \caption{Misura del tempo di salita su cavo terminato in circuito aperto variando $\beta$, con calibrazione a $20\,\mathrm{GHz}$. In rosso $\beta=0$, in blu $\beta=6$ e in verde $\beta=13$.}
 \end{figure}
 I tre tempi di salita ricavati dai marker sono:
 \begin{equation}
@@ -69,7 +69,7 @@ I tre tempi di salita ricavati dai marker sono:
     \caption{Tempi di salita al variare del parametro di Kaiser $\beta$.}
 \end{table}
 
-\section{Risposta ad un impulso "Low Pass"}
+\section{Risposta a un impulso in modalità Low Pass}
 Variando la finestra tra le tre opzioni precedenti ($\beta$ che vale 0, 6 e 13), abbiamo graficato in una figura le tre misure in scala lineare, in un'altra in scala logaritmica. Il risultato è il seguente:
 \begin{figure} [H]
     \centering
@@ -92,9 +92,9 @@ Variando la finestra tra le tre opzioni precedenti ($\beta$ che vale 0, 6 e 13),
         $\beta$ & \multicolumn{2}{c|}{Centro} & \multicolumn{2}{c|}{Punto a sinistra} & \multicolumn{2}{c|}{Punto a destra} & FWHM \\
         & $X$ (ns) & $Y$ & $X$ (ns) & $Y$ & $X$ (ns) & $Y$ & (ns) \\
         \hline
-        0  & 0.647824 & 0.984989 & 0.487744 & 0.488782 & 0.792896 & 0.480591 & 0.305152 \\
-        6  & 0.647824 & 0.984989 & 0.402701 & 0.491262 & 0.892946 & 0.492615 & 0.490245 \\
-        13 & 0.647824 & 0.984989 & 0.302651 & 0.494486 & 0.997999 & 0.498695 & 0.695348 \\
+        0  & 0.0647824 & 0.984989 & 0.0487744 & 0.488782 & 0.0792896 & 0.480591 & 0.0305152 \\
+        6  & 0.0647824 & 0.984989 & 0.0402701 & 0.491262 & 0.0892946 & 0.492615 & 0.0490245 \\
+        13 & 0.0647824 & 0.984989 & 0.0302651 & 0.494486 & 0.0997999 & 0.498695 & 0.0695348 \\
         \hline
     \end{tabular}
 \end{table}
@@ -110,7 +110,7 @@ Variando la finestra tra le tre opzioni precedenti ($\beta$ che vale 0, 6 e 13),
         $\Delta A$ (dB) & $\Delta t$ (ns) \\
         \hline
         0  & 0.14 & $6.3782\cdot 10^{-2} $ & -14.7162 & $9.9300 \cdot 10^{-2}$  & 14.8562 & $3.5518\cdot 10^{-2}$ \\
-        6  & 0.14 & $ 6.3782 \cdot 10^{-2} $ & -36.74 & $1.6033\cdot 10^{-1}$ & 36.91 & $9.6548\cdot 10^{-2}$ \\
+        6  & 0.14 & $ 6.3782 \cdot 10^{-2} $ & -36.74 & $1.6033\cdot 10^{-1}$ & 36.88 & $9.6548\cdot 10^{-2}$ \\
         13 & 0.14 & $ 6.3782 \cdot 10^{-2} $ &-40.7952 & $1.7134 \cdot 10^{-1}$ & 40.9352 & $1.07558\cdot 10^{-1}$ \\
         \hline
     \end{tabular}
@@ -118,9 +118,10 @@ Variando la finestra tra le tre opzioni precedenti ($\beta$ che vale 0, 6 e 13),
 
 I marker utilizzati per ricavare i valori riportati nelle tabelle non sono stati inseriti nelle immagini della relazione, per evitare di rendere le figure troppo caotiche e difficili da leggere.
 
-\chapter{Localizzazzione di un danno in una struttura coassiale}
-\section{Analisi e identificazione del segnale nella struttura tremite "Low Pass Impulse"}
-Per identificare la fine/inizio della guida abbiamo preso due misure, una lasciando la guida senza chiusura, e un'altra con la porta d'uscita chiusa a su un carico da 50 ohm (adattato); il risultato è il seguente.
+\chapter{Localizzazione di un danno in una struttura coassiale}
+Per le misure sulla struttura coassiale è stata usata la modalità Low Pass Impulse con $f_{\max}=20\,\mathrm{GHz}$, per ottenere la massima risoluzione spaziale disponibile sul PNA.
+\section{Analisi e identificazione del segnale nella struttura tramite Low Pass Impulse}
+Per identificare l'inizio e la fine della guida abbiamo acquisito due misure: una con la guida lasciata aperta e una con la porta d'uscita terminata su un carico adattato da $50\,\Omega$.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_1_no_chiusa.png}
@@ -131,11 +132,10 @@ Per identificare la fine/inizio della guida abbiamo preso due misure, una lascia
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_1_chiusura_50_ohm.png}
     \caption{Segnale misurato con la guida coassiale terminata su un carico adattato da $50\,\Omega$, in modalità Low Pass Impulse.}
 \end{figure}
-Dalle figure come vediamo il terzo segnale, il picco a destra nelle figure, si riduce di molto con un carico a 50 ohm, questo vuol dire che quel segnale è legato all'onda riflessa sull'uscita della struttura. È poi facile ipotizzare che il segnale al centro è legato all'onda riflessa dal corpo all'interno della struttura mentre il primo segnale è legato alla riflessione sulla porta di ingresso.
+Dalle figure si vede che il terzo segnale, cioè il picco a destra, si riduce molto quando si collega il carico da $50\,\Omega$. Questo indica che il picco è associato alla riflessione all'uscita della struttura. Il segnale centrale può essere associato alla riflessione dell'anello inserito nella struttura, mentre il primo segnale è attribuibile alla riflessione sulla porta d'ingresso.
 
 \section{Misura della posizione dell'ostacolo in "Low Pass Impulse Response"}
-Come detto in precedenza, nella struttura si trova un corpo all'interno. Questo è un anello di Teflon. 
-\\Per misurare la distanza a cui si trova questo anello, che simula una rottura o un danno nella struttura, abbiamo chiuso la struttura su un carico aperto.
+Come detto in precedenza, nella struttura si trova un anello di Teflon. Per misurarne la distanza, abbiamo terminato la struttura in circuito aperto.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_2_misura_distanza_ring.png}
@@ -148,9 +148,8 @@ Come si vede il tempo al centro del segnale è di circa 4.2972 ns, da ciò ricav
 La lunghezza misurata con il metro è di circa 60 cm. L'anello ha anche una dimensione in lunghezza di qualche centimetro, quindi la misura tramite PNA può essere considerata valida.
 \\Il comportamento è di tipo capacitivo, poiché inizialmente si comporta come un corto circuito, quindi ha $S_{11}$ minore di 0. 
 
-\section{Misura dell'impedenza del punto di pre, post e sull'ostacolo}
-Per valutare le tre impedenze, da cui poi ricavare l'$\epsilon_r$ del Teflon, abbiamo messo lo strumento in Low Pass Step e graficato l'S11 in funzione del tempo.
-\\La misura è la seguente:
+\section{Misura dell'impedenza prima, in corrispondenza e dopo l'ostacolo}
+Per valutare le tre impedenze e stimare la costante dielettrica relativa del Teflon, abbiamo impostato il PNA in modalità Low Pass Step e tracciato $S_{11}$ in funzione del tempo. La misura è la seguente:
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_3_low_pass_step.png}
@@ -174,7 +173,7 @@ Tramite lo strumento siamo passati alla rappresentazione su Smith Chart, e abbia
 
 
 
-Per stimare la costante dielettrica relativa del Teflon consideriamo come impedenza dell'aria la media dei valori misurati prima e dopo l'ostacolo:
+Per stimare la costante dielettrica relativa efficace del Teflon, consideriamo come impedenza di riferimento della regione in aria la media dei valori misurati prima e dopo l'ostacolo:
 \begin{equation}
     Z_{\mathrm{aria}}=\frac{48.256+48.511}{2}=48.3835\,\Omega.
 \end{equation}
@@ -187,7 +186,7 @@ Usando l'impedenza misurata in corrispondenza dell'ostacolo, $Z_{\mathrm{ostacol
     \simeq 2.040.
 \end{equation}
 
-\section{Misura dell'impedenza in funzione del tempo}
+\section{Misura dell'impedenza in funzione del tempo e della posizione}
 A partire dalla misura di $S_{11}$ possiamo ricavare l'impedenza Z(t) come:
 \begin{equation}
     Z(t)=Z_0\frac{1+S_{11}(t)}{1-S_{11}(t)},
@@ -199,20 +198,19 @@ Il risultato è il seguente.
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_4_misura_Z_nel_t.png}
     \caption{Impedenza $Z(t)$ calcolata dalla misura di $S_{11}(t)$ in funzione del tempo, con la linea terminata su un carico da $50\,\Omega$.}
 \end{figure}
-Dall'impedenza in funzione del tempo possiamo facilemnte ricavare l'impedenza in funzione dello spazio tramite la formula $z=vt/2$, dove z è la distanza in metri. La velocità è considerata come la velcoità della luce nel vuoto.
+Dall'impedenza in funzione del tempo ricaviamo l'impedenza in funzione dello spazio tramite la relazione $z=vt/2$, dove $z$ è la distanza in metri. In questa conversione assumiamo $v=3\cdot10^{8}\,\mathrm{m/s}$, come nel calcolo precedente.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/2_4_Z_funzione_spazio.png}
     \caption{Impedenza $Z(z)$ in funzione della posizione lungo la linea, con una lunghezza visualizzata da $0$ a $1\,\mathrm{m}$.}
 \end{figure}
-Come ci aspettavamo, l'impedenza vale 50 ohm, tipico della struttura coassiale, tranne che nella regione di ingresso e nella regione in cui si trova l'anello di Teflon, dove rispettivamente i problemi di non idealità e di cambiamento di materiale comportano una variazione dell'impedenza. 
+Come ci aspettavamo, l'impedenza vale circa $50\,\Omega$, valore tipico della struttura coassiale, tranne che nella regione d'ingresso e in quella dell'anello di Teflon, dove le non idealità e il cambiamento di materiale comportano variazioni dell'impedenza.
 
 \chapter{Misura dell'impedenza caratteristica di una linea a microstriscia}
+Per le misure sulle microstrisce è stata usata la modalità Low Pass Impulse con $f_{\max}=20\,\mathrm{GHz}$, scelta per ottenere la massima risoluzione temporale disponibile.
 
-\section{Misura della lunghezza elettrica e geometrica e della velocità di propagazione del segnale nella strip}
-In modalità "Low Pass Impulse" abbiamo misurato l'$S_{11}$ nel tempo, da cui poi ricavare la lunghezza eletrica (il tempo), quella geometrica e la velocità di propagazione del segnale.
-\\Le 3 misure sono state prese per due microstrisce diverse, che chiameremo per convenzione "larga" e "stretta".
-\\Dalla microstriscia larga abbiamo misurato:
+\section{Lunghezza elettrica e geometrica e velocità di propagazione nelle microstrisce}
+In modalità Low Pass Impulse abbiamo misurato $S_{11}$ nel tempo, per ricavare la lunghezza elettrica (dal tempo di andata e ritorno), la lunghezza geometrica e la velocità di propagazione del segnale. Le misure sono state eseguite su due microstrisce, che chiameremo "larga" e "stretta". Per la microstriscia larga abbiamo misurato:
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/3_1_microstrip_larga.png}
@@ -242,8 +240,8 @@ Assumendo per entrambe le microstrisce una lunghezza geometrica $L=0.32\,\mathrm
     \end{tabular}
 \end{table}
 
-\section{Misura del coefficiente di riflessione all'ingresso in funzione dello spazio con la porta di uscita della microstriscia chiusa su carico adattato}
-Abbiamo misurato in seguito l'$S_{11}$ nel dominio del tempo partendo da uno dei connettori e terminando l'altra estremità della microstriscia su un carico adattato da $50\,\Omega$. L'asse temporale è stato convertito in posizione mediante la relazione $z=vt/2$, considerando il percorso di andata e ritorno del segnale.
+\section{$S_{11}$ in funzione della posizione con l'uscita terminata su carico adattato}
+Abbiamo misurato $S_{11}$ nel dominio del tempo partendo da un connettore e terminando l'altra estremità della microstriscia su un carico adattato da $50\,\Omega$. L'asse temporale è stato convertito in posizione mediante la relazione $z=vt/2$, considerando il percorso di andata e ritorno del segnale.
 
 \begin{figure}[H]
     \centering
@@ -260,23 +258,23 @@ Abbiamo misurato in seguito l'$S_{11}$ nel dominio del tempo partendo da uno dei
 Come atteso, nel caso della microstriscia larga il coefficiente di riflessione tende a zero verso la fine della striscia, poiché l'estremità è terminata su un carico adattato da $50\,\Omega$ e quindi non si ha una riflessione significativa. Nel caso della microstriscia stretta, invece, l'andamento oscillatorio di $S_{11}(z)$ è probabilmente dovuto al danneggiamento della pista, che introduce discontinuità e riflessioni multiple lungo la linea.
 
 
-\section{Misura della costante dielettrica delle microstrisce}
-Per valutare la costante dielettrica delle microstrisce, ricaviamo prima l'indice di rifrazione tramite
+\section{Stima della costante dielettrica efficace delle microstrisce}
+Per valutare la costante dielettrica relativa efficace $\varepsilon_{r,\mathrm{eff}}$ delle microstrisce, ricaviamo prima l'indice di rifrazione tramite
 \begin{equation}
     n=\frac{c}{v},
 \end{equation}
-e quindi la costante dielettrica relativa tramite
+e quindi la costante dielettrica relativa efficace calcolata tramite
 \begin{equation}
-    \varepsilon_r=n^2.
+    \varepsilon_{r,\mathrm{eff}}=\varepsilon_{\mathrm{eff}}=n^2.
 \end{equation}
 I valori ottenuti sono riportati nella tabella seguente:
 \begin{table}[H]
     \centering
-    \caption{Indice di rifrazione e costante dielettrica relativa delle due microstrisce.}
+    \caption{Indice di rifrazione e costante dielettrica relativa efficace calcolata delle due microstrisce.}
     \label{tab:epsilon-microstrisce}
     \begin{tabular}{|c|c|c|}
         \hline
-        Microstriscia & $n=c/v$ & $\varepsilon_r=n^2$ \\
+        Microstriscia & $n=c/v$ & $\varepsilon_r=\varepsilon_{\mathrm{eff}}=n^2$ \\
         \hline
         Larga & 1.83715 & 3.37511 \\
         Stretta & 1.79731 & 3.23033 \\
@@ -285,9 +283,10 @@ I valori ottenuti sono riportati nella tabella seguente:
 \end{table}
 
 
-\chapter{Caratterizzazione di un filtro VBFZ-3590 usando il gating}
+\chapter{Caratterizzazione di un filtro VBFZ-3590 mediante gating}
+Per la caratterizzazione in frequenza e le successive misure con gating è stata usata una frequenza massima di $20\,\mathrm{GHz}$, come mostrato nell'intervallo degli assi delle misure riportate.
 \section{Parametri di riflessione e trasmissione del filtro nel dominio della frequenza}
-Per prima cosa abbiamo misurato i parametri di riflessione e trasmissione del filtro. I risultati sono i segueenti:
+Per prima cosa abbiamo misurato i parametri di riflessione e trasmissione del filtro. I risultati sono i seguenti:
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_1_S11_filtro.png}
@@ -298,11 +297,11 @@ Per prima cosa abbiamo misurato i parametri di riflessione e trasmissione del fi
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_1_S21_filtro.png}
     \caption{Parametro di trasmissione $S_{21}$ del filtro misurato nel dominio della frequenza.}
 \end{figure}
-Come ci aspettiamo per un filtro troviamo una banda in cui il segnale passa ($S_{21} =0dB$) e non c'è riflessione ($S_{11}$ molto piccola), mentre per altre frequenze il coefficiente di trasmissione è molto minore e la riflessione molto maggiore, tendente a 0 dB. Questo accade intorno a 4GHz.
+Come ci aspettiamo per un filtro, troviamo una banda in cui il segnale passa ($S_{21}=0\,\mathrm{dB}$) e la riflessione è molto piccola. Alle altre frequenze il coefficiente di trasmissione è molto minore e la riflessione è maggiore, tendendo a $0\,\mathrm{dB}$. Questo comportamento si osserva intorno a $4\,\mathrm{GHz}$.
 
-\section{Misura del coefficiente di riflessione porta d'uscita connesa ad un cavo lasciato in aperto}
+\section{Coefficiente di riflessione con la porta d'uscita collegata a un cavo aperto}
 Abbiamo collegato lo strumento di misura alla porta di "ingresso" del filtro, mentre la porta di "uscita"\footnote{Il filtro è considerato reciproco; pertanto, per le sue proprietà di rete a due porte, i due porti sono equivalenti e non esiste una distinzione intrinseca tra ingresso e uscita. La denominazione utilizzata indica soltanto il verso della misura effettuata.} è stata collegata ad un cavo lasciato poi aperto.
-\\La misura è la seguente.
+La misura è la seguente.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_2_confronto_porta chiusa_e_aperta.png}
@@ -311,23 +310,24 @@ Abbiamo collegato lo strumento di misura alla porta di "ingresso" del filtro, me
 
 Come si nota facilmente, la misura con la porta d'uscita lasciata aperta presenta una riflessione molto maggiore nella banda e, in generale, un andamento più oscillatorio. Questo comportamento è dovuto al fatto che una terminazione aperta riflette quasi completamente l'onda incidente, mentre il carico adattato assorbe la potenza e riduce la riflessione. L'onda riflessa dalla porta aperta interferisce con quella incidente e produce oscillazioni molto marcate.
 
-\section{Cofronto tra la misura coefficiente di riflessione in ingresso in frequenza con e senza gating}
+\section{Confronto tra il coefficiente di riflessione in ingresso con e senza gating}
 Per valutare l'effetto del gating abbiamo confrontato il coefficiente di riflessione $S_{11}$ misurato nel dominio della frequenza con e senza il gating. Il gating permette di selezionare la parte del segnale associata alla risposta del filtro, riducendo il contributo delle riflessioni provenienti dalle altre sorgenti. Come mostrato in Figura~\ref{fig:s11-gating-confronto}, il gating modifica significativamente la risposta misurata.
 
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/4_4_gating e no gating.png}
-    \label{fig:s11-gating-confronto}
     \caption{Confronto tra il coefficiente di riflessione $S_{11}$ misurato nel dominio della frequenza senza gating e con gating. In rosso è riportata la misura senza gating, mentre in blu quella con gating.}
+    \label{fig:s11-gating-confronto}
 \end{figure}
-Come si nota facilmente il gating ha avuto un effetto importantissimo, riportando l misura ad essere quasi identtica a quella ottenuta con la porta di uscita adattata come nella sezione precedente.
+Come si nota, il gating ha avuto un effetto significativo, rendendo la misura quasi identica a quella ottenuta con la porta d'uscita terminata su un carico adattato, come nella sezione precedente.
 
-\section{Interpretazione delle misure con gaCoting e confronto tra $S_{11}$ e $S_{21}$}
+\section{Interpretazione delle misure con gating e confronto tra $S_{11}$ e $S_{21}$}
 Poiché il segnale utilizzato nella misura TDR percorre il filtro due volte, una volta in andata e una volta in ritorno, è possibile ricavare una stima del coefficiente di trasmissione $S_{21}$ a partire dal coefficiente di riflessione misurato con il gating. In decibel, l'attenuazione misurata in riflessione è infatti circa il doppio di quella associata alla trasmissione:
 \begin{equation}
     |S_{21}|_{\mathrm{TDR}}(\mathrm{dB})
     =\frac{|S_{11}|_{\mathrm{gated}}(\mathrm{dB})}{2}.
 \end{equation}
+Questa relazione assume che il filtro sia adattato e che il contributo delle riflessioni residue sia trascurabile: in tal caso, nel percorso di andata e ritorno, le perdite in decibel si sommano due volte.
 Il confronto con la misura diretta di $S_{21}$ mostra che, nella banda passante, compresa indicativamente tra $2.7$ e $4.7\,\mathrm{GHz}$, le due curve presentano lo stesso andamento. Prima dell'applicazione dell'offset, la curva ricavata dal TDR risulta però traslata verso valori più bassi di circa $0.95\,\mathrm{dB}$. Questa differenza può essere attribuita alle perdite aggiuntive introdotte dal cavo coassiale e dagli altri elementi presenti nel percorso della misura TDR.
 
 Al di fuori della banda passante, e in particolare al di sotto di circa $2.5\,\mathrm{GHz}$, il confronto è meno preciso: la curva ottenuta dal TDR presenta oscillazioni aggiuntive dovute al gating e alle riflessioni residue. Applicando un offset di circa $0.95\,\mathrm{dB}$ alla curva ricavata dal TDR, si ottiene comunque una buona sovrapposizione con la misura diretta di $S_{21}$ nella banda di interesse.
@@ -340,16 +340,17 @@ Al di fuori della banda passante, e in particolare al di sotto di circa $2.5\,\m
 
 
 \chapter{Misura TDR di un'induttanza}
-\section{Misura coefficiente di riflessione induttanza}
-Abbiamo misurato il coefficiente di riflessione di un'induttanza. Per l'asse tempo, considerando che L vale circa 200 nH abbiamo scelto di arrivare con la misura fino a 5ns, poichè $\tau=\frac{L}{Z_0}\simeq \frac{200 n}{50}=4 ns$, quinsi abbiamo preso un range temporale leggermente superiore alla costante tempo.
-\\La misura è la seguente:
+Per la misura dell'induttanza è stata usata la modalità TDR con $f_{\max}=20\,\mathrm{GHz}$, come richiesto dalla consegna.
+\section{Misura del coefficiente di riflessione dell'induttanza}
+Abbiamo misurato il coefficiente di riflessione dell'induttanza. Poiché il valore nominale è circa $200\,\mathrm{nH}$, abbiamo esteso l'asse temporale fino a $5\,\mathrm{ns}$, poco oltre la costante di tempo attesa $\tau=L/Z_0\simeq 4\,\mathrm{ns}$.
+La misura è la seguente:
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/5_1_misura_ind.png}
     \caption{Coefficiente di riflessione $S_{11}$ misurato nel tempo per un'induttanza di circa $200\,\mathrm{nH}$ in modalità Low Pass Impulse.}
 \end{figure}
 
-\section{Misura dell'induttanza dalla pendenza di $S_{11}$}
+\section{Stima dell'induttanza dalla pendenza di $S_{11}$}
 Per questa misura sono essenziali le seguenti equazioni:
 
 \begin{align}
@@ -358,7 +359,7 @@ Per questa misura sono essenziali le seguenti equazioni:
     e^{-\frac{t-t_0}{\tau}} &= \frac{S_{11}^{\mathrm{step}}(t)+1}{2}.
 \end{align}
 
-Per linearizzare la misura, in modo da ricavare L, si considera la sola regione esponenziale (da 0 ns) e si applica il logaritmo naturale all'equazione (3):
+Per linearizzare la misura, in modo da ricavare $L$, si considera la sola regione esponenziale e si applica il logaritmo naturale alla terza equazione:
 \begin{equation}
     \ln\left(\frac{S_{11}(t)+1}{2}\right)
     =-\frac{t-t_0}{\tau}.
@@ -367,7 +368,7 @@ Si rappresenta quindi $\ln((S_{11}+1)/2)$ in funzione del tempo $t$. La pendenza
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/5_2_lin.png}
-    \caption{Linearizzazione della porzione esponenziale della misura di $S_{11}(t)$ tramite il grafico di $\ln((S_{11}+1)/2)$ in funzione del tempo.}
+    \caption{Linearizzazione della porzione esponenziale della misura di $S_{11}(t)$ tramite il grafico di $\ln((S_{11}+1)/2)$ in funzione del tempo. In rosso è riportata la misura linearizzata, mentre in blu è riportato il fit lineare.}
     \label{fig:linearizzazione-s11-induttanza}
 \end{figure}
 
@@ -386,10 +387,34 @@ Pertanto, il valore finale dell'induttanza è:
 \begin{equation}
     L=\overline{L}\pm\sigma_L=(52.57\pm0.10)\,\mathrm{nH}.
 \end{equation}
+Il valore misurato dell'induttanza è circa quattro volte inferiore al valore nominale di $200\,\mathrm{nH}$. La differenza può dipendere da un'incertezza sul valore nominale e dagli effetti parassiti introdotti dal montaggio, dalla saldatura e dal connettore, che modificano il valore effettivo misurato rispetto a quello nominale del componente.
 
 
-\section{Confronto $S_{11}$ misurata e teorica}
+\section{Confronto tra $S_{11}$ misurato e andamento teorico}
+Abbiamo riportato nello stesso grafico la misura e l'andamento teorico calcolato con il valore di induttanza misurato. Dal grafico si ricava un tempo iniziale della parte esponenziale pari a $t_0\approx-1.14\,\mathrm{ns}$.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/5_3_confronto.png}
+    \caption{Confronto tra il coefficiente di riflessione $S_{11}(t)$ misurato e l'andamento teorico calcolato utilizzando il valore di induttanza ricavato dalla misura. In rosso è riportata la misura, mentre in blu la curva teorica.}
+    \label{fig:confronto-s11-misurato-teorico}
+\end{figure}
+Come si nota, le due curve sono vicine tra loro. La curva misurata presenta un andamento più ondulatorio, probabilmente dovuto a riflessioni introdotte dalle saldature e da altre non idealità.
+
 
 \chapter{Misura dell'impedenza caratteristica di una microstriscia}
+Per quanto riguarda le due microstrisce, è interessante osservare il loro accoppiamento interno. Entrambe sono da $50\,\Omega$; nella regione centrale sono formate da due linee in parallelo da $100\,\Omega$ ciascuna, che quindi restituiscono $50\,\Omega$ anche in quel tratto. Nella seconda microstriscia, poiché le due linee sono molto vicine tra loro, si presenta un forte effetto di accoppiamento che modifica l'impedenza; questo fenomeno non si presenta nella microstriscia larga. Le misure sono le seguenti:
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/6_1_larga.png}
+    \caption{$S_{11}$ della microstriscia con ampio spazio tra i bracci paralleli.}
+    \label{fig:impedenza-microstriscia-larga}
+\end{figure}
 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione4_Foto/6_2_stretta.png}
+    \caption{$S_{11}$ della microstriscia con spazio ridotto tra i bracci paralleli.}
+    \label{fig:impedenza-microstriscia-stretta}
+\end{figure}
+Rispetto alle nostre aspettative, i due coefficienti di riflessione sono molto vicini alla teoria e assumono sempre valori molto piccoli. Questo vuol dire che, rispetto alla nostra previsione, l'accoppiamento ha un effetto molto ridotto, trascurabile.
 \end{document}
