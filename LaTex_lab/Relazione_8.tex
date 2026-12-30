@@ -23,78 +23,112 @@ usati nella misura. I valori che servono nel seguito sono raccolti in tabella~\r
 \centering
 \small
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{l|l|l}
+\begin{tabular}{l|l|p{6.4cm}}
 \hline
  & modello & valori di interesse \\ \hline
-prima sorgente & Agilent E4432B & generatore di segnale \\
-seconda sorgente & VNA HP 8753E & usato in CW \\
-amplificatore & Mini-Circuits ZKL-33ULN-S+ & 400--3000 MHz, $+5$ V, $G = 27$ dB, \\
- & & $P_{1dB}$ in uscita 18 dBm, $OIP3 = 34$ dBm \\
-power combiner & Mini-Circuits ZAPDJ-2-S+ & divisore/sommatore a 2 vie \\
-mixer & Mini-Circuits ZEM-2B & mixer a diodi di livello 7, LO a $+7$ dBm \\ \hline
+prima sorgente & Agilent E4432B & 250~kHz--3~GHz \\
+seconda sorgente & VNA HP 8753E & usato in CW, fino a $+10$~dBm alla porta \\
+amplificatore & Mini-Circuits ZKL-33ULN-S+ & 400--3000~MHz, $+5$~V, 100~mA tipici e
+  150~mA massimi; a 1.5~GHz $G = 27$~dB, $P_{\mathrm{1~dB,out}} = 18$~dBm, $\mathrm{OIP3} = 37$~dBm \\
+power combiner & Mini-Circuits ZAPDJ-2-S+ & 1000--2000~MHz, isolamento tipico 22~dB, perdita
+  tipica 1.3~dB oltre ai 3~dB \\
+mixer & Mini-Circuits ZEM-2B & 10--1000~MHz, LO a $+7$~dBm, \newline $P_{\mathrm{1~dB,in}} = +1$~dBm \\ \hline
 \end{tabular}
 \caption{Componenti della practice e valori di datasheet usati nei confronti.}
 \label{tab:datasheet}
 \end{table}
 
-Il punto di compressione a 1 dB dell'amplificatore è riferito all'uscita e in quel punto il
-guadagno è già sceso di 1 dB, quindi il livello di ingresso corrispondente vale
-\[ P_{1dB,in} = P_{1dB,out} - (G-1) = 18 - 26 = -8 \ \mathrm{dBm}. \]
-Lavorando con un back-off di 6 dB, il livello di ciascuno dei due toni all'ingresso
-dell'amplificatore deve quindi essere di circa $-14$ dBm.
+Il punto di compressione a 1~dB dell'amplificatore è riferito all'uscita e in quel punto il
+guadagno è già sceso di 1~dB, quindi il livello di ingresso corrispondente vale
+\[ P_{\mathrm{1~dB,in}} = P_{\mathrm{1~dB,out}} - (G-1) = 18 - 26 = -8 \ \mathrm{dBm}. \]
+Lavorando con un back-off di 6~dB, il livello di ciascuno dei due toni all'ingresso
+dell'amplificatore deve quindi essere di circa $-14$~dBm.
 
 
 \chapter{Scelta dei parametri e setup per la misura di IP3}
 \chaptermark{Setup per la misura di IP3}
 
-\section{Alimentazione dell'amplificatore}
-L'amplificatore ZKL-33ULN-S+ si alimenta a $+5$ V. Sull'alimentatore abbiamo impostato la tensione
-di uscita a 5 V e il limite di corrente a un valore inferiore al massimo riportato sul datasheet,
-in modo che un eventuale cortocircuito sui due cavetti a coccodrillo non danneggi il componente.
-
-% Manca la foto del setup richiesta dal punto 2: non e' fra il materiale scaricato, va aggiunta.
-
 \section{Misura dei due toni all'uscita del power combiner}
-Il generatore di segnale e il VNA sono stati collegati ai due ingressi del power combiner e
-l'uscita del combiner all'analizzatore di spettro. Abbiamo scelto $f_0 = 1500$ MHz, che cade
-all'interno della banda dell'amplificatore, e i due toni a $f_0 \pm \Delta f$ con
-$\Delta f = 50$ MHz, cioè a 1450 e 1550 MHz. L'analizzatore di spettro è stato centrato su $f_0$,
-con span 500 MHz e RBW 1 MHz. Il risultato è il seguente:
+Il generatore di segnale e il VNA sono stati collegati ai due ingressi del power combiner, la cui
+uscita è stata collegata all'analizzatore di spettro. I due toni, uno per sorgente, sono a
+$f_0 \pm \Delta f$, con $f_0 = 1500$~MHz, all'interno della banda dell'amplificatore, e
+$\Delta f = 50$~MHz, cioè a 1450 e 1550~MHz. L'analizzatore di spettro è stato centrato su $f_0$,
+con span 500~MHz e RBW 3~MHz. Il risultato è in figura~\ref{fig:combiner}.
 
 \begin{figure} [H]
     \centering
-    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/2_1_toni_combiner.png}
+    \includegraphics[width=0.5\textwidth]{./Images/Relazione8_Foto/2_1_toni_combiner.png}
     \caption{I due toni all'uscita del power combiner.}
     \label{fig:combiner}
 \end{figure}
 
-I due toni misurati valgono $-13.87$ dBm a 1450 MHz e $-14.00$ dBm a 1550 MHz: sono quindi uguali
-entro 0.12 dB, ben al di sotto di 1 dB, e coincidono con il livello di lavoro di
-$-14$ dBm calcolato nel capitolo precedente.
+I due toni misurati valgono $-13.87$~dBm a 1450~MHz e $-14.00$~dBm a 1550~MHz: sono quindi uguali
+entro circa 0.1~dB, ben al di sotto del limite di 1~dB, e coincidono con il livello di lavoro di
+$-14$~dBm calcolato nel capitolo precedente.
+
+\section{Alimentazione dell'amplificatore}
+L'amplificatore si alimenta a $+5$~V. Sull'alimentatore abbiamo impostato questa tensione e un
+limite di corrente inferiore ai 150~mA massimi riportati sul datasheet, in modo che un
+cortocircuito o un errore di collegamento non danneggi il componente.
 
 
 \chapter{Potenza di uscita dell'amplificatore}
 
 \section{Misura della potenza dei quattro toni principali}
-Abbiamo inserito l'amplificatore alimentato fra l'uscita del combiner e l'analizzatore di spettro
-e abbiamo misurato la potenza dei quattro toni principali, cioè i due toni a $f_0 \pm \Delta f$ e
-i prodotti di intermodulazione del terzo ordine a $f_0 \pm 3\Delta f$.
+Abbiamo inserito l'amplificatore alimentato fra l'uscita del combiner e l'analizzatore di spettro,
+secondo lo schema di figura~\ref{fig:setup}; gli strumenti usati sono quelli di
+figura~\ref{fig:banco}. Abbiamo poi misurato la potenza dei quattro toni principali, cioè i due
+toni a $f_0 \pm \Delta f$ e i prodotti di intermodulazione del terzo ordine a $f_0 \pm 3\Delta f$
+(figura~\ref{fig:quattrotoni}).
 
 \begin{figure} [H]
     \centering
-    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_1_quattro_toni.png}
+    \begin{tikzpicture}[font=\small, >={Stealth[length=2mm]},
+        blocco/.style={draw, align=center, minimum width=2.3cm, minimum height=1cm}]
+        \node[blocco] (gen) {generatore\\di segnale};
+        \node[blocco, below=0.7cm of gen] (vna) {VNA in CW};
+        \node[blocco, right=1.1cm of $(gen.east)!0.5!(vna.east)$, anchor=west] (comb) {power\\combiner};
+        \node[draw, isosceles triangle, isosceles triangle apex angle=60, minimum height=1.1cm,
+              right=1.1cm of comb] (amp) {};
+        \node[blocco, right=1.1cm of amp] (spa) {analizzatore\\di spettro};
+        \node[blocco, above=0.8cm of amp.north] (alim) {alimentatore\\5~V};
+        \node[anchor=north] at ([yshift=-1.5mm]amp.right corner -| amp.center) {amplificatore};
+        \draw[->] (gen.east) -- ++(0.55,0) |- ([yshift=2.5mm]comb.west);
+        \draw[->] (vna.east) -- ++(0.55,0) |- ([yshift=-2.5mm]comb.west);
+        \draw[->] (comb) -- (amp);
+        \draw[->] (amp) -- (spa);
+        \draw[->] (alim.south) -- (amp.north);
+    \end{tikzpicture}
+    \caption{Schema del setup con l'amplificatore alimentato.}
+    \label{fig:setup}
+\end{figure}
+
+% La foto disponibile e' quella della misura sul mixer, la stessa del capitolo 4. Se si trova quella
+% con l'amplificatore, cambiare il file qui sotto e togliere l'ultima frase della didascalia.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.35\textwidth, trim=60 40 160 280, clip]{./Images/Relazione8_Foto/Foto_setup_mixer.jpeg}
+    \caption{Il banco di misura: dall'alto analizzatore di spettro, VNA e generatore di segnale.
+    La foto è stata scattata durante la misura sul mixer.}
+    \label{fig:banco}
+\end{figure}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{./Images/Relazione8_Foto/3_1_quattro_toni.png}
     \caption{Uscita dell'amplificatore: i due toni e i prodotti del terzo ordine.}
     \label{fig:quattrotoni}
 \end{figure}
 
-Le quattro potenze lette sono riportate in tabella~\ref{tab:quattrotoni}.
+Le quattro potenze lette sono riportate in tabella~\ref{tab:quattrotoni}, con un'incertezza stimata
+di 0.2~dB sui toni e di 0.6~dB sui prodotti del terzo ordine.
 
 \begin{table}[H]
 \centering
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{l|c|c}
 \hline
-riga & frequenza [MHz] & potenza [dBm] \\ \hline
+componente & frequenza [MHz] & potenza [dBm] \\ \hline
 tono, $f_0-\Delta f$          & 1450 & $+11.10$ \\
 tono, $f_0+\Delta f$          & 1550 & $+9.88$ \\
 terzo ordine, $f_0-3\Delta f$ & 1350 & $-11.58$ \\
@@ -104,89 +138,94 @@ terzo ordine, $f_0+3\Delta f$ & 1650 & $-11.48$ \\ \hline
 \label{tab:quattrotoni}
 \end{table}
 
-I due toni in uscita differiscono di 1.22 dB, mentre all'uscita del combiner erano uguali entro
-0.12 dB. Il guadagno medio che si ricava è
+I due toni in uscita differiscono di 1.22~dB, mentre all'uscita del combiner erano uguali entro
+circa 0.1~dB: è l'effetto della pendenza del guadagno, che da datasheet vale 27.4~dB a 1450~MHz e
+26.2~dB a 1550~MHz. Il guadagno medio che si ricava è
 \[ G = 10.49 - (-13.93) = 24.4 \ \mathrm{dB}, \]
-cioè 2.6 dB sotto i 27 dB di datasheet.
+cioè 2.6~dB sotto i 27~dB di datasheet.
 
 \section{Ricerca dei prodotti del quinto ordine}
-I prodotti del quinto ordine cadono a $f_0 \pm 5\Delta f$, cioè a 1250 e 1750 MHz, proprio agli
-estremi dello span da 500 MHz usato finora, dove se ne vede soltanto il fianco. Abbiamo quindi
-allargato lo span a 1 GHz e ridotto la RBW: il fondo dello strumento scende di circa 9 dB, da
-$-33$ a $-42$ dBm, e i due prodotti si leggono per intero.
+I prodotti del quinto ordine cadono a $f_0 \pm 5\Delta f$, cioè a 1250 e 1750~MHz, proprio agli
+estremi dello span da 500~MHz usato finora, dove se ne vede soltanto il fianco. Abbiamo quindi
+allargato lo span a 1~GHz e ridotto la RBW a 300~kHz: il fondo dello strumento scende di circa
+9~dB, da $-33.5$ a $-42.7$~dBm, e i due prodotti si leggono per intero
+(figura~\ref{fig:quintoordine}).
 
 \begin{figure} [H]
     \centering
-    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_2_quinto_ordine.png}
-    \caption{Stessa configurazione con span 1 GHz e RBW ridotta: i prodotti del quinto ordine.}
+    \includegraphics[width=0.5\textwidth]{./Images/Relazione8_Foto/3_2_quinto_ordine.png}
+    \caption{I prodotti del quinto ordine, con span 1~GHz e RBW 300~kHz.}
     \label{fig:quintoordine}
 \end{figure}
 
-I prodotti del quinto ordine valgono $-23.42$ dBm a 1250 MHz e $-24.05$ dBm a 1750 MHz, cioè
-circa 34 dB sotto i toni principali.
+I prodotti del quinto ordine a 1250 e 1750~MHz valgono $-23.42$ e $-24.05$~dBm, cioè circa 34~dB
+sotto i toni principali.
 
 \section{Valutazione di IM3 e IP3 e confronto con il datasheet}
 Il rapporto di intermodulazione del terzo ordine è la distanza fra un tono principale e il
 prodotto del terzo ordine adiacente; da questo si ricavano i punti di intercetta riferiti
 all'uscita e all'ingresso:
 \begin{equation}
-IM3 = P_{tono} - P_{IM3}, \qquad OIP3 = P_{tono} + \frac{IM3}{2}, \qquad IIP3 = OIP3 - G.
+\label{eq:ip3}
+\mathrm{IM3} = P_{\mathrm{tono}} - P_{\mathrm{IM3}}, \qquad
+\mathrm{OIP3} = P_{\mathrm{tono}} + \frac{\mathrm{IM3}}{2}, \qquad
+\mathrm{IIP3} = \mathrm{OIP3} - G.
 \end{equation}
 
-Sul lato basso si ottiene $IM3 = 22.68$ dB e sul lato alto $IM3 = 21.36$ dB; mediando i due lati
-\[ IM3 = 22.0 \ \mathrm{dB}, \qquad OIP3 = +21.5 \ \mathrm{dBm}, \qquad IIP3 = -2.9 \ \mathrm{dBm}. \]
+Per la coppia a frequenza più bassa si ottiene $\mathrm{IM3} = 22.68$~dB e per quella a frequenza
+più alta $\mathrm{IM3} = 21.36$~dB; mediando i due valori
+\[ \mathrm{IM3} = 22.0 \ \mathrm{dB}, \qquad \mathrm{OIP3} = +21.5 \ \mathrm{dBm}, \qquad
+   \mathrm{IIP3} = -2.9 \ \mathrm{dBm}. \]
 
-Il valore di datasheet è $OIP3 = 34$ dBm, quindi la misura è 12.5 dB più bassa. La ragione sta nel
-livello di lavoro: con due toni di pari ampiezza la potenza di picco dell'inviluppo è 6 dB sopra
-quella del singolo tono, cioè $-7.9$ dBm all'ingresso, esattamente il punto di compressione
-riferito all'ingresso, $-8$ dBm. L'amplificatore non lavora quindi in piccolo segnale e i
-prodotti del terzo ordine non crescono più con pendenza 3 rispetto all'ingresso, per cui
-l'intercetta estrapolata dalle formule precedenti risulta più bassa di quella dichiarata dal
-costruttore.
+Il valore tipico di datasheet a 1.5~GHz è $\mathrm{OIP3} = 37$~dBm, quindi la misura è 15.5~dB più
+bassa. La causa principale è il livello di lavoro: con due toni di pari ampiezza la potenza di
+picco dell'inviluppo è 6~dB sopra quella del singolo tono, cioè $-7.9$~dBm all'ingresso,
+praticamente il punto di compressione riferito all'ingresso, $-8$~dBm. L'amplificatore non lavora
+quindi in zona lineare, i prodotti del terzo ordine non crescono più con pendenza 3 e l'intercetta
+calcolata con la~\eqref{eq:ip3} risulta più bassa di quella dichiarata dal costruttore. Allo scarto
+può contribuire anche l'invecchiamento del componente.
 
 \section{Ripetizione della misura con back-off di 3 dB}
-Abbiamo ripetuto la misura alzando di 3 dB il livello di entrambe le sorgenti, passando così da un
-back-off di 6 dB a uno di 3 dB rispetto al punto di compressione.
+Abbiamo ripetuto la misura alzando di 3~dB il livello di entrambe le sorgenti, passando così da un
+back-off di 6~dB a uno di 3~dB rispetto al punto di compressione (figura~\ref{fig:margine}).
 
 \begin{figure} [H]
     \centering
-    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_3_margine_3dB.png}
-    \caption{Uscita dell'amplificatore con back-off di 3 dB.}
+    \includegraphics[width=0.5\textwidth]{./Images/Relazione8_Foto/3_3_margine_3dB.png}
+    \caption{Uscita dell'amplificatore con back-off di 3~dB.}
     \label{fig:margine}
 \end{figure}
 
-I toni principali valgono $+11.62$ dBm e $+9.83$ dBm e i prodotti del terzo ordine $-8.58$ dBm su
+I toni principali valgono $+11.62$~dBm e $+9.83$~dBm e i prodotti del terzo ordine $-8.58$~dBm su
 entrambi i lati, da cui
-\[ IM3 = 19.3 \ \mathrm{dB}, \qquad OIP3 = +20.4 \ \mathrm{dBm}. \]
-L'IM3 scende quindi da 22.0 a 19.3 dB. A fronte di 3 dB in più all'ingresso i toni in uscita
-salgono in media di 0.2 dB mentre i prodotti del terzo ordine salgono di 3.0 dB, cioè con
-pendenza 1 invece che 3. È il comportamento di un amplificatore in compressione: il guadagno sul
+\[ \mathrm{IM3} = 19.3 \ \mathrm{dB}, \qquad \mathrm{OIP3} = +20.4 \ \mathrm{dBm}. \]
+L'IM3 scende quindi da 22.0 a 19.3~dB. Con 3~dB in più all'ingresso i toni in uscita salgono in
+media di 0.2~dB e i prodotti del terzo ordine di 2.9~dB, cioè con pendenza 1 invece che 3. È il comportamento di un amplificatore in compressione: il guadagno sulla
 fondamentale si riduce mentre i prodotti di intermodulazione continuano a crescere.
 
-\section{Ripetizione della misura con $\Delta f = 100$ MHz}
-Infine, mantenendo il back-off di 3 dB, abbiamo portato la distanza fra i due toni a
-$\Delta f = 100$ MHz, cioè i toni a 1400 e 1600 MHz; i prodotti del terzo ordine si spostano di
-conseguenza a 1200 e 1800 MHz.
+\section{Ripetizione della misura con \texorpdfstring{$\Delta f = 100$ MHz}{Delta f = 100 MHz}}
+Infine, mantenendo il back-off di 3~dB, abbiamo portato lo scostamento dei due toni da $f_0$ a
+$\Delta f = 100$~MHz, cioè i toni a 1400 e 1600~MHz; i prodotti del terzo ordine si spostano di
+conseguenza a 1200 e 1800~MHz (figura~\ref{fig:deltaf}).
 
 \begin{figure} [H]
     \centering
-    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/3_4_deltaf_100MHz.png}
-    \caption{Uscita dell'amplificatore con $\Delta f = 100$ MHz e back-off di 3 dB.}
+    \includegraphics[width=0.5\textwidth]{./Images/Relazione8_Foto/3_4_deltaf_100MHz.png}
+    \caption{Uscita dell'amplificatore con $\Delta f = 100$~MHz e back-off di 3~dB.}
     \label{fig:deltaf}
 \end{figure}
 
-I toni valgono $+11.77$ dBm e $+9.94$ dBm e i prodotti del terzo ordine $-4.57$ dBm a 1200 MHz e
-$-7.19$ dBm a 1800 MHz, da cui
-\[ IM3 = 16.7 \ \mathrm{dB}, \qquad OIP3 = +19.2 \ \mathrm{dBm}. \]
-L'IM3 peggiora di altri 2.6 dB rispetto alla misura con $\Delta f = 50$ MHz e i due prodotti, che
-prima erano uguali, ora differiscono di 2.6 dB. Allontanando i due toni i prodotti del terzo
-ordine cadono a 300 MHz da $f_0$, dove il guadagno dell'amplificatore non è più lo stesso, e i
-due lati dello spettro non si comportano allo stesso modo.
+I toni valgono $+11.77$~dBm e $+9.94$~dBm e i prodotti del terzo ordine $-4.57$~dBm a 1200~MHz e
+$-7.19$~dBm a 1800~MHz, da cui
+\[ \mathrm{IM3} = 16.7 \ \mathrm{dB}, \qquad \mathrm{OIP3} = +19.2 \ \mathrm{dBm}. \]
+A parità di back-off, l'IM3 peggiora di altri 2.6~dB rispetto alla misura con $\Delta f = 50$~MHz
+e i due prodotti, che prima erano uguali, ora differiscono di 2.6~dB.
+Allontanando i due toni, i prodotti del terzo ordine cadono a 300~MHz da $f_0$, dove il
+guadagno dell'amplificatore è diverso; per questo i due lati dello spettro non si
+comportano allo stesso modo.
 
-\end{document}
- 
 \chapter{Caratterizzazione del mixer}
-\section{Identificazione dei modi in usicta dal mixer}
+\section{Identificazione dei modi in uscita dal mixer}
 Siamo passati poi a caratterizzare il mixer. 
 \\Il setup di lavoro era il seguente:
 \begin{figure}[H]
@@ -199,37 +238,37 @@ Per prima cosa abbiamo preso tramite lo SPA l'uscita del mixer tra 40 MHz e 3 GH
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/5_1_mixer_tutto_span.png}
-    \caption{Usicta del mixer tra 40 MHz e 3 GHz.}
+    \caption{Uscita del mixer tra 40~MHz e 3~GHz.}
 \end{figure}
 Come si nota dalla misurazione, sono stati misurati quattro contributi principali:
 \begin{itemize}
-    \item 51.84 MHz: è il segnale in usicta dal mixer, il segnale che vogliamo, ed infatti è quello con la potenza amggiore (circa -18.15 dBm).
-    \item 75.04 MHz: è il contributo legato all'ingresso RF del mixer. In un mixer ideale questo contributo non arriva all'uscita, ma nella realtà troviamo questo contributo seppur con poca potenza.
-    \item 79.78 MHz: è il contributo legato al segnale d'ingresso dell'oscillatore locale, LO; come per il contributo precedente, per un mixer ideale dovrebbe non essere present in uscita al mixer, ma nella realtà una piccola aprte (in potenza) passa dall'ingresso all'uscita del mixer. 
-    \item 1.55 GHz: segnale generato dall'intermodulazione, infatti la sua frequenza è pari alla somma della frequenza LO e quella RF, infatti questo contributo prende il nome di "frequenza somma". La cosa interessante da notare è che tra i contributi non ideali misurati all'usicta del mixer, questo è quello a potenza maggiore (-19.94 dBm).
+    \item 51.84 MHz: è il segnale IF desiderato, con la potenza maggiore (circa $-18.15$~dBm).
+    \item 75.04 MHz: è una dispersione del segnale RF verso l'uscita, che in un mixer ideale sarebbe soppressa.
+    \item 79.78 MHz: è una dispersione del segnale LO verso l'uscita, che in un mixer ideale sarebbe soppressa. 
+    \item 1.55 GHz: prodotto di conversione alla frequenza somma, $f_{LO}+f_{RF}$; tra i contributi non desiderati è il più intenso ($-19.94$~dBm).
 \end{itemize}
-È importante sottolineare come non siano presenti nella misura molti contributi non ideali, come quello presente a due volte la frequenza Lo (1.6 GHz) e quello a due volte la frequenza RF (1.5 GHz), elemento legato alla struttura interna del mixer.
+È importante sottolineare come non siano presenti nella misura molti contributi non ideali, come quello presente a due volte la frequenza LO (1.6 GHz) e quello a due volte la frequenza RF (1.5 GHz), elemento legato alla struttura interna del mixer.
 
-\section{Misura dell' isolamento LO-IF}
+\section{Misura dell'isolamento LO--IF}
 L'isolamento è definito come:
 \begin{equation}
     I_{ij}[\mathrm{dB}] = 10 \log_{10}\left(\frac{P_{\mathrm{in},i}}{P_{\mathrm{out},j}}\right)
 \end{equation}
-Quindi il rapporto (in dB) tra la potenza in ingresso alla porta i rispetto alla porta j.
-\\Nel nostro caso siamo interessati al rapporto tra la potenza in ingresso LO e la potenza di usicta IF. La potenza in ingresso è nota e pari a 7 dBm. La potenza di usicta IF è pari a circa -18.15 dBm.
-\\L'isolamento è quindi pari a:
+È quindi il rapporto, espresso in dB, fra la potenza applicata alla porta $i$ e quella misurata alla porta $j$.
+Nel nostro caso consideriamo il rapporto tra la potenza in ingresso alla porta LO e la potenza misurata alla porta IF. La potenza LO è pari a $+7$~dBm e quella IF a circa $-18.15$~dBm.
+L'isolamento è quindi pari a:
 \begin{equation}
     I=P_{LO, dBm}-P_{IF, dBm}= 7+18.15=25.15 \quad dB
 \end{equation}
-Da datasheet risulta un valore leggermente superiore, circa 29 dB di isolamento LO-IF per le nostre frequenze di lavoro. C'è da considerare anche però che la nostra esatta combinazione di frequenza RF-Lo non è presente su datasheet, e vedendo comunque che il nostro valore misurato è molto vicino a quello teorico possiamo considerare la misura valida.
+Da datasheet risulta un valore leggermente superiore, circa 29~dB di isolamento LO-IF per le nostre frequenze di lavoro. C'è da considerare anche però che la nostra esatta combinazione di frequenza RF-Lo non è presente su datasheet, e vedendo comunque che il nostro valore misurato è molto vicino a quello teorico possiamo considerare la misura valida.
 
 \section{Conversion Loss}
 La perdita di conversione (conversion loss) è definita come:
 \begin{equation}
     L_C= 10\log_{10}\left(\frac{P_{\mathrm{RF}}}{P_{\mathrm{IF}}}\right)
 \end{equation}
-Per questo mixer abbiamo preso le misure con $f_{LO}$ a 700 MHz, 800 MHz e 900 MHz, e quindi con $f_{RF}$ pari a 650 MHz, 750 MHz e 850 MHz, per avere l'usicta IF a 50 MHz in ongi caso. La potenza di ingresso RF è pari a -9 dBm.
-\\Abbiamo ottenuto le seguenti misure (i pedici m e t indicano rispettivamente misurato e teorico, dove per teorico si intende valore da datasheet):
+Per questo mixer abbiamo preso le misure con $f_{LO}$ a 700, 800 e 900~MHz, e quindi con $f_{RF}$ pari a 650, 750 e 850~MHz, per avere l'uscita IF a 50~MHz in ogni caso. La potenza di ingresso RF è pari a $-9$~dBm.
+Abbiamo ottenuto le seguenti misure (i pedici m e t indicano rispettivamente misurato e teorico, dove per teorico si intende valore da datasheet):
 
 \begin{table}[H]
     \centering
@@ -240,15 +279,15 @@ Per questo mixer abbiamo preso le misure con $f_{LO}$ a 700 MHz, 800 MHz e 900 M
     900 & -19.29 & 10.29 & 7.37 \\ \hline
 \end{tabular}    
 \end{table}
-Come si nota facilmente le perdite nel nostro caso sono maggiorni rispetto ai valori presenti da datasheet, e questo fatto è probabilmente legato alle perdite dei cavi e dei connettori, soprattutto del cao che collega l'uscita del mixer allo SPA.
-\\Siamo passati poi a valutare la perdita di conversione per potenza dell'oscillatore locale pari a 4dBm, quindi non sarà più possibile fare un confronto con il datasheet, dove abbiamo valori solo per potenza del sengale LO pari a 7dBm.
-\\ In questo caso la potenza di uscita IF vale -19.06, quindi ciò significa che per $P_{LO}=4$ dBm si ha:
+Le perdite misurate sono maggiori dei valori riportati nel datasheet. Una possibile causa è l'attenuazione introdotta da cavi e connettori, in particolare dal cavo tra l'uscita del mixer e l'analizzatore di spettro.
+Abbiamo valutato anche la perdita di conversione con potenza dell'oscillatore locale pari a $+4$~dBm. In questo caso non è possibile confrontare il risultato con il datasheet, che riporta valori per potenza LO pari a $+7$~dBm.
+In questo caso la potenza di uscita IF vale $-19.06$~dBm; per $P_{LO}=+4$~dBm si ottiene:
 \begin{equation}
     L_c= 10.06 dB
 \end{equation} 
 
-\section{Punto di compressione ad -1dB in ingresso}
-Da datasheet risulta una potenza di ingresso di punto di compressione ad -1dB di 1dBm, quindi abbiamo eseguito le misure da -9dBm a 1dBm con passo di 1dB.
+\section{Punto di compressione ad -1~dB in ingresso}
+Da datasheet risulta una potenza di ingresso di punto di compressione ad -1~dB di 1~dBm, quindi abbiamo eseguito le misure da -9dBm a 1~dBm con passo di 1~dB.
 \begin{table}[H]
     \centering
 \begin{tabular}{|c|c|c|} \hline
@@ -267,41 +306,42 @@ Da datasheet risulta una potenza di ingresso di punto di compressione ad -1dB di
 \end{tabular}    
 \end{table}
 Dalla tabella si nota un andamento all'incirca lineare fino a -2 dBm, poichè la conversion loss rimane circa costante, quindi ad un aumento di potenza in ingresso corrisponde un aumento circa analogo in uscita.
-\\ A 1 dBm, invece, l’uscita misurata è circa 1.2 dB inferiore rispetto al valore previsto. 
-\\Pertanto le misure sono compatibili con il valore del datasheet.
+A 1~dBm, invece, l’uscita misurata è circa 1.2 dB inferiore rispetto al valore previsto. 
+Pertanto le misure sono compatibili con il valore del datasheet.
 
 
 \chapter{Risposta in frequenza di uno step recovery diode}
-\section{Misura dell'amplificatore}
+\section{Misura delle armoniche con l'amplificatore}
 Applicando un segnale da 30 MHz in ingresso all'amplificatore con potenza di 5 dBm abbiamo misurato le prime tre armoniche del segnale di uscita.
-\\Come ci aspettavamo, abbiamo tre segnali, ognuno ad un multiplo della frequenza portante, a 30 MHz, a 60MHz e a 90MHz.
+\\Come ci aspettavamo, abbiamo tre segnali, ognuno ad un multiplo della frequenza portante, a 30~MHz, 60~MHz e 90~MHz.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_1_misura_prime_3_armoniche.png}
     \caption{Misura delle prime tre armoniche dell'amplificatore.}
 \end{figure}
-Ovviamente il primo segnale ha un valore di picco molto maggiore, pari a circa 21 dBm. Gli altri due segnali, che invece sono dovuti a non linearità e dovrebbero non essere presenti idealmente, hanno valori molto inferiori, pati a circa -11 e -15 dBm rispettivamente.
+Ovviamente il primo segnale ha un valore di picco molto maggiore, pari a circa 21~dBm. Gli altri due segnali, che invece sono dovuti a non linearità e dovrebbero non essere presenti idealmente, hanno valori molto inferiori, pari a circa $-11$ e $-15$~dBm rispettivamente.
 
 \section{Misura dello spettro d'uscita del diodo}
-Siamo passati poi a misurare lo spettro di uscita del diodo. Abbiamo preso la misura tra 10MHz e 3 GHz.
+Siamo passati poi a misurare lo spettro di uscita del diodo tra 10~MHz e 3~GHz.
 \begin{figure} [H]
-\centering
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_2_spettro_diodo.png}
+    \caption{Spettro d'uscita del diodo tra 10~MHz e 3~GHz.}
 \end{figure}
-Mancaaaaaa
 
-\section{Msiura del segnale tramite oscilloscopio}
-Abbiamo poi verificato il segnale tramite l'oscilloscopio, lo abbiamo quindi misurato nel tempo.
+\section{Misura del segnale tramite oscilloscopio}
+Abbiamo verificato il segnale nel dominio del tempo con l'oscilloscopio.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_4_osc.png}
-    \caption{Misura del segnale in usicta tramite oscilloscopio.}
+    \caption{Misura del segnale in uscita tramite oscilloscopio.}
 \end{figure}
-Come si vede dai marker, la frequenza del segnale è pari a 30MHz, come impostato da generatore. Il segnale ha un sengale di picco di circa 8.5V.
-\\Le distorsioni hanno effetto soprattutto verso il picco positivo, dove il picco non è quello di una classica sinusoide, ma ha delle oscillazioni e una leggera sovraelongazione.
+Come si vede dai marker, la frequenza è pari a 30~MHz, come impostato sul generatore, e il valore di picco è circa 8.5~V.
+Le distorsioni hanno effetto soprattutto verso il picco positivo, dove il picco non è quello di una classica sinusoide, ma ha delle oscillazioni e una leggera sovraelongazione.
 
 \section{Misura del segnale con filtro collegato in uscita}
-Come ultima misura, abbiamo inserito un filtro tra il diodo e lo SPA. La rete risonante ha frequenza di risonanza pari a 2.85GHz.
-\\Per prima cosa abbiamo misurato le armoniche intorno a 2.85GHz con sorgente a 30 MHz. Vediamo due segnali, uno a 2.83 GHz e uno a 2.86 GHz, con una potenza molto bassa, come ci aspettiamo da armoniche di ordine elevato.
+Come ultima misura, abbiamo inserito un filtro tra il diodo e lo SPA. La rete risonante ha frequenza di risonanza pari a 2.85~GHz.
+Per prima cosa abbiamo misurato le armoniche intorno a 2.85~GHz con sorgente a 30 MHz. Vediamo due segnali, uno a 2.83 GHz e uno a 2.86 GHz, con una potenza molto bassa, come ci aspettiamo da armoniche di ordine elevato.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_5_1_misura_base.png}
@@ -314,17 +354,81 @@ Abbiamo poi rimosso il filtro per vedere il suo effetto sul nostro segnale.
     \caption{Misura del segnale in uscita dal diodo senza filtro, centrata a 2.85  GHz con span di 100MHz.}
 \end{figure}
 Come si nota, appare una terza armonica a circa 2.89 GHz, che prima non appariva in quanto rimossa dal filtro.
-\\Inoltre gli altri due picchi hano valori molto maggiori (circa 20 dB in più), e anche in questo caso la causa è il filtro, che nel caso precedente riduceva la potenza del segnale.
-\\Per concludere abbiamo aumentato lo span in modo da misurare con lo strumento dieci armoniche senza filtro, per poi vedere l'effetto del filtro.
-\\In rosso abbiamo graficato la misura senza filtro, e in blu quella con il filtro montato.
+Inoltre gli altri due picchi hanno valori molto maggiori (circa 20 dB in più), e anche in questo caso la causa è il filtro, che nel caso precedente riduceva la potenza del segnale.
+Per concludere abbiamo aumentato lo span in modo da misurare con lo strumento dieci armoniche senza filtro, per poi vedere l'effetto del filtro.
+In rosso abbiamo graficato la misura senza filtro, e in blu quella con il filtro montato.
 \begin{figure} [H]
     \centering
     \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_5_finale_10_armoniche_sovrapposto.png}
     \caption{Misura centrata a 2.85 GHz con span di 150 MHz dell'uscita del diodo senza filtro (rosso) e con filtro (blu).}
 \end{figure}
 Come ci aspettavamo, tutte le armoniche oltre alle prime due più vicine alla frequenza di risonanza (2.83 e 2.86 GHz), sono state completamente filtrate. 
-\\ Inoltre, la potenza dei segnali e del rumore è inoltre molto ridotta, proprio per effetto del filtro.
+Inoltre, la potenza dei segnali e del rumore è inoltre molto ridotta, proprio per effetto del filtro.
 
+
+\chapter{Risposta in frequenza di uno step recovery Diode (SRD)}
+\section{Misura dell'uscita dell'amplificatore}
+Per caratterizzare la risposta in frequenza del diodo, abbiamo prima preso la misura dell'uscita dell'amplificatore con in ingresso un segnale da 5 dBm a 30 MHz, in modo da vedere le prime tre armoniche.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_1_misura_prime_3_armoniche.png}
+    \caption{Misura delle prime tre armoniche dell'uscita dell'amplificatore.}
+\end{figure}
+Come ci aspettavamo abbiamo tre segnali, ai primi tre multipli interi di 30 MHz, frequenza del segnale di ingresso.
+
+\section{Misura dello spettro dello SRD}
+Abbiamo poi misurato l'uscita del diodo con lo stesso segnale in ingresso, tra 10 MHz e 3 GHz, per poi concentracri sulle prime 5 armoniche.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_2_spettro_diodo.png}
+    \caption{Spettro d'uscita dello SRD tra 10~MHz e 3~GHz.}
+\end{figure}
+Le frequenze e le ampiezze delle prime cinque armoniche, lette dai marker in figura, sono
+riportate in tabella~\ref{tab:armoniche_srd}.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Armonica & Frequenza [MHz] & Ampiezza [dBm] \\ \hline
+        1$^\mathrm{a}$ & 27.94  & 9.94 \\
+        2$^\mathrm{a}$ & 57.84  & -11.86 \\
+        3$^\mathrm{a}$ & 87.74  & -17.62 \\
+        4$^\mathrm{a}$ & 117.64 & -20.86 \\
+        5$^\mathrm{a}$ & 147.54 & -32.55 \\ \hline
+    \end{tabular}
+    \caption{Frequenza e ampiezza delle prime cinque armoniche dello SRD.}
+    \label{tab:armoniche_srd}
+\end{table}
+Differentemente da quello che ci aspettiamo la prima armonica si trova a 27.94 MHz, invece che a 30 MHz.  Tutte le armoniche dopo sono traslate poi di 30MHz, come ci aspettavamo. 
+Non siamo in grado di attribuire con certezza a un fenomeno fisico del diodo lo scarto di 2.06~MHz
+misurato sulla prima armonica.
+
+\section{Misura del comportamento nel tempo del segnale di uscita dello SRD}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_4_osc.png}
+    \caption{Segnale in uscita dallo SRD visualizzato all'oscilloscopio.}
+\end{figure}
+Per ricavare il periodo abbiamo considerato i due marker sullo stesso livello, posti a
+$t_1=-2.17026\times10^{-7}$~s e $t_2=-1.83726\times10^{-7}$~s. La loro distanza corrisponde a
+un periodo:
+\[
+    T=t_2-t_1=3.33\times10^{-8}\ \mathrm{s}=33.3\ \mathrm{ns}.
+\]
+La frequenza del segnale risulta quindi:
+\[
+    f=\frac{1}{T}\simeq 3.003\times10^{7}\ \mathrm{Hz}=30.03\ \mathrm{MHz}.
+\]
+E quindi troviamo la frequenza che ci aspettavamo.
+
+\section{Misura del segnale di uscita dal SRD senza e con filtro}
+Il filtro ha la sua frequenza di risonanza intorno a 2.85 GHz. Abbiamo centrato il segnale in prossimità della frequenza di risonanza. Abbiamo poi preso le 10 armoniche intorno alla frequenza di risonanza e abbiamo sovrapposto i due grafici.
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{./Images/Relazione8_Foto/6_5_finale_10_armoniche_sovrapposto.png}
+    \caption{Spettro delle armoniche intorno a 2.85~GHz senza filtro (rosso) e con filtro (blu).}
+\end{figure} 
+Come ci aspettavamo, il filtro taglia completamente tutte le armoniche fuori banda, portandole a valori di potenza paragonabili al rumore. 
+\\Inoltre, i due segnali in banda sono ridotti di 20 dB in potenza per effetto del filtro.
 
 \end{document}
-
